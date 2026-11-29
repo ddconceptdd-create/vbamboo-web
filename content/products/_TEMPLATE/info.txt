@@ -26,6 +26,12 @@ SizeApproved: no
 Photo: silhouette.jpg
 PhotoStyle: cutout
 CardPhoto: hero.jpg
+# Ảnh mở đầu toàn màn hình (không bắt buộc): mặc định là ảnh room đầu tiên.
+# HeroPhoto: room-01.jpg
+# HeroPhotoMobile: room-01-doc.jpg   (ảnh dọc riêng cho điện thoại)
+# HeroFocus: 50 | 50   (điểm giữ trong khung, % ngang | % dọc)
+# HeroFocusMobile: 40 | 60
+# Designer: Tên nhà thiết kế   (để trống = VBAMBOO DESIGN; "-" = ẩn dòng này)
 Images: all
 Drawing: drawing-01.png | Mặt đứng chính | Front elevation | ivory
 Swatch: 

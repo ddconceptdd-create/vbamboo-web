@@ -22,6 +22,7 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 CardPhoto: hero.jpg
+HeroFocus: 40 | 55
 Images: all
 Drawing: drawing-01.webp | Mặt đứng chính | Front elevation | green
 Drawing: drawing-02.webp | Mặt đứng bên | Side elevation | green

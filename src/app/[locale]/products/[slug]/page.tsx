@@ -6,6 +6,7 @@ import ProductCard from '@/components/ProductCard';
 import ProductSubnav from '@/components/ProductSubnav';
 import ZoomLightbox from '@/components/ZoomLightbox';
 import ModelViewer from '@/components/ModelViewer';
+import ProductHero from '@/components/ProductHero';
 import Image from 'next/image';
 import ProductConfigurator, { type Option } from '@/components/ProductConfigurator';
 import EnquireButton from '@/components/EnquireButton';
@@ -57,6 +58,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const details = shots.filter((g) => g.kind === 'detail');
   // Opening frame: the piece in a curated space (falls back to the studio/cut-out photo).
   const opener = rooms[0] ?? null;
+  const heroSrc = p.opening.image ?? p.heroImage;
   const sequence = Array.from({ length: Math.max(rooms.length - 1, details.length) }, (_, k) => ({ wide: rooms[k + 1] ?? null, close: details[k] ?? null }));
 
   const opt = (o: { key: string; name: Bi; detail: Bi; swatchColor: string; swatchImage: string | null }): Option => ({
@@ -94,17 +96,22 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   return (
     <article className="product page-enter" data-zoom-scope>
       {/* 1 — The piece in a curated space, then what it is and why */}
+      <ProductHero
+        key={p.slug}
+        image={heroSrc ?? '/brand/cover.webp'}
+        mobile={p.opening.mobile}
+        alt={opener?.alt ?? (t(p.heroAlt, locale) || name)}
+        focus={p.opening.focus}
+        focusMobile={p.opening.focusMobile}
+        cutout={!p.opening.image && cutout}
+        collection={collection ? { name: collection.name, href: `/${locale}/collections/${collection.slug}` } : null}
+        name={name}
+        designer={t(p.designer, locale)}
+        target="intro"
+        scrollLabel={dp.scrollDown}
+      />
       <header className="p-open">
-        {opener ? (
-          <div className="p-open__frame expand" data-expand="hero">
-            <Image src={opener.src} alt={opener.alt} fill sizes="100vw" priority />
-          </div>
-        ) : (
-          <div className="p-open__frame p-open__frame--studio container">
-            <Media src={p.heroImage} alt={t(p.heroAlt, locale) || name} ratio="16 / 9" contain={cutout} className={cutout ? 'media--silhouette' : ''} sizes="100vw" priority />
-          </div>
-        )}
-        <div className="container p-open__text">
+        <div id="intro" tabIndex={-1} className="container p-open__text">
           <div data-reveal>
             {!IS_PRODUCTION && p.sample && <span className="badge-sample">{d.common.sample}</span>}
             {collection && (
@@ -112,7 +119,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                 {collection.name}
               </Link>
             )}
-            <h1 className="p-open__name caps">{name}</h1>
+            <h2 className="p-open__name caps">{name}</h2>
             <p className="product-intro__type">{t(p.typeLabel, locale) || categoryLabel(p.category, locale, true)}</p>
             {price && <p className="enquire__price">{price}</p>}
           </div>

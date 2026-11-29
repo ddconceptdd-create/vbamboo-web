@@ -67,6 +67,11 @@ THÊM SẢN PHẨM MỚI
     Photo         ảnh giới thiệu.   PhotoStyle: cutout (ảnh tách nền / studio nền trắng, hiện nguyên chiếc)
                   hoặc photo (ảnh không gian, phủ kín khung)
     CardPhoto     ảnh không gian hiện khi rê chuột lên thẻ sản phẩm
+    HeroPhoto     ảnh mở đầu toàn màn hình (mặc định: ảnh room đầu tiên)
+    HeroPhotoMobile  ảnh dọc riêng cho điện thoại (không bắt buộc)
+    HeroFocus     điểm giữ trong khung ảnh mở đầu: % ngang | % dọc (vd 40 | 55)
+    HeroFocusMobile  như trên, cho điện thoại
+    Designer      dòng thứ 3 của tiêu đề; trống = VBAMBOO DESIGN, "-" = ẩn
     Images        all = tự lấy hết ảnh hero, room, studio, detail trong thư mục (theo thứ tự đó, theo số)
                   hoặc liệt kê tên từng ảnh cách nhau dấu phẩy để tự chọn và sắp xếp
     Drawing       file | Tên hình chiếu | View name | green hoặc ivory     (mỗi bản vẽ 1 dòng)

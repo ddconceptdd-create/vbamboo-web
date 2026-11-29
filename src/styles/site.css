@@ -3606,3 +3606,250 @@ html[data-splash] .hero__title-2026 {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Product page: full-screen opening (ProductHero.tsx, DD 29 Nov)
+   Layers: photo < shade < title < scroll cue < header (z 50).
+   ========================================================================== */
+main:has(.p-hero) {
+  padding-top: 0;
+}
+.p-hero {
+  --pe: cubic-bezier(0.22, 1, 0.36, 1);
+  --py: 0px;
+  --fade: 1;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--moss-deep);
+  color: #fff;
+}
+.p-hero__media {
+  position: absolute;
+  inset: 0 0 -80px; /* 80px spare below so the parallax drift never shows an edge */
+  z-index: 0;
+  transform: translate3d(0, var(--py), 0);
+  will-change: transform;
+}
+.p-hero__img {
+  position: absolute;
+  inset: 0;
+  animation: p-hero-bg 1400ms var(--pe) both;
+}
+.p-hero__img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pfocus, 50% 50%);
+}
+.p-hero[data-cutout] .p-hero__img img {
+  object-fit: contain;
+  padding: 18vh 8vw 14vh;
+}
+.p-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(0 0 0 / 0.3) 0%,
+    rgb(0 0 0 / 0.14) 28%,
+    rgb(0 0 0 / 0.15) 62%,
+    rgb(0 0 0 / 0.32) 100%
+  );
+}
+.p-hero__title {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 0 var(--gutter);
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: var(--fade);
+  pointer-events: none;
+  text-shadow: 0 1px 24px rgb(0 0 0 / 0.18);
+}
+.p-hero__title > * {
+  margin: 0;
+  pointer-events: auto;
+  animation: p-hero-line 700ms var(--pe) both;
+}
+.p-hero__l1 {
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  padding-left: 0.25em; /* balance the trailing letter-space so the line centres */
+  color: inherit;
+  text-decoration: none;
+  animation-delay: 450ms !important;
+}
+.p-hero__l1:hover,
+.p-hero__l1:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.p-hero__l2 {
+  font-size: clamp(28px, 3vw, 52px);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: 0.3em;
+  padding-left: 0.3em;
+  animation-duration: 850ms !important;
+  animation-delay: 650ms !important;
+}
+.p-hero__l3 {
+  font-size: clamp(14px, 1.35vw, 20px);
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;
+  animation-delay: 850ms !important;
+}
+.p-hero__down {
+  position: absolute;
+  left: 50%;
+  bottom: 30px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  opacity: var(--fade);
+  animation: p-hero-fade 700ms var(--pe) 1100ms both;
+}
+.p-hero__down svg {
+  animation: p-hero-bob 2.5s ease-in-out 1800ms infinite;
+}
+.p-hero__down:focus-visible {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
+}
+/* The bar fades in with the page, once (it stays put between products). */
+html:has(.p-hero) .site-header__inner {
+  animation: p-hero-fade 800ms var(--pe, ease) 200ms both;
+}
+html[data-splash] .p-hero *,
+html[data-splash]:has(.p-hero) .site-header__inner {
+  animation-play-state: paused;
+}
+#intro {
+  scroll-margin-top: var(--header-h);
+}
+@keyframes p-hero-bg {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes p-hero-line {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes p-hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes p-hero-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+/* Tablet: about a fifth smaller. */
+@media (max-width: 1199px) {
+  .p-hero__title {
+    gap: 18px;
+  }
+  .p-hero__l1 {
+    font-size: 18px;
+  }
+  .p-hero__l2 {
+    font-size: clamp(26px, 3.4vw, 42px);
+  }
+  .p-hero__l3 {
+    font-size: 15px;
+  }
+}
+/* Phone: tighter tracking so long names fit, focal point for the narrow crop, no parallax. */
+@media (max-width: 699px) {
+  .p-hero__img img {
+    object-position: var(--pfocus-m, var(--pfocus, 50% 50%));
+  }
+  .p-hero__title {
+    gap: 16px;
+  }
+  .p-hero__l1 {
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    padding-left: 0.2em;
+  }
+  .p-hero__l2 {
+    font-size: clamp(26px, 8vw, 34px);
+    letter-spacing: 0.15em;
+    padding-left: 0.15em;
+  }
+  .p-hero__l3 {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    padding-left: 0.18em;
+  }
+  .p-hero__down {
+    bottom: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-hero__img,
+  .p-hero__title > *,
+  .p-hero__down,
+  .p-hero__down svg,
+  html:has(.p-hero) .site-header__inner {
+    animation: none !important;
+  }
+  .p-hero__media {
+    transform: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .p-hero__shade {
+    background: rgb(0 0 0 / 0.45);
+  }
+}
+#intro:focus {
+  outline: none;
+}

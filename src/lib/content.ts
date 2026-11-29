@@ -84,6 +84,10 @@ export type Product = {
   downloads: { label: Bi; kind: 'sheet' | '2d' | '3d'; file: string | null }[];
   collectionImage: string | null;
   prices: { vnd: number | null; usd: number | null; approved: boolean };
+  /** Full-screen opening photo (HeroPhoto, else the first room photo), its mobile crop and focal points. */
+  opening: { image: string | null; mobile: string | null; focus: string; focusMobile: string };
+  /** Third line of the opening title: Designer field, "-" hides it, empty = brand. */
+  designer: Bi | null;
   /** glTF/GLB model for the 360° viewer ("Model: chair.glb"), optional USDZ for iPhone AR. */
   model: { src: string; poster: string | null; ios: string | null } | null;
 };
@@ -269,6 +273,13 @@ function readProduct(folder: string, order: number): Product | null {
       return { label: bi(vi, en || vi), kind: k, file: fileUrl(doc, f) };
     }),
     collectionImage: fileUrl(doc, field(doc, 'CollectionPhoto')),
+    opening: {
+      image: fileUrl(doc, field(doc, 'HeroPhoto')) ?? gallery.find((g) => g.kind === 'architectural')?.image ?? null,
+      mobile: fileUrl(doc, field(doc, 'HeroPhotoMobile')),
+      focus: focusOf(field(doc, 'HeroFocus')),
+      focusMobile: field(doc, 'HeroFocusMobile') ? focusOf(field(doc, 'HeroFocusMobile')) : focusOf(field(doc, 'HeroFocus')),
+    },
+    designer: /^-$/.test(field(doc, 'Designer')) ? null : field(doc, 'Designer') ? biField(doc, 'Designer') : bi('VBamboo Design', 'VBamboo Design'),
     prices: { vnd: num(field(doc, 'PriceVND')), usd: num(field(doc, 'PriceUSD')), approved: yes(field(doc, 'PriceApproved')) },
     model: (() => {
       const src = fileUrl(doc, field(doc, 'Model'));

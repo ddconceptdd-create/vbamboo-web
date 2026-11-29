@@ -30,7 +30,9 @@ export default function Header({ locale, dict, searchDict, index }: Props) {
       setScrolled(window.scrollY > 40);
       const h = 64;
       setOverImage(
-        [...document.querySelectorAll('[data-header-over]')].some((el) => {
+        [...document.querySelectorAll<HTMLElement>('[data-header-over]')].some((el) => {
+          // "top": transparent only at the very top (product opening); it fills in ivory on the first scroll.
+          if (el.dataset.headerOver === 'top') return window.scrollY <= 40;
           const r = el.getBoundingClientRect();
           return r.top <= 1 && r.bottom > h;
         }),
@@ -39,7 +41,7 @@ export default function Header({ locale, dict, searchDict, index }: Props) {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [pathname]);
 
   // Close the mobile menu on navigation.
   const [lastPath, setLastPath] = useState(pathname);
