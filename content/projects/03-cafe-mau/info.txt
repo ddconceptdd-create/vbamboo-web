@@ -1,0 +1,31 @@
+# DỰ ÁN MẪU để xem trước bố cục. Ảnh là ảnh minh hoạ tạm, tên và số liệu là giả định. Không hiện trên trang chính thức.
+Name: Quán cà phê (Dự án mẫu) | Café (Sample project)
+Draft: yes
+Type: cafe
+Location: Hà Nội, Việt Nam | Hanoi, Vietnam
+Year: 2026
+Client: 
+Pieces: 48
+Photo: hero.jpg
+HeroFocus: 50 | 60
+Images: all
+Products: tabouret-table, tabouret-chair, ponti-table, nan-chair, a-line-lamp, maison-shelf
+Placeholder: yes
+---
+[VI]
+Dự án mẫu minh hoạ một quán cà phê dùng bàn ghế tre thanh mảnh của bộ sưu tập Slender Lines cùng đèn và kệ tre.
+
+## Nhu cầu
+Bàn ghế gọn cho mặt bằng hẹp, xếp được nhiều bố cục, chịu được việc kéo đẩy hằng ngày.
+
+## Giải pháp
+Tabouret và Ponti cho khu ngồi chính, Nan Chair cho góc cửa sổ, đèn A-Line và kệ Maison để trưng bày.
+
+[EN]
+A sample project showing a café furnished with the slender bamboo tables and chairs of Slender Lines, with bamboo lamps and shelving.
+
+## Need
+Compact seating for a narrow floor plan, easy to rearrange, built for daily use.
+
+## Solution
+Tabouret and Ponti for the main room, Nan Chair by the windows, the A-Line lamp and Maison shelf for display.

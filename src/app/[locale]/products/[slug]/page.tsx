@@ -73,7 +73,8 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const versionImages = p.versionImages.filter((v) => v.image).map((v) => ({ finish: v.finish, fabric: v.fabric, image: v.image as string }));
   const studio = p.gallery.find((g) => g.kind === 'studio')?.image ?? p.heroImage;
   const related = products.filter((x) => x.collection === p.collection && x.slug !== p.slug).slice(0, 6).map((x) => toCard(x, locale, collections));
-  const downloads = p.downloads.filter((x) => x.file);
+  // Only the product sheet is public. 2D / 3D production files go privately by email (DD, 29 Nov).
+  const downloads = p.downloads.filter((x) => x.file && x.kind === 'sheet');
   const features = p.features.map((f) => t(f, locale)).filter(Boolean);
   const materials = p.materials.map((m) => ({ label: t(m.label, locale), value: t(m.value, locale) })).filter((m) => m.value);
   const swatches = p.materialSwatches.filter((s) => s.image).map((s) => ({ image: s.image as string, name: t(s.name, locale) }));
@@ -282,7 +283,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
 
               <div className="downloads">
                 <h3 className="eyebrow">{dp.downloads}</h3>
-                {downloads.length ? (
+                {downloads.length > 0 && (
                   <ul>
                     {downloads.map((f, i) => (
                       <li key={i}>
@@ -293,14 +294,11 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
                       </li>
                     ))}
                   </ul>
-                ) : (
-                  <p className="prose">
-                    {dp.noDownloads}{' '}
-                    <Link className="inline-link" href={`/${locale}/contact?type=project&product=${p.slug}`}>
-                      {dp.requestFiles}
-                    </Link>
-                  </p>
                 )}
+                <p className="prose">{dp.drawingsPrivate}</p>
+                <Link className="btn btn--ghost downloads__ask" href={`/${locale}/quote?product=${p.slug}&drawings=yes`}>
+                  {dp.requestDrawings} <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </div>
             <TechnicalDrawings

@@ -23,6 +23,7 @@ export default function Footer({ locale, site, categories }: { locale: Locale; s
             <li><Link href={`/${locale}/about`}>{d.nav.about}</Link></li>
             <li><Link href={`/${locale}/products`}>{d.nav.products}</Link></li>
             <li><Link href={`/${locale}/collections`}>{d.nav.collections}</Link></li>
+            <li><Link href={`/${locale}/projects`}>{d.nav.projects}</Link></li>
             <li><Link href={`/${locale}/stores`}>{d.nav.stores}</Link></li>
             <li><Link href={`/${locale}/contact`}>{d.nav.contact}</Link></li>
           </ul>

@@ -1,0 +1,31 @@
+# DỰ ÁN MẪU để xem trước bố cục. Ảnh là ảnh minh hoạ tạm, tên và số liệu là giả định. Không hiện trên trang chính thức.
+Name: Khách sạn boutique (Dự án mẫu) | Boutique hotel (Sample project)
+Draft: yes
+Type: hotel
+Location: TP. Hồ Chí Minh, Việt Nam | Ho Chi Minh City, Vietnam
+Year: 2026
+Client: 
+Pieces: 84
+Photo: hero.jpg
+HeroFocus: 40 | 55
+Images: all
+Products: gentleman-chair, captain-chair, baron-chair, explorer-chair, commander-chair, tam-chair
+Placeholder: yes
+---
+[VI]
+Dự án mẫu minh hoạ sảnh, quầy bar và phòng nghỉ của một khách sạn boutique với ghế tre bọc da của bộ sưu tập The Nobility.
+
+## Nhu cầu
+Ghế sảnh và ghế phòng nghỉ bền với tần suất sử dụng cao, đồng bộ màu da với nội thất, giao theo từng giai đoạn.
+
+## Giải pháp
+Các mẫu Gentleman, Captain, Baron và Explorer với da cognac và đen, khung tre hoàn thiện sẫm; sản xuất theo lô và giao theo tầng.
+
+[EN]
+A sample project showing the lobby, bar and rooms of a boutique hotel with the leather-and-bamboo chairs of The Nobility.
+
+## Need
+Lobby and room seating built for heavy use, leather matched to the interior, delivered in phases.
+
+## Solution
+Gentleman, Captain, Baron and Explorer in cognac and black leather on dark-finished bamboo, made in batches and delivered floor by floor.

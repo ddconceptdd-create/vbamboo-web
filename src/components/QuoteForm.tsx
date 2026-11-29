@@ -32,11 +32,22 @@ function Inner({ products, locale, dict, search }: { products: FormProduct[]; lo
       qty: 1,
     };
   })();
-  const [lines, setLines] = useState<Line[]>([first]);
+  const sp0 = new URLSearchParams(search);
+  const fromProject = (sp0.get('products') ?? '')
+    .split(',')
+    .map((s) => products.find((x) => x.slug === s.trim()))
+    .filter((p): p is FormProduct => Boolean(p))
+    .map((p, i) => ({ id: i + 1, slug: p.slug, finish: p.finishes[0]?.key ?? '', fabric: p.fabrics[0]?.key ?? '', qty: 1 }));
+  const prefill = {
+    ptype: PROJECT_TYPES.some((c) => c.key === sp0.get('ptype')) ? (sp0.get('ptype') as string) : '',
+    notes: sp0.get('ref') ? `${dict.reference}: ${sp0.get('ref')}` : '',
+    drawings: sp0.get('drawings') === 'yes',
+  };
+  const [lines, setLines] = useState<Line[]>(fromProject.length ? fromProject : [first]);
   const [state, setState] = useState<State>('idle');
   const [done, setDone] = useState<{ ref: string; email: string } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const nextId = useRef(2);
+  const nextId = useRef(Math.max(2, fromProject.length + 1));
   const formRef = useRef<HTMLFormElement>(null);
 
   const setLine = (id: number, patch: Partial<Line>) => setLines((ls) => ls.map((l) => (l.id === id ? { ...l, ...patch } : l)));
@@ -159,7 +170,7 @@ function Inner({ products, locale, dict, search }: { products: FormProduct[]; lo
         <div className="form__row">
           <div className="field">
             <label className="field__label" htmlFor="q-ptype">{dict.projectType}</label>
-            <select id="q-ptype" name="projectType" defaultValue="">
+            <select id="q-ptype" name="projectType" defaultValue={prefill.ptype}>
               <option value="">—</option>
               {PROJECT_TYPES.map((c) => (
                 <option key={c.key} value={c.key}>{c[locale]}</option>
@@ -252,14 +263,14 @@ function Inner({ products, locale, dict, search }: { products: FormProduct[]; lo
         <fieldset className="field">
           <legend className="field__label">{dict.drawings}</legend>
           <div className="radio-row">
-            <label className="radio"><input type="radio" name="drawings" value="no" defaultChecked /> {dict.no}</label>
-            <label className="radio"><input type="radio" name="drawings" value="yes" /> {dict.yes}</label>
+            <label className="radio"><input type="radio" name="drawings" value="no" defaultChecked={!prefill.drawings} /> {dict.no}</label>
+            <label className="radio"><input type="radio" name="drawings" value="yes" defaultChecked={prefill.drawings} /> {dict.yes}</label>
           </div>
           <p className="field__hint">{dict.drawingsNote}</p>
         </fieldset>
         <div className="field">
           <label className="field__label" htmlFor="q-notes">{opt(dict.notes)}</label>
-          <textarea id="q-notes" name="notes" rows={4} />
+          <textarea id="q-notes" name="notes" rows={4} defaultValue={prefill.notes} />
         </div>
       </fieldset>
 

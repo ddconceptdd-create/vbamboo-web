@@ -401,6 +401,82 @@ export const getStores = cache(async (): Promise<Store[]> => {
 });
 
 /* --------------------------------------------------------------------------
+   Projects (content/projects/<NN-slug>/info.txt)
+   -------------------------------------------------------------------------- */
+export const PROJECT_TYPES = ['resort', 'hotel', 'villa', 'residence', 'cafe', 'restaurant', 'office', 'other'] as const;
+export type ProjectType = (typeof PROJECT_TYPES)[number];
+
+export type Project = {
+  slug: string;
+  name: Bi;
+  sample: boolean;
+  placeholder: boolean;
+  order: number;
+  type: ProjectType;
+  location: Bi;
+  year: string;
+  client: string;
+  pieces: number | null;
+  hero: string | null;
+  heroFocus: string;
+  gallery: string[];
+  products: string[];
+  intro: Bi;
+  need: Bi;
+  solution: Bi;
+  quote: { text: Bi; by: Bi } | null;
+};
+
+const quoteOf = (s: ReturnType<typeof sectionOf>) => {
+  const lines = paragraphs2(sectionText(s));
+  const by = lines.find((l) => /^[—–-]\s*/.test(l)) ?? '';
+  return { text: lines.filter((l) => l !== by).join('\n\n'), by: by.replace(/^[—–-]\s*/, '') };
+};
+const paragraphs2 = (t: string) => t.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+
+export const getProjects = cache(async (): Promise<Project[]> => {
+  const list = listFolders('projects')
+    .map((folder, i): Project | null => {
+      const doc = readDoc(`projects/${folder}`);
+      if (!doc) return null;
+      const type = field(doc, 'Type').toLowerCase().trim();
+      const imagesField = field(doc, 'Images');
+      const photo = field(doc, 'Photo');
+      const files =
+        !imagesField || /^all$/i.test(imagesField)
+          ? imagesIn(doc).filter((f) => f.toLowerCase() !== photo.toLowerCase() && !RESERVED.test(f))
+          : imagesField.split(',').map((f) => f.trim()).filter(Boolean);
+      const qVi = quoteOf(sectionOf(doc.vi, ['trích dẫn', 'quote']));
+      const qEn = quoteOf(sectionOf(doc.en, ['quote', 'trích dẫn']));
+      return {
+        slug: slugOf(doc),
+        name: biField(doc, 'Name'),
+        sample: isDraft(doc),
+        placeholder: yes(field(doc, 'Placeholder')),
+        order: orderOf(doc, (i + 1) * 10),
+        type: (PROJECT_TYPES as readonly string[]).includes(type) ? (type as ProjectType) : 'other',
+        location: biField(doc, 'Location'),
+        year: field(doc, 'Year'),
+        client: field(doc, 'Client'),
+        pieces: num(field(doc, 'Pieces')),
+        hero: fileUrl(doc, photo) ?? fileUrl(doc, files[0] ?? ''),
+        heroFocus: focusOf(field(doc, 'HeroFocus')),
+        gallery: files.map((f) => fileUrl(doc, f)).filter((u): u is string => Boolean(u)),
+        products: field(doc, 'Products').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean),
+        intro: bi(doc.vi.paragraphs[0] ?? '', doc.en.paragraphs[0] ?? doc.vi.paragraphs[0] ?? ''),
+        need: bi(sectionText(sectionOf(doc.vi, ['nhu cầu', 'need'])), sectionText(sectionOf(doc.en, ['need', 'nhu cầu']))),
+        solution: bi(sectionText(sectionOf(doc.vi, ['giải pháp', 'solution'])), sectionText(sectionOf(doc.en, ['solution', 'giải pháp']))),
+        quote: qVi.text || qEn.text ? { text: bi(qVi.text, qEn.text || qVi.text), by: bi(qVi.by, qEn.by || qVi.by) } : null,
+      };
+    })
+    .filter((x): x is Project => Boolean(x))
+    .filter(visible);
+  return byOrder(list);
+});
+
+export const getProject = cache(async (slug: string) => (await getProjects()).find((p) => p.slug === slug) ?? null);
+
+/* --------------------------------------------------------------------------
    Pages
    -------------------------------------------------------------------------- */
 /** "Video: https://youtu.be/ID" (or a YouTube watch/embed link), or a file in the folder (hero.mp4). */
@@ -554,3 +630,20 @@ export const toCard = (p: Product, locale: Locale, collections: Collection[]) =>
 
 /** Categories that currently have at least one visible product, in menu order. */
 export const getCategoriesInUse = cache(async () => new Set((await getProducts()).map((p) => p.category)));
+
+/** A project as a card, in one language. */
+export const toProjectCard = (p: Project, locale: Locale, labels: { types: Record<string, string>; pieces: (n: number) => string; placeholder: string }) => ({
+  slug: p.slug,
+  name: t(p.name, locale),
+  type: p.type,
+  typeLabel: labels.types[p.type] ?? p.type,
+  location: t(p.location, locale),
+  year: p.year,
+  intro: t(p.intro, locale),
+  pieces: p.pieces ? labels.pieces(p.pieces) : '',
+  image: p.hero,
+  focus: p.heroFocus,
+  placeholder: p.placeholder,
+  placeholderLabel: labels.placeholder,
+  sample: p.sample,
+});

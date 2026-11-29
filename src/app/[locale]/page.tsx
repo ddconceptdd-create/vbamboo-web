@@ -5,12 +5,14 @@ import HeroImage from '@/components/HeroImage';
 import HeroVideo from '@/components/HeroVideo';
 import ProductGrid from '@/components/ProductGrid';
 import { getDict, t, type Locale } from '@/i18n';
-import { getCollections, getHome, getProducts, toCard } from '@/lib/content';
+import { getCollections, getHome, getProducts, getProjects, toCard, toProjectCard } from '@/lib/content';
+import ProjectCard from '@/components/ProjectCard';
 
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
-  const [home, products, collections] = await Promise.all([getHome(), getProducts(), getCollections()]);
+  const [home, products, collections, projects] = await Promise.all([getHome(), getProducts(), getCollections(), getProjects()]);
+  const featuredProjects = projects.slice(0, 2).map((p) => toProjectCard(p, locale, d.projects));
   const heroCollection = collections.find((c) => c.slug === home?.heroCollection) ?? collections[0];
   const featured = products.filter((p) => p.featured).slice(0, 6);
   const curated = (featured.length ? featured : products.slice(0, 6)).map((p) => toCard(p, locale, collections));
@@ -93,6 +95,28 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </div>
         <ProductGrid cards={curated} locale={locale} />
       </section>
+
+      {/* 4b — Projects: the pieces at work in real spaces */}
+      {featuredProjects.length > 0 && (
+        <section className="section home-projects">
+          <div className="container">
+            <header className="section-head">
+              <div>
+                <span className="eyebrow" data-reveal>{d.projects.teaserEyebrow}</span>
+                <h2 className="section-head__title" data-reveal>{d.projects.teaserTitle}</h2>
+              </div>
+              <Link href={`/${locale}/projects`} className="link-line" data-reveal>
+                {d.projects.viewAll} <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+            </header>
+          </div>
+          <div className="project-grid">
+            {featuredProjects.map((p, i) => (
+              <ProjectCard key={p.slug} p={p} locale={locale} delay={i * 80} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 5 — The workshop and the people */}
       <section className="section workshop">

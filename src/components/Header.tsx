@@ -79,6 +79,7 @@ export default function Header({ locale, dict, searchDict, index }: Props) {
     { href: `/${locale}/about`, label: dict.about },
     { href: `/${locale}/products`, label: dict.products },
     { href: `/${locale}/collections`, label: dict.collections },
+    { href: `/${locale}/projects`, label: dict.projects },
     { href: `/${locale}/stores`, label: dict.stores },
     { href: `/${locale}/contact`, label: dict.contact },
   ];

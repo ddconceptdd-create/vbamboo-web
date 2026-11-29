@@ -17,6 +17,8 @@ type Props = {
   designer: string;
   target: string;
   scrollLabel: string;
+  /** A small label on the photo, e.g. "Placeholder image". */
+  tag?: string;
 };
 
 /**
@@ -83,6 +85,7 @@ export default function ProductHero(p: Props) {
         </div>
       </div>
       <div className="p-hero__shade" aria-hidden="true" />
+      {p.tag && <span className="ph-tag p-hero__tag">{p.tag}</span>}
       <div className="p-hero__title">
         {p.collection && (
           <Link href={p.collection.href} className="p-hero__l1">
