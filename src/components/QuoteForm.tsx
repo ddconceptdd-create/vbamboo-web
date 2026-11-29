@@ -64,7 +64,7 @@ function Inner({ products, locale, dict, search }: { products: FormProduct[]; lo
     const e: Record<string, string> = {};
     for (const el of Array.from(form.elements) as HTMLInputElement[]) {
       if (!el.name || el.type === 'hidden') continue;
-      if (el.validity.valueMissing) e[el.name] = dict.required;
+      if (el.validity.valueMissing || (el.required && !el.value.trim())) e[el.name] = dict.required;
       else if (el.type === 'email' && el.validity.typeMismatch) e[el.name] = dict.invalidEmail;
     }
     const chosen = lines.filter((l) => l.slug);
@@ -257,8 +257,9 @@ function Inner({ products, locale, dict, search }: { products: FormProduct[]; lo
           </div>
         </div>
         <div className="field">
-          <label className="field__label" htmlFor="q-address">{opt(dict.address)}</label>
-          <textarea id="q-address" name="address" rows={2} autoComplete="street-address" />
+          <label className="field__label" htmlFor="q-address">{dict.address}</label>
+          <textarea id="q-address" name="address" rows={2} autoComplete="street-address" required {...aria('address')} />
+          {err('address')}
         </div>
         <fieldset className="field">
           <legend className="field__label">{dict.drawings}</legend>

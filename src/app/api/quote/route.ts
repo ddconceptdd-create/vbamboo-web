@@ -55,7 +55,7 @@ export async function POST(req: Request) {
     drawings: b.drawings === 'yes' ? 'yes' : 'no',
     notes: str(b.notes, 2000),
   };
-  if (!o.name || !EMAIL.test(o.email) || !o.phone || !o.customerType || !items.length) {
+  if (!o.name || !EMAIL.test(o.email) || !o.phone || !o.address || !o.customerType || !items.length) {
     return NextResponse.json({ ok: false, error: 'invalid' }, { status: 422 });
   }
 
