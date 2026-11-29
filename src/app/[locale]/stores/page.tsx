@@ -26,7 +26,7 @@ export default async function StoresPage({ params }: { params: Promise<{ locale:
         {stores.length === 0 && (
           <div className="stores__empty" data-reveal>
             <p className="prose">{ds.empty}</p>
-            <Link href={`/${locale}/contact?type=general`} className="btn btn--ghost">{d.nav.contact}</Link>
+            <Link href={`/${locale}/contact?type=appointment`} className="btn btn--ghost">{d.nav.contact}</Link>
           </div>
         )}
         {stores.map((s, i) => (
@@ -34,7 +34,7 @@ export default async function StoresPage({ params }: { params: Promise<{ locale:
             <Media src={s.image} alt={s.name} ratio="3 / 2" sizes="(min-width: 960px) 40vw, 100vw" className="store__img" />
             <div className="store__body">
               <div className="store__head">
-                <span className="eyebrow">{s.kind === 'showroom' ? ds.showroom : ds.dealer}</span>
+                <span className="eyebrow">{s.kind === 'showroom' ? ds.showroom : s.kind === 'visit' ? ds.visit : ds.dealer}</span>
                 {!IS_PRODUCTION && s.sample && <span className="badge-sample">{d.common.sample}</span>}
               </div>
               <h2 className="store__name">{s.name}</h2>

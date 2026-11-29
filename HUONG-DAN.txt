@@ -127,7 +127,7 @@ BỘ SƯU TẬP
 
 SHOWROOM / ĐẠI LÝ
   Chép stores/_TEMPLATE thành stores/02-ten-cua-hang, thêm tên thư mục vào stores/index.txt.
-    Kind: showroom hoặc dealer.  Hours: giờ mở cửa, xuống dòng bằng dấu ;
+    Kind: showroom, dealer, hoặc visit (địa điểm tham quan theo lịch hẹn, chưa phải showroom).  Hours: giờ mở cửa, xuống dòng bằng dấu ;
     Map: link Google Maps (nút "Chỉ đường").  Appointment: yes = tham quan theo lịch hẹn (hiện form đặt lịch).
     Booking: link đặt lịch bên ngoài (nếu có, thay cho form).  Photo: ảnh cửa hàng (ngang 3:2).
   Chưa có cửa hàng nào hiện trên website chính thức thì trang Cửa hàng mời khách liên hệ để hẹn lịch.

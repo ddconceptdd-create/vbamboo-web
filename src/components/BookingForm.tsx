@@ -44,13 +44,9 @@ export default function BookingForm({
           <Field id={`${id}-date`} label={dict.date}>
             <input id={`${id}-date`} name="date" type="date" min={tomorrow} required />
           </Field>
-          <fieldset className="field">
-            <legend className="field__label">{dict.time}</legend>
-            <div className="radio-row">
-              <label className="radio"><input type="radio" name="slot" value="morning" defaultChecked /> {dict.morning}</label>
-              <label className="radio"><input type="radio" name="slot" value="afternoon" /> {dict.afternoon}</label>
-            </div>
-          </fieldset>
+          <Field id={`${id}-time`} label={dict.time}>
+            <input id={`${id}-time`} name="time" type="time" step={900} required />
+          </Field>
         </div>
         <div className="form__row">
           <Field id={`${id}-name`} label={formDict.name}>
@@ -62,6 +58,9 @@ export default function BookingForm({
         </div>
         <Field id={`${id}-phone`} label={`${formDict.phone} (${formDict.optional})`}>
           <input id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" />
+        </Field>
+        <Field id={`${id}-note`} label={`${dict.note} (${formDict.optional})`}>
+          <textarea id={`${id}-note`} name="message" rows={3} />
         </Field>
         <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
         <button className="btn" disabled={state === 'sending'}>{state === 'sending' ? formDict.sending : dict.book}</button>

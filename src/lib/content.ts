@@ -127,7 +127,7 @@ export type Store = {
   slug: string;
   name: string;
   sample: boolean;
-  kind: 'showroom' | 'dealer';
+  kind: 'showroom' | 'dealer' | 'visit';
   order: number;
   city: Bi;
   country: Bi;
@@ -381,7 +381,7 @@ export const getStores = cache(async (): Promise<Store[]> => {
         slug: slugOf(doc),
         name: field(doc, 'Name') || folder,
         sample: isDraft(doc),
-        kind: /^dealer|đại lý/i.test(field(doc, 'Kind')) ? 'dealer' : 'showroom',
+        kind: /^dealer|đại lý/i.test(field(doc, 'Kind')) ? 'dealer' : /^(visit|address|địa chỉ|tham quan)/i.test(field(doc, 'Kind')) ? 'visit' : 'showroom',
         order: orderOf(doc, (i + 1) * 10),
         city: biField(doc, 'City'),
         country: biField(doc, 'Country'),
