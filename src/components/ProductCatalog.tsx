@@ -91,7 +91,7 @@ export default function ProductCatalog({
       </div>
 
       {list.length ? (
-        <ProductGrid key={`${category}-${collection}`} cards={list} locale={locale} className="catalog__grid" view={view} priorityCount={6} />
+        <ProductGrid key={`${category}-${collection}`} cards={list} locale={locale} className="catalog__grid" view={view} priorityCount={4} />
       ) : (
         <p className="catalog__empty container">{dict.empty}</p>
       )}

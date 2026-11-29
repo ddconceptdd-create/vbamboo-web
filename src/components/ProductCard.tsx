@@ -23,8 +23,8 @@ export type CardProduct = {
   eyebrow?: string;
 };
 
-/** Column widths of the shared grid (6 / 5 / 4 / 3 / 2 columns), so phones never download desktop files. */
-export const GRID_SIZES = '(min-width: 1440px) 17vw, (min-width: 1200px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 34vw, 50vw';
+/** Column widths of the shared grid (4 / 3 / 2 columns), so phones never download desktop files. */
+export const GRID_SIZES = '(min-width: 1200px) 25vw, (min-width: 768px) 34vw, 50vw';
 
 /**
  * One card for every product list: image container (studio → lifestyle), then

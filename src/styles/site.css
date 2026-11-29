@@ -3746,7 +3746,7 @@ html[data-splash]:has(.p-hero) .site-header__inner {
 
 /* ==========================================================================
    Product grid & card (ProductGrid.tsx / ProductCard.tsx, DD 29 Nov)
-   Full width, 6 / 5 / 4 / 3 / 2 equal columns, 4:5 frames, information
+   Full width, 4 / 3 / 2 equal columns (DD 29 Nov, Decowood-like scale), 4:5 frames, information
    left-aligned under the image. Studio → lifestyle cross-fade on hover.
    ========================================================================== */
 .product-grid {
@@ -3769,21 +3769,12 @@ html[data-splash]:has(.p-hero) .site-header__inner {
     padding-inline: 12px;
   }
 }
-@media (min-width: 1024px) {
-  .product-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: 36px;
-    padding-inline: 16px;
-  }
-}
 @media (min-width: 1200px) {
   .product-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1440px) {
-  .product-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 6px;
+    row-gap: 40px;
+    padding-inline: 12px;
   }
 }
 .product-card {
@@ -3832,12 +3823,13 @@ html[data-splash]:has(.p-hero) .site-header__inner {
 /* Cut-outs stand on the master studio background (wall + floor), centred,
    base on the floor; never stretched, never rotated. */
 .studio-image--cutout {
-  background: #eee7dc url('/brand/studio-bg-800.webp') center / cover no-repeat;
+  background: #eee7dc url('/brand/studio-bg.webp') center / cover no-repeat;
 }
 .studio-image--cutout img {
-  inset: 16% 11% 9% !important;
-  width: 78% !important;
-  height: 75% !important;
+  /* the piece stands on the floor with air around it, as in an architectural shot */
+  inset: 24% 16% 12% !important;
+  width: 68% !important;
+  height: 64% !important;
   object-fit: contain;
   object-position: 50% 100%;
 }

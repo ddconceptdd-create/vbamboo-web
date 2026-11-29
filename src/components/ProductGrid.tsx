@@ -3,7 +3,7 @@ import type { Locale } from '@/i18n';
 
 /**
  * The one product grid of the site (all products, filters, collections, related, home):
- * full width, 6 / 5 / 4 / 3 / 2 equal columns, cards revealed row by row.
+ * full width, 4 / 3 / 2 equal columns, cards revealed row by row.
  */
 export default function ProductGrid({
   cards,
@@ -22,7 +22,7 @@ export default function ProductGrid({
   return (
     <div className={`product-grid ${className}`} data-view={view}>
       {cards.map((p, i) => (
-        <ProductCard key={p.slug} p={p} locale={locale} delay={(i % 6) * 50} priority={i < priorityCount} />
+        <ProductCard key={p.slug} p={p} locale={locale} delay={(i % 4) * 50} priority={i < priorityCount} />
       ))}
     </div>
   );
