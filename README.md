@@ -93,3 +93,19 @@ Photos are the catalogue exports (mostly 1,376 px wide) and several carry a smal
 ## Catalogue import
 
 The 2026 catalogue was imported from the Canva export (scripts in the git history, commit `cf820c3`), then converted into the `content/` folders. Edit `content/` directly from now on.
+
+## Quote requests and order emails
+
+- `/vi/quote` (`/en/quote`): quote / order request form. "Enquire to purchase" on a product page opens it with the piece and version pre-filled.
+- On submit (`/api/quote`): an email to the VBamboo inbox (reply goes to the client) and an automatic confirmation to the client, with a reference `VB-YYMMDD-XXXX`.
+- The team email has a button to the **order desk** (`/vi/orders/desk`, not linked on the site). The request travels inside the link, signed, so no database is needed. There VBamboo previews and sends, in the client's language, "Order confirmed + delivery date" (payment link optional) and "Shipped" (carrier, tracking). Each is copied to the inbox.
+
+Vercel environment variables:
+
+| Variable | What |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key (without it, emails are only written to the server log) |
+| `ENQUIRY_TO` | VBamboo inbox for requests, comma-separated for several |
+| `ENQUIRY_FROM` | Sender, e.g. `VBamboo <orders@vbamboo.vn>`; the domain must be verified in Resend |
+| `ORDER_DESK_PASSWORD` | Password for the order desk |
+| `ORDER_SECRET` | Long random string that signs the desk links (falls back to the password) |
