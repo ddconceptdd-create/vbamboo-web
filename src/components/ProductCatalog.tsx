@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import ProductCard, { type CardProduct } from './ProductCard';
+import ProductGrid from './ProductGrid';
+import type { CardProduct } from './ProductCard';
 import { CATEGORIES, getDict, type Locale } from '@/i18n';
 
 type Card = CardProduct & { collection: string | null };
@@ -20,7 +21,6 @@ export default function ProductCatalog({
   const [category, setCategory] = useState<string | null>(null);
   const [collection, setCollection] = useState<string | null>(null);
   const [view, setView] = useState<'studio' | 'room'>('studio');
-  const labels = { studio: dict.viewStudio, room: dict.viewRoom, toggle: dict.toggleView };
 
   useEffect(() => {
     const read = () => {
@@ -49,7 +49,7 @@ export default function ProductCatalog({
 
   return (
     <>
-      <div className="filters">
+      <div className="filters container">
         <div className="filters__row" role="group" aria-label={dict.byCategory}>
           <span className="filters__label eyebrow">{dict.byCategory}</span>
           <div className="filters__chips">
@@ -78,7 +78,7 @@ export default function ProductCatalog({
         </div>
       </div>
 
-      <div className="catalog__bar">
+      <div className="catalog__bar container">
         <p className="catalog__count" aria-live="polite">{dict.count(list.length)}</p>
         <div className="view-switch" role="group" aria-label={dict.view}>
           <button type="button" aria-pressed={view === 'studio'} onClick={() => setView('studio')}>
@@ -91,13 +91,9 @@ export default function ProductCatalog({
       </div>
 
       {list.length ? (
-        <div className="product-grid catalog__grid" data-view={view} key={`${category}-${collection}`}>
-          {list.map((p, i) => (
-            <ProductCard key={p.slug} p={p} locale={locale} delay={(i % 3) * 90} labels={labels} />
-          ))}
-        </div>
+        <ProductGrid key={`${category}-${collection}`} cards={list} locale={locale} className="catalog__grid" view={view} priorityCount={6} />
       ) : (
-        <p className="catalog__empty">{dict.empty}</p>
+        <p className="catalog__empty container">{dict.empty}</p>
       )}
     </>
   );

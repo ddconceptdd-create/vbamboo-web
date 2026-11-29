@@ -576,45 +576,6 @@ main {
   max-width: 22ch;
 }
 
-.product-grid {
-  display: grid;
-  gap: clamp(32px, 4vw, 56px) clamp(16px, 2.4vw, 32px);
-  grid-template-columns: 1fr;
-}
-@media (min-width: 640px) {
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (min-width: 1100px) {
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-.product-card__link {
-  display: block;
-}
-.product-card__media img {
-  transition: transform 1200ms var(--ease-out);
-}
-.product-card__link:hover .product-card__media img {
-  transform: scale(1.04);
-}
-.product-card__meta {
-  padding-top: 18px;
-}
-.product-card__title {
-  margin-top: 6px;
-  font-size: var(--fs-lg);
-  font-weight: 300;
-}
-.product-card__type {
-  display: block;
-  margin-top: 4px;
-  font-size: var(--fs-sm);
-  color: var(--ink-muted);
-}
-
 .workshop {
   background: var(--paper);
 }
@@ -1916,34 +1877,6 @@ main {
   }
 }
 
-/* Cards: silhouette, cross-fading to the architectural photo on hover */
-.product-card__media {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--paper);
-}
-.product-card__media > .media {
-  position: absolute;
-  inset: 0;
-}
-.product-card__hover {
-  opacity: 0;
-  transition: opacity 700ms var(--ease-out);
-}
-@media (hover: hover) {
-  .product-card__link:hover .product-card__hover,
-  .product-card__link:focus-visible .product-card__hover {
-    opacity: 1;
-  }
-}
-.product-card__media .media img {
-  transition: transform 1200ms var(--ease-out);
-}
-.product-card__link:hover .product-card__media .media img {
-  transform: scale(1.03);
-}
-
 /* Specs: features, swatches and materials (static) */
 .specs-main {
   display: grid;
@@ -2565,49 +2498,6 @@ blockquote.textures__story::before {
   background: var(--charcoal);
   color: var(--ivory);
 }
-.catalog__grid[data-view='room'] .product-card__hover,
-.product-card[data-room] .product-card__hover {
-  opacity: 1;
-}
-.product-card {
-  position: relative;
-}
-.card-toggle {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  z-index: 2;
-  display: none;
-  padding: 3px;
-  border: 0;
-  border-radius: 999px;
-  background: rgb(246 241 231 / 0.9);
-  box-shadow: 0 1px 6px rgb(0 0 0 / 0.12);
-  min-height: 44px;
-  align-items: center;
-}
-.card-toggle span {
-  padding: 8px 10px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-.card-toggle span[data-on] {
-  background: var(--charcoal);
-  color: var(--ivory);
-}
-@media (hover: none) {
-  .card-toggle {
-    display: inline-flex;
-  }
-}
-.catalog__grid[data-view='room'] .card-toggle {
-  display: none;
-}
-
 /* -- Product page ----------------------------------------------------------- */
 .p-open__frame {
   position: relative;
@@ -3852,4 +3742,243 @@ html[data-splash]:has(.p-hero) .site-header__inner {
 }
 #intro:focus {
   outline: none;
+}
+
+/* ==========================================================================
+   Product grid & card (ProductGrid.tsx / ProductCard.tsx, DD 29 Nov)
+   Full width, 6 / 5 / 4 / 3 / 2 equal columns, 4:5 frames, information
+   left-aligned under the image. Studio → lifestyle cross-fade on hover.
+   ========================================================================== */
+.product-grid {
+  --ge: cubic-bezier(0.22, 1, 0.36, 1);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 6px;
+  row-gap: 24px;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding-inline: 8px;
+  box-sizing: border-box;
+}
+@media (min-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 32px;
+    padding-inline: 12px;
+  }
+}
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 36px;
+    padding-inline: 16px;
+  }
+}
+@media (min-width: 1200px) {
+  .product-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1440px) {
+  .product-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+.product-card {
+  position: relative;
+  min-width: 0;
+}
+.js .product-card[data-reveal] {
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 500ms var(--ge),
+    transform 550ms var(--ge);
+  transition-delay: var(--d, 0ms);
+}
+.js .product-card[data-reveal].is-in {
+  transform: none;
+}
+.product-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 0;
+  background-color: #eee7dc;
+}
+.product-image .studio-image,
+.product-image .lifestyle-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    opacity 600ms var(--ge),
+    transform 750ms var(--ge);
+}
+.product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.studio-image {
+  opacity: 1;
+}
+/* Cut-outs stand on the master studio background (wall + floor), centred,
+   base on the floor; never stretched, never rotated. */
+.studio-image--cutout {
+  background: #eee7dc url('/brand/studio-bg-800.webp') center / cover no-repeat;
+}
+.studio-image--cutout img {
+  inset: 16% 11% 9% !important;
+  width: 78% !important;
+  height: 75% !important;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.studio-image--white img {
+  mix-blend-mode: multiply;
+}
+.lifestyle-image {
+  opacity: 0;
+  transform: scale(1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .product-card[data-ready]:hover .studio-image,
+  .product-card[data-ready]:focus-within .studio-image {
+    opacity: 0;
+  }
+  .product-card[data-ready]:hover .lifestyle-image,
+  .product-card[data-ready]:focus-within .lifestyle-image {
+    opacity: 1;
+    transform: scale(1.025);
+  }
+}
+.product-card[data-room] .studio-image,
+.catalog__grid[data-view='room'] .studio-image {
+  opacity: 0;
+}
+.product-card[data-room] .lifestyle-image,
+.catalog__grid[data-view='room'] .lifestyle-image {
+  opacity: 1;
+}
+.catalog__grid[data-view='room'] .product-card:not(:has(.lifestyle-image)) .studio-image {
+  opacity: 1;
+}
+/* Touch screens: two small dots say "there is a second photo". */
+.product-image__dots {
+  display: none;
+}
+@media (hover: none) {
+  .product-image__dots {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    z-index: 1;
+    display: flex;
+    gap: 4px;
+  }
+  .product-image__dots::before,
+  .product-image__dots::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgb(35 35 31 / 0.55);
+    transition: opacity 300ms var(--ge);
+  }
+  .product-image__dots::after {
+    opacity: 0.35;
+  }
+  .product-card[data-room] .product-image__dots::before {
+    opacity: 0.35;
+  }
+  .product-card[data-room] .product-image__dots::after {
+    opacity: 1;
+  }
+}
+.product-card__meta {
+  padding-top: 12px;
+  text-align: left;
+}
+.product-card__eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.product-card__title {
+  margin: 5px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #282622;
+}
+.product-card__name {
+  color: inherit;
+  text-decoration: none;
+}
+.product-card__name:hover,
+.product-card__name:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.product-card__desc {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #807a70;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 767px) {
+  .product-card__title {
+    font-size: 13px;
+  }
+  .product-card__desc {
+    font-size: 11px;
+  }
+}
+/* Filters and collection changes: a short fade, no layout shift. */
+.catalog__grid {
+  animation: grid-fade 300ms var(--ease-out, ease) both;
+}
+@keyframes grid-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* Listing → product: a light page crossfade (the card and hero photos differ). */
+.product.page-enter {
+  animation-duration: 350ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-image .studio-image,
+  .product-image .lifestyle-image,
+  .catalog__grid {
+    transition-duration: 1ms;
+    animation: none;
+  }
+  .js .product-card[data-reveal] {
+    transform: none;
+  }
+}
+/* White-background shots: the original (multiplied) gives the floor shadow,
+   its transparent copy on top keeps whites solid. */
+.studio-image--white img.studio-image__cut {
+  mix-blend-mode: normal;
 }

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Media from '@/components/Media';
-import ProductCard from '@/components/ProductCard';
+import ProductGrid from '@/components/ProductGrid';
 import ProductSubnav from '@/components/ProductSubnav';
 import ZoomLightbox from '@/components/ZoomLightbox';
 import ModelViewer from '@/components/ModelViewer';
@@ -72,7 +72,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const fabrics = p.upholstery.map(opt);
   const versionImages = p.versionImages.filter((v) => v.image).map((v) => ({ finish: v.finish, fabric: v.fabric, image: v.image as string }));
   const studio = p.gallery.find((g) => g.kind === 'studio')?.image ?? p.heroImage;
-  const related = products.filter((x) => x.collection === p.collection && x.slug !== p.slug).slice(0, 3).map((x) => toCard(x, locale, collections));
+  const related = products.filter((x) => x.collection === p.collection && x.slug !== p.slug).slice(0, 6).map((x) => toCard(x, locale, collections));
   const downloads = p.downloads.filter((x) => x.file);
   const features = p.features.map((f) => t(f, locale)).filter(Boolean);
   const materials = p.materials.map((m) => ({ label: t(m.label, locale), value: t(m.value, locale) })).filter((m) => m.value);
@@ -373,13 +373,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         </div>
 
         {related.length > 0 && (
-          <div className="container related">
-            <h3 className="eyebrow">{dp.related}</h3>
-            <div className="product-grid">
-              {related.map((r, i) => (
-                <ProductCard key={r.slug} p={r} locale={locale} delay={i * 100} />
-              ))}
-            </div>
+          <div className="related">
+            <h3 className="eyebrow container">{dp.related}</h3>
+            <ProductGrid cards={related} locale={locale} />
           </div>
         )}
       </section>

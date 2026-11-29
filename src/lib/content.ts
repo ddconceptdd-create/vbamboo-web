@@ -71,6 +71,10 @@ export type Product = {
   heroImage: string | null;
   heroStyle: 'cutout' | 'photo';
   cardImage: string | null;
+  /** Card studio shot already composed on the master studio background (StudioPhoto), 4:5. */
+  studioImage: string | null;
+  /** Transparent version of a white-background studio shot (CardCutout), for the card's studio background. */
+  cardCutout: string | null;
   heroAlt: Bi;
   gallery: { image: string | null; kind: GalleryKind; alt: Bi }[];
   dimensions: { width: number | null; depth: number | null; height: number | null; seatHeight: number | null; approved: boolean };
@@ -253,6 +257,8 @@ function readProduct(folder: string, order: number): Product | null {
     heroImage,
     heroStyle: style,
     cardImage: card,
+    studioImage: fileUrl(doc, field(doc, 'StudioPhoto')),
+    cardCutout: fileUrl(doc, field(doc, 'CardCutout')),
     heroAlt: bi(`${name}, toàn bộ sản phẩm`, `${name}, full view`),
     gallery,
     dimensions: { width, depth, height, seatHeight: num(field(doc, 'SeatHeight')), approved: yes(field(doc, 'SizeApproved')) },
@@ -537,10 +543,12 @@ export const toCard = (p: Product, locale: Locale, collections: Collection[]) =>
   collection: p.collection,
   collectionName: collections.find((c) => c.slug === p.collection)?.name ?? null,
   typeLabel: t(p.typeLabel, locale),
-  image: p.heroImage,
-  imageStyle: p.heroStyle,
+  image: p.studioImage ?? p.heroImage,
+  imageStyle: p.studioImage ? ('photo' as const) : p.heroStyle,
+  cutoutImage: p.studioImage ? null : p.cardCutout,
   hoverImage: p.cardImage && p.cardImage !== p.heroImage ? p.cardImage : null,
   alt: t(p.heroAlt, locale) || productName(p, locale),
+  hoverAlt: (locale === 'vi' ? `${productName(p, locale)} trong không gian` : `${productName(p, locale)} in situ`),
   sample: p.sample,
 });
 

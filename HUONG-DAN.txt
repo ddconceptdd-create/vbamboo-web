@@ -67,6 +67,9 @@ THÊM SẢN PHẨM MỚI
     Photo         ảnh giới thiệu.   PhotoStyle: cutout (ảnh tách nền / studio nền trắng, hiện nguyên chiếc)
                   hoặc photo (ảnh không gian, phủ kín khung)
     CardPhoto     ảnh không gian hiện khi rê chuột lên thẻ sản phẩm
+    StudioPhoto   ảnh studio cho thẻ sản phẩm, đã ghép sẵn trên nền studio chung, khung 4:5 (1600 x 2000),
+                  góc 3/4. Chưa có: web tự đặt ảnh tách nền (Photo) lên nền studio chung.
+    CardCutout    bản tách nền trong suốt của ảnh nền trắng (tạm thời), để đặt lên nền studio chung
     HeroPhoto     ảnh mở đầu toàn màn hình (mặc định: ảnh room đầu tiên)
     HeroPhotoMobile  ảnh dọc riêng cho điện thoại (không bắt buộc)
     HeroFocus     điểm giữ trong khung ảnh mở đầu: % ngang | % dọc (vd 40 | 55)

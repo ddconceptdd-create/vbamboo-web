@@ -3,7 +3,7 @@ import Media from '@/components/Media';
 import CollectionShowcase from '@/components/CollectionShowcase';
 import HeroImage from '@/components/HeroImage';
 import HeroVideo from '@/components/HeroVideo';
-import ProductCard from '@/components/ProductCard';
+import ProductGrid from '@/components/ProductGrid';
 import { getDict, t, type Locale } from '@/i18n';
 import { getCollections, getHome, getProducts, toCard } from '@/lib/content';
 
@@ -90,12 +90,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               {d.common.viewAll} <span className="arrow" aria-hidden="true">→</span>
             </Link>
           </header>
-          <div className="product-grid">
-            {curated.map((p, i) => (
-              <ProductCard key={p.slug} p={p} locale={locale} delay={(i % 3) * 120} />
-            ))}
-          </div>
         </div>
+        <ProductGrid cards={curated} locale={locale} />
       </section>
 
       {/* 5 — The workshop and the people */}

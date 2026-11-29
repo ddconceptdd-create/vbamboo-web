@@ -1,7 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import Media from './Media';
-import CardViewToggle from './CardViewToggle';
-import SwipeView from './SwipeView';
+import CardTouch from './CardTouch';
 import { categoryLabel, type Locale } from '@/i18n';
 
 export type CardProduct = {
@@ -10,50 +9,70 @@ export type CardProduct = {
   category: string;
   collectionName?: string | null;
   typeLabel?: string;
+  /** Studio image: a composed 4:5 studio photo, or a cut-out placed on the master studio background. */
   image: string | null;
   imageStyle?: 'cutout' | 'photo';
+  /** Transparent copy of a white-background shot: drawn over it, the original then only lends its shadow. */
+  cutoutImage?: string | null;
+  /** Lifestyle image: the same piece in an architectural space (cross-fades in on hover / first tap). */
   hoverImage?: string | null;
   alt: string;
+  hoverAlt?: string;
   sample?: boolean;
+  /** Line 1 override, e.g. the category on a collection's own page. */
+  eyebrow?: string;
 };
 
-/**
- * The piece shown whole on ivory (studio shot, to compare forms); on hover
- * (pointer devices) it cross-fades to the same piece in a room or on a patio,
- * to judge its scale. On touch screens: the Studio / Room button or a swipe.
- */
-export type CardLabels = { studio: string; room: string; toggle: string };
+/** Column widths of the shared grid (6 / 5 / 4 / 3 / 2 columns), so phones never download desktop files. */
+export const GRID_SIZES = '(min-width: 1440px) 17vw, (min-width: 1200px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 34vw, 50vw';
 
+/**
+ * One card for every product list: image container (studio → lifestyle), then
+ * collection or category, name and a short description, left-aligned under the image.
+ */
 export default function ProductCard({
   p,
   locale,
   delay = 0,
-  sizes,
-  labels,
+  sizes = GRID_SIZES,
+  priority = false,
 }: {
   p: CardProduct;
   locale: Locale;
   delay?: number;
   sizes?: string;
-  labels?: CardLabels;
+  priority?: boolean;
 }) {
-  const s = sizes ?? '(min-width: 1200px) 33vw, (min-width: 700px) 50vw, 100vw';
+  const href = `/${locale}/products/${p.slug}`;
   const cutout = p.imageStyle !== 'photo';
+  // A white studio background (JPEG) melts into the plaster wall; transparent cut-outs sit on it as they are.
+  const whiteBg = cutout && !!p.image && /\.jpe?g$/i.test(p.image);
+  const line1 = p.eyebrow ?? p.collectionName ?? categoryLabel(p.category, locale, true);
+  const line3 = p.typeLabel || categoryLabel(p.category, locale, true);
   return (
     <article className="product-card" data-reveal style={{ '--d': `${delay}ms` } as React.CSSProperties}>
-      <Link href={`/${locale}/products/${p.slug}`} className="product-card__link">
-        <div className={`product-card__media${p.hoverImage ? ' product-card__media--hover' : ''}`}>
-          <Media src={p.image} alt={p.alt} sizes={s} contain={cutout} className={cutout ? 'media--silhouette' : ''} />
-          {p.hoverImage && <Media src={p.hoverImage} alt="" sizes={s} className="product-card__hover" />}
-          {p.hoverImage && labels && <SwipeView />}
-        </div>
-        <div className="product-card__meta">
-          {p.collectionName && <span className="eyebrow">{p.collectionName}</span>}
-          <h3 className="product-card__title">{p.title}</h3>
-          <span className="product-card__type">{p.typeLabel || categoryLabel(p.category, locale, true)}</span>
-        </div>
+      <Link href={href} className="product-image" tabIndex={-1} aria-hidden="true" data-lifestyle={p.hoverImage ? '' : undefined}>
+        <span className={`studio-image${cutout ? ' studio-image--cutout' : ''}${whiteBg ? ' studio-image--white' : ''}`}>
+          {p.image && <Image src={p.image} alt="" fill sizes={sizes} priority={priority} />}
+          {whiteBg && p.cutoutImage && <Image src={p.cutoutImage} alt="" fill sizes={sizes} priority={priority} className="studio-image__cut" />}
+        </span>
+        {p.hoverImage && (
+          <span className="lifestyle-image">
+            <Image src={p.hoverImage} alt="" fill sizes={sizes} />
+          </span>
+        )}
+        {p.hoverImage && <span className="product-image__dots" />}
       </Link>
-      {p.hoverImage && labels && <CardViewToggle labels={labels} />}
+      {p.hoverImage && <CardTouch />}
+      <div className="product-card__meta">
+        {line1 && <span className="product-card__eyebrow">{line1}</span>}
+        <h3 className="product-card__title">
+          <Link href={href} className="product-card__name">
+            {p.title}
+          </Link>
+        </h3>
+        {line3 && <p className="product-card__desc">{line3}</p>}
+      </div>
     </article>
   );
 }

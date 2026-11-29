@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Media from '@/components/Media';
 import CollectionHero from '@/components/CollectionHero';
+import ProductGrid from '@/components/ProductGrid';
 import { LOCALES, categoryLabel, getDict, t, type Locale } from '@/i18n';
-import { getCollection, getCollections, getProducts, IS_PRODUCTION, productName } from '@/lib/content';
+import { getCollection, getCollections, getProducts, IS_PRODUCTION, productName, toCard } from '@/lib/content';
 
 export async function generateStaticParams() {
   const cs = await getCollections();
@@ -103,24 +103,11 @@ export default async function CollectionPage({ params }: { params: Promise<{ loc
               <h2 className="section-head__title" data-reveal>{d.collections.pieces}</h2>
             </div>
           </header>
-          <ol className="pieces">
-            {products.map((p, i) => (
-              <li key={p.slug} className="piece" data-reveal style={{ '--d': `${(i % 2) * 120}ms` } as React.CSSProperties}>
-                <Link href={`/${locale}/products/${p.slug}`} className="piece__link">
-                  <Media src={p.gallery.find((g) => g.kind === 'architectural')?.image ?? p.heroImage} alt={productName(p, locale)} ratio="3 / 2" sizes="(min-width: 960px) 50vw, 100vw" />
-                  <div className="piece__meta">
-                    <span className="piece__num">{String(i + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3 className="piece__name">{productName(p, locale)}</h3>
-                      <p className="piece__type">{t(p.typeLabel, locale) || categoryLabel(p.category, locale, true)}</p>
-                    </div>
-                    <span className="link-line piece__cta">{d.common.viewProduct} <span className="arrow" aria-hidden="true">→</span></span>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ol>
         </div>
+        <ProductGrid
+          cards={products.map((p) => ({ ...toCard(p, locale, [c]), eyebrow: categoryLabel(p.category, locale, true) }))}
+          locale={locale}
+        />
       </section>
     </div>
   );

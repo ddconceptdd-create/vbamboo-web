@@ -19,7 +19,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
         <h1 className="page-head__title" data-reveal>{d.products.title}</h1>
         <p className="lead page-head__lead" data-reveal style={{ '--d': '100ms' } as React.CSSProperties}>{d.products.lead}</p>
       </header>
-      <section className="container catalog">
+      <section className="catalog">
         <ProductCatalog
           products={products.map((p) => toCard(p, locale, collections))}
           collections={collections.map((c) => ({ slug: c.slug, name: c.name }))}
