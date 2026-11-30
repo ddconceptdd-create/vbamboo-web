@@ -3109,9 +3109,9 @@ blockquote.textures__story::before {
    the ivory bar fills in once the visitor scrolls. Other pages: ivory bar. */
 .site-header {
   transition:
-    background-color 450ms var(--ease),
-    border-color 450ms var(--ease),
-    color 450ms var(--ease);
+    background-color 400ms var(--ease),
+    border-color 400ms var(--ease),
+    color 400ms var(--ease);
 }
 .site-header[data-over] {
   background: transparent;
@@ -4637,4 +4637,86 @@ html[data-splash]:has(.p-hero) .site-header__inner {
   .cat-nav__label::after {
     transition: none;
   }
+}
+
+/* ==========================================================================
+   About opening (AboutHero.tsx): the forest is the subject; the slogan sits
+   centred on two thin, widely spaced lines. The bar stays transparent over
+   the whole opening and fills in ivory once the photo has scrolled past it.
+   ========================================================================== */
+.p-hero--about .p-hero__media {
+  inset: 0 0 -64px; /* spare edge for the 56px drift */
+}
+.p-hero--about .p-hero__img {
+  animation-duration: 1800ms;
+}
+.p-hero--about .p-hero__img img {
+  object-position: 50% 50%;
+}
+.p-hero--about .p-hero__shade {
+  /* ~18% veil, a little more at the top so the menu reads */
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.34) 0%, rgb(0 0 0 / 0.18) 24%, rgb(0 0 0 / 0.18) 100%);
+}
+.a-hero__title {
+  gap: 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+  font-size: clamp(26px, 2.5vw, 48px);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: 0.35em;
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.12);
+}
+.a-hero__title > .a-hero__line {
+  display: block;
+  padding-inline-start: 0.35em; /* balance the trailing letter-space so each line centres */
+  animation: a-hero-line 1000ms var(--pe) 500ms both;
+}
+.a-hero__title > .a-hero__line + .a-hero__line {
+  animation-delay: 750ms;
+}
+.p-hero--about .p-hero__down {
+  animation-delay: 1300ms;
+}
+@keyframes a-hero-line {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1199px) {
+  .a-hero__title {
+    font-size: clamp(28px, 3.6vw, 36px);
+    letter-spacing: 0.24em;
+  }
+  .a-hero__title > .a-hero__line {
+    padding-inline-start: 0.24em;
+  }
+}
+@media (max-width: 699px) {
+  .a-hero__title {
+    font-size: clamp(18px, 5.6vw, 26px);
+    letter-spacing: 0.15em;
+    line-height: 1.7;
+  }
+  .a-hero__title > .a-hero__line {
+    padding-inline-start: 0.15em;
+  }
+  .p-hero--about .p-hero__img img {
+    object-position: 55% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a-hero__title > .a-hero__line {
+    animation: none;
+  }
+}
+html[data-splash] .a-hero__line {
+  animation-play-state: paused;
 }
