@@ -574,18 +574,30 @@ export const getHome = cache(async () => {
   };
 });
 
+export type AboutImage = { src: string | null; file: string; caption: Bi };
+export type AboutChapter = { eyebrow: Bi; title: Bi; text: Bi; statement: Bi; images: AboutImage[] };
+
+/**
+ * About page as a story in chapters (## Name | Title). Inside a chapter:
+ *   Ảnh/Photo: file | Chú thích | Caption   (one line per picture; the first is the main one)
+ *   Tuyên ngôn/Statement: one short line
+ * A listed picture whose file is missing keeps its place (src null → blurred tile).
+ */
 export const getAbout = cache(async () => {
   const doc = readDoc('about');
   if (!doc) return null;
   const special = ['trích dẫn', 'quote', 'giá trị cốt lõi', 'core values', 'values'];
+  const PIC = /^\s*(?:Ảnh|Anh|Photo|Image)\s*:\s*(.*)$/i;
+  const STATEMENT = /^\s*(?:Tuyên ngôn|Tuyen ngon|Statement)\s*:\s*(.*)$/i;
   const chapters = (b: Block) =>
     b.sections
       .filter((s) => !special.includes(s.heading.toLowerCase()))
       .map((s) => {
         const [eyebrow, title] = s.heading.includes('|') ? cells(s.heading) : ['', s.heading];
-        const img = s.lines.map((l) => l.match(/^\s*(?:Ảnh|Anh|Photo|Image)\s*:\s*(.+)$/i)?.[1]).find(Boolean) ?? '';
-        const lines = s.lines.filter((l) => !/^\s*(?:Ảnh|Anh|Photo|Image)\s*:/i.test(l));
-        return { eyebrow, title, img, text: sectionText({ heading: '', lines }) };
+        const pics = s.lines.map((l) => l.match(PIC)?.[1]).filter((v): v is string => Boolean(v?.trim())).map(cells);
+        const statement = s.lines.map((l) => l.match(STATEMENT)?.[1]).find(Boolean) ?? '';
+        const lines = s.lines.filter((l) => !PIC.test(l) && !STATEMENT.test(l));
+        return { eyebrow, title, pics, statement: statement.trim(), text: sectionText({ heading: '', lines }) };
       });
   const vi = chapters(doc.vi);
   const en = chapters(doc.en);
@@ -598,17 +610,24 @@ export const getAbout = cache(async () => {
   const ve = values(doc.en);
   return {
     title: biField(doc, 'Title'),
-    lead: both(doc, (b) => b.paragraphs.join('\n\n')),
     heroImage: fileUrl(doc, field(doc, 'Photo')),
-    chapters: Array.from({ length: Math.max(vi.length, en.length) }, (_, i) => ({
-      eyebrow: bi(vi[i]?.eyebrow ?? '', en[i]?.eyebrow ?? ''),
-      title: bi(vi[i]?.title ?? '', en[i]?.title ?? ''),
-      text: bi(vi[i]?.text ?? '', en[i]?.text ?? ''),
-      image: fileUrl(doc, vi[i]?.img || en[i]?.img || ''),
-      alt: bi(vi[i]?.title ?? '', en[i]?.title ?? ''),
-    })),
-    quote: both(doc, (b) => sectionText(sectionOf(b, ['trích dẫn', 'quote']))),
-    quoteImage: fileUrl(doc, field(doc, 'QuotePhoto')),
+    chapters: Array.from({ length: Math.max(vi.length, en.length) }, (_, i): AboutChapter => {
+      const a = vi[i];
+      const e = en[i];
+      const pics = (a?.pics.length ? a.pics : e?.pics) ?? [];
+      return {
+        eyebrow: bi(a?.eyebrow ?? '', e?.eyebrow || a?.eyebrow || ''),
+        title: bi(a?.title ?? '', e?.title || a?.title || ''),
+        text: bi(a?.text ?? '', e?.text || a?.text || ''),
+        statement: bi(a?.statement ?? '', e?.statement || a?.statement || ''),
+        images: pics.map(([file = ''], k) => {
+          // captions: "file | VI | EN" (either half may be empty; EN falls back to VI)
+          const cv = a?.pics[k]?.[1] ?? '';
+          const ce = e?.pics[k]?.[2] || a?.pics[k]?.[2] || cv;
+          return { file, src: fileUrl(doc, file), caption: bi(cv, ce) };
+        }),
+      };
+    }),
     principles: Array.from({ length: Math.max(vv.length, ve.length) }, (_, i) => ({
       title: bi(vv[i]?.title ?? '', ve[i]?.title ?? ''),
       text: bi(vv[i]?.text ?? '', ve[i]?.text ?? ''),
