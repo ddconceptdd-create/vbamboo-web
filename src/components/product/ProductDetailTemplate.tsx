@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import EnquireButton from '@/components/EnquireButton';
 import ProductConfigurator, { type Option } from '@/components/ProductConfigurator';
 import ProductFinishSelector from '@/components/ProductFinishSelector';
@@ -15,9 +14,13 @@ import MaterialMosaic from './MaterialMosaic';
 import PurchaseInquiry from './PurchaseInquiry';
 import RelatedProducts from './RelatedProducts';
 import SelectedVersion from './SelectedVersion';
-import Slot, { type SlotImage } from './Slot';
+import type { SlotImage } from './Slot';
 import SpatialGallery from './SpatialGallery';
-import TechSpecs from './TechSpecs';
+import DrawingRequest from './DrawingRequest';
+import HorizontalDimensionsTable from './HorizontalDimensionsTable';
+import InteractiveProductViewer from './InteractiveProductViewer';
+import OrthographicDrawingGrid from './OrthographicDrawingGrid';
+import ProductTechnicalSection from './ProductTechnicalSection';
 
 const fmt = (n: number) => n.toLocaleString('en-US').replace(/,/g, ' ');
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -131,10 +134,15 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
     { id: 'spaces', label: dp.nav.spaces },
     { id: 'materials', label: dp.nav.materials },
     { id: 'size', label: dp.nav.size },
+    ...(p.model ? [{ id: 'viewer', label: dp.nav.model }] : []),
     ...(hasConfigurator || hasEditions ? [{ id: 'versions', label: dp.nav.versions }] : []),
     { id: 'enquire', label: dp.nav.enquire },
   ];
-  const drawingList = p.drawings.map((x) => ({ image: x.image, caption: t(x.caption, locale), background: x.background }));
+  // Line versions (charcoal on transparent) where they exist; the originals otherwise.
+  const drawingList = p.drawings.map((x) => ({ image: x.line ?? x.image, caption: t(x.caption, locale), background: x.line ? ('light' as const) : x.background }));
+  const orthoDrawings = p.drawings
+    .map((x) => ({ src: (x.line ?? x.image) as string, caption: t(x.caption, locale), view: x.view }))
+    .filter((x) => x.src);
   const drawing = (
     <TechnicalDrawings
       drawings={drawingList}
@@ -142,8 +150,6 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
       labels={{ front: dp.front, side: dp.side, plan: dp.plan, schematic: dp.schematic, mm: dp.mm, open: dp.openDrawing }}
     />
   );
-  // Nothing to draw (no drawing file, no published size): keep the place with a blurred stand-in.
-  const hasDrawing = drawingList.some((x) => x.image) || !!dims;
   const dimsLine = dims && (
     <p className="dims__headline">
       {[dims.width, dims.depth, dims.height].map((n) => (n ? fmt(n) : '—')).join(' × ')} <span>{dp.mm}</span>
@@ -235,39 +241,49 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         enlarge={dp.enlarge}
       />
 
-      {/* 7 — Technical specifications */}
-      <TechSpecs
+      {/* 7 — Size & drawings: orthographic drawings beside the 3D viewer, then the dimension table */}
+      <ProductTechnicalSection
         id="size"
+        viewerId={p.model ? 'viewer' : null}
         eyebrow={dp.nav.size}
         title={dp.specsTitle}
-        headline={dimsLine}
-        rows={[
-          ...(dims
-            ? [
-                ...(dims.width ? [{ label: dp.width, value: `${fmt(dims.width)} ${dp.mm}` }] : []),
-                ...(dims.depth ? [{ label: dp.depth, value: `${fmt(dims.depth)} ${dp.mm}` }] : []),
-                ...(dims.height ? [{ label: dp.height, value: `${fmt(dims.height)} ${dp.mm}` }] : []),
-                ...(dims.seatHeight ? [{ label: dp.seatHeight, value: `${fmt(dims.seatHeight)} ${dp.mm}` }] : []),
-              ]
-            : []),
+        drawings={
+          orthoDrawings.length ? <OrthographicDrawingGrid drawings={orthoDrawings} enlarge={dp.enlarge} /> : null
+        }
+        viewer={
+          <InteractiveProductViewer
+            model={p.model ? { src: p.model.src, poster: p.model.poster } : null}
+            fallback={studios[0]?.src ?? p.heroImage}
+            alt={name}
+            labels={dp.viewer}
+          />
+        }
+        table={
+          dims ? (
+            <HorizontalDimensionsTable
+              label={dp.tbl.size}
+              unit={dp.mm}
+              columns={[
+                ...(dims.width ? [{ label: dp.tbl.width, value: fmt(dims.width) }] : []),
+                ...(dims.depth ? [{ label: dp.tbl.depth, value: fmt(dims.depth) }] : []),
+                ...(dims.height ? [{ label: dp.tbl.height, value: fmt(dims.height) }] : []),
+                ...(dims.seatHeight ? [{ label: dp.tbl.seat, value: fmt(dims.seatHeight) }] : []),
+              ]}
+            />
+          ) : (
+            <p className="prose">{dp.dimsPending}</p>
+          )
+        }
+        note={dimState === 'sample' ? <p className="badge-sample">{dp.dimsSample}</p> : null}
+        facts={[
           { label: dp.typeLabel, value: typeText },
           ...(versionNames.length ? [{ label: dp.nav.versions, value: versionNames.join(' · ') }] : []),
           ...(t(p.usage, locale) ? [{ label: dp.usage, value: t(p.usage, locale) }] : []),
         ]}
-        note={
+        request={
           <>
-            {!dims && <p className="prose">{dp.dimsPending}</p>}
-            {dimState === 'sample' && <p className="badge-sample">{dp.dimsSample}</p>}
-          </>
-        }
-        aside={
-          <div className="downloads">
-            {/* The preliminary drawing, again beside the figures (DD, 30 Nov) */}
-            <div className="ed-specs__drawing">
-              {hasDrawing ? drawing : <Slot image={null} ratio="4 / 3" sizes="30vw" blur={p.heroImage} hint={hint('drawing-01.webp')} enlarge={dp.enlarge} />}
-            </div>
             {downloads.length > 0 && (
-              <ul>
+              <ul className="tech__downloads">
                 {downloads.map((f, i) => (
                   <li key={i}>
                     <a href={f.file as string} download>
@@ -280,11 +296,8 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
                 ))}
               </ul>
             )}
-            <p className="prose">{dp.drawingsPrivate}</p>
-            <Link className="btn btn--ghost downloads__ask" href={`/${locale}/quote?product=${p.slug}&drawings=yes`}>
-              {dp.requestDrawings} <span aria-hidden="true">→</span>
-            </Link>
-          </div>
+            <DrawingRequest note={dp.drawingsPrivate} label={dp.requestDrawings} href={`/${locale}/quote?product=${p.slug}&drawings=yes`} />
+          </>
         }
       />
 

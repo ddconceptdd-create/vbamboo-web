@@ -55,6 +55,18 @@ const bi = (vi: string, en: string): Bi => ({ vi, en });
    Types
    -------------------------------------------------------------------------- */
 export type Option = { key: string; name: Bi; detail: Bi; swatchColor: string; swatchImage: string | null };
+export type DrawingView = 'plan' | 'front' | 'side' | 'rear' | 'all';
+/** Which orthographic view a drawing is, from its caption (VI or EN). */
+const drawingView = (caption: string): DrawingView =>
+  /các hình chiếu|elevations and plan|views/i.test(caption)
+    ? 'all'
+    : /mặt bằng|plan/i.test(caption)
+      ? 'plan'
+      : /mặt sau|rear|back/i.test(caption)
+        ? 'rear'
+        : /bên|side/i.test(caption)
+          ? 'side'
+          : 'front';
 export type GalleryKind = 'architectural' | 'studio' | 'detail';
 
 export type Product = {
@@ -85,7 +97,8 @@ export type Product = {
   frameFinishes: Option[];
   upholstery: Option[];
   versionImages: { finish: string; fabric: string; image: string | null }[];
-  drawings: { image: string | null; caption: Bi; background: 'light' | 'dark' }[];
+  /** line: the same drawing as charcoal lines on a transparent ground (scripts/drawings-to-line.mjs). */
+  drawings: { image: string | null; line: string | null; view: DrawingView; caption: Bi; background: 'light' | 'dark' }[];
   downloads: { label: Bi; kind: 'sheet' | '2d' | '3d'; file: string | null }[];
   collectionImage: string | null;
   prices: { vnd: number | null; usd: number | null; approved: boolean };
@@ -302,6 +315,8 @@ function readProduct(folder: string, order: number): Product | null {
     versionImages: versions,
     drawings: drawingsRaw.map(([f = '', vi = '', en = '', colour = '']) => ({
       image: fileUrl(doc, f),
+      line: f ? optionalFile(doc, f.replace(/\.[a-z0-9]+$/i, '') + '-line.webp') : null,
+      view: drawingView(`${vi} ${en}`),
       caption: bi(vi, en || vi),
       background: /^(green|xanh|dark|tối)/i.test(colour) ? 'dark' : 'light',
     })),
