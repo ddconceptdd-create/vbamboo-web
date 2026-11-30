@@ -61,7 +61,7 @@ export default async function LocaleLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "var d=document.documentElement;d.classList.add('js');try{var m=/[?&]theme=(forest|ivory)/.exec(location.search);if(m)localStorage.setItem('vb-theme',m[1]);if(localStorage.getItem('vb-theme')==='forest')d.setAttribute('data-theme','forest')}catch(e){}try{if(!sessionStorage.getItem('vb-splash'))d.setAttribute('data-splash','')}catch(e){d.setAttribute('data-splash','')}",
+              "var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('vb-splash'))d.setAttribute('data-splash','')}catch(e){d.setAttribute('data-splash','')}",
           }}
         />
       </head>

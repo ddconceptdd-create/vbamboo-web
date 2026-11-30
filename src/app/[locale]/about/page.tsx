@@ -15,7 +15,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const d = getDict(locale);
   const a = await getAbout();
   return (
-    <div className="about page-enter">
+    <div className="about page-enter" data-page-theme="forest">
       <AboutHero
         image={a?.heroImage ?? null}
         lines={t(a?.title, locale).split(/\s+[–—-]\s+|,\s+/).filter(Boolean)}

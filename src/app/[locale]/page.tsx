@@ -119,7 +119,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
       )}
 
       {/* 5 — The workshop and the people */}
-      <section className="section workshop">
+      <section className="section workshop" data-theme="forest">
         <div className="container workshop__grid">
           <div className="workshop__text">
             <span className="eyebrow" data-reveal>{d.home.workshopEyebrow}</span>
