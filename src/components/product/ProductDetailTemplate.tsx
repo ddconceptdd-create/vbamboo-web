@@ -15,7 +15,7 @@ import MaterialMosaic from './MaterialMosaic';
 import PurchaseInquiry from './PurchaseInquiry';
 import RelatedProducts from './RelatedProducts';
 import SelectedVersion from './SelectedVersion';
-import type { SlotImage } from './Slot';
+import Slot, { type SlotImage } from './Slot';
 import SpatialGallery from './SpatialGallery';
 import TechSpecs from './TechSpecs';
 
@@ -96,20 +96,20 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
       ? { kind: 'model', src: p.model.src, poster: p.model.poster, alt: name }
       : { kind: 'photos', images: storyPhotos.map((src) => ({ src, alt: name })), contain: cutout };
 
-  // Spaces: the room views after the opening one, in rows of three (at least one row).
-  const spaceShots = rooms.filter((r) => r.src !== heroSrc);
-  const spaceCount = Math.min(6, Math.max(3, Math.ceil(spaceShots.length / 3) * 3));
+  // Spaces slider: the room views after the opening one, then every studio photo (DD, 30 Nov).
+  // Fewer than three photos in all: blurred stand-ins keep the row full.
+  const roomShots = rooms.filter((r) => r.src !== heroSrc);
   const roomBlur = p.cardImage ?? heroSrc ?? null;
-  const spaces = Array.from({ length: spaceCount }, (_, i) => ({
-    image: (spaceShots[i] ?? null) as SlotImage,
-    caption: `${dp.space} · ${pad(i + 1)}`,
-    blur: roomBlur,
-    hint: hint(`room-${pad(i + 1)}.jpg`),
-  }));
+  const spaces = [
+    ...roomShots.map((r, i) => ({ image: r as SlotImage, caption: `${dp.space} · ${pad(i + 1)}`, blur: roomBlur, hint: null as string | null })),
+    ...studios.map((s, i) => ({ image: s as SlotImage, caption: `${dp.shot.studio} · ${pad(i + 1)}`, blur: roomBlur, hint: null as string | null })),
+  ];
+  for (let k = roomShots.length; spaces.length < 3; k++) {
+    spaces.push({ image: null, caption: `${dp.space} · ${pad(k + 1)}`, blur: roomBlur, hint: hint(`room-${pad(k + 1)}.jpg`) });
+  }
 
-  // Materials mosaic: close-ups first, then the material swatches; studio views only when
-  // the scroll story is not already showing them.
-  const closeSources = [...details, ...swatches, ...(storyVisual.kind === 'photos' ? [] : studios)];
+  // Materials mosaic: close-ups first, then the material swatches (studio views live in the spaces slider).
+  const closeSources = [...details, ...swatches];
   const closeBlur = details[0]?.src ?? swatches[0]?.src ?? p.heroImage ?? null;
   const cells = [0, 1, 2].map((i) => {
     const s = closeSources[i] ?? null;
@@ -134,6 +134,16 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
     ...(hasConfigurator || hasEditions ? [{ id: 'versions', label: dp.nav.versions }] : []),
     { id: 'enquire', label: dp.nav.enquire },
   ];
+  const drawingList = p.drawings.map((x) => ({ image: x.image, caption: t(x.caption, locale), background: x.background }));
+  const drawing = (
+    <TechnicalDrawings
+      drawings={drawingList}
+      dims={dims}
+      labels={{ front: dp.front, side: dp.side, plan: dp.plan, schematic: dp.schematic, mm: dp.mm, open: dp.openDrawing }}
+    />
+  );
+  // Nothing to draw (no drawing file, no published size): keep the place with a blurred stand-in.
+  const hasDrawing = drawingList.some((x) => x.image) || !!dims;
   const dimsLine = dims && (
     <p className="dims__headline">
       {[dims.width, dims.depth, dims.height].map((n) => (n ? fmt(n) : '—')).join(' × ')} <span>{dp.mm}</span>
@@ -193,13 +203,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         label={dp.nav.form}
         steps={storySteps}
         visual={storyVisual}
-        drawing={
-          <TechnicalDrawings
-            drawings={p.drawings.map((x) => ({ image: x.image, caption: t(x.caption, locale), background: x.background }))}
-            dims={dims}
-            labels={{ front: dp.front, side: dp.side, plan: dp.plan, schematic: dp.schematic, mm: dp.mm, open: dp.openDrawing }}
-          />
-        }
+        drawing={drawing}
         sizeStep={
           <div className="dims">
             <span className="eyebrow">{dp.nav.size}</span>
@@ -212,7 +216,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
       />
 
       {/* 4 — Spatial experience */}
-      <SpatialGallery id="spaces" eyebrow={name} title={dp.spacesTitle} slots={spaces} enlarge={dp.enlarge} />
+      <SpatialGallery id="spaces" eyebrow={name} title={dp.spacesTitle} slots={spaces} enlarge={dp.enlarge} labels={{ prev: dp.prev, next: dp.next }} />
 
       {/* 5 — Design statement (only a line VBamboo approved; previews show where it goes) */}
       <DesignStatement text={statement} missing={missingText('Statement:')} />
@@ -256,6 +260,10 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         }
         aside={
           <div className="downloads">
+            {/* The preliminary drawing, again beside the figures (DD, 30 Nov) */}
+            <div className="ed-specs__drawing">
+              {hasDrawing ? drawing : <Slot image={null} ratio="4 / 3" sizes="30vw" blur={p.heroImage} hint={hint('drawing-01.webp')} enlarge={dp.enlarge} />}
+            </div>
             {downloads.length > 0 && (
               <ul>
                 {downloads.map((f, i) => (
