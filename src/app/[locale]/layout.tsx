@@ -6,6 +6,7 @@ import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/cormorant-garamond/300.css';
 import '@/styles/globals.css';
 import '@/styles/site.css';
+import '@/styles/theme-forest.css';
 import { LOCALES, getDict, isLocale, type Locale } from '@/i18n';
 import { getCategoriesInUse, getSearchIndex, getSite, IS_PRODUCTION } from '@/lib/content';
 import Header from '@/components/Header';
@@ -60,7 +61,7 @@ export default async function LocaleLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('vb-splash'))d.setAttribute('data-splash','')}catch(e){d.setAttribute('data-splash','')}",
+              "var d=document.documentElement;d.classList.add('js');try{var m=/[?&]theme=(forest|ivory)/.exec(location.search);if(m)localStorage.setItem('vb-theme',m[1]);if(localStorage.getItem('vb-theme')==='forest')d.setAttribute('data-theme','forest')}catch(e){}try{if(!sessionStorage.getItem('vb-splash'))d.setAttribute('data-splash','')}catch(e){d.setAttribute('data-splash','')}",
           }}
         />
       </head>
