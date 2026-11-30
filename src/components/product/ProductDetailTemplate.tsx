@@ -204,9 +204,11 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         steps={storySteps}
         visual={storyVisual}
         drawing={drawing}
+        dims={dims ? { width: dims.width || null, depth: dims.depth || null, height: dims.height || null } : null}
+        dimLabels={{ width: dp.width, depth: dp.depth, height: dp.height, mm: dp.mm }}
         sizeStep={
           <div className="dims">
-            <span className="eyebrow">{dp.nav.size}</span>
+            <span className="eyebrow">{dp.overall}</span>
             {dimsLine || <p className="prose">{dp.dimsPending}</p>}
             <a className="link-line" href="#size">
               {dp.fullSpecs} <span className="arrow" aria-hidden="true">↓</span>
