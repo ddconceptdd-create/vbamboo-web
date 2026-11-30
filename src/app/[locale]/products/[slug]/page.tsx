@@ -5,10 +5,9 @@ import Media from '@/components/Media';
 import ProductGrid from '@/components/ProductGrid';
 import ProductSubnav from '@/components/ProductSubnav';
 import ZoomLightbox from '@/components/ZoomLightbox';
-import ModelViewer from '@/components/ModelViewer';
+import ProductStory, { type StoryVisual } from '@/components/ProductStory';
 import ProductFinishSelector from '@/components/ProductFinishSelector';
 import ProductHero from '@/components/ProductHero';
-import Image from 'next/image';
 import ProductConfigurator, { type Option } from '@/components/ProductConfigurator';
 import EnquireButton from '@/components/EnquireButton';
 import TechnicalDrawings from '@/components/TechnicalDrawings';
@@ -89,14 +88,25 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
 
   const sections = [
     { id: 'form', label: dp.nav.form },
+    { id: 'size', label: dp.nav.size },
     ...(swatches.length || details.length || materials.length ? [{ id: 'materials', label: dp.nav.materials }] : []),
     ...(hasConfigurator || hasEditions ? [{ id: 'versions', label: dp.nav.versions }] : []),
-    { id: 'size', label: dp.nav.size },
-    ...(p.model || !IS_PRODUCTION ? [{ id: 'model', label: dp.nav.model }] : []),
     { id: 'enquire', label: dp.nav.enquire },
   ];
   const zoom = (src: string, alt: string, caption: string) => ({ 'data-zoom': src, 'data-zoom-alt': alt, 'data-zoom-caption': caption });
   const enquire = (cls: string) => <EnquireButton locale={locale} slug={p.slug} defaults={defaults} label={dp.enquire} className={cls} />;
+
+  // Scroll story: the design features one by one beside the turning piece, ending on the size.
+  const storySteps = (features.length ? features : [t(p.typeLabel, locale) || dp.formTitle]).map((f, i) => ({
+    eyebrow: `${dp.nav.form} · ${String(i + 1).padStart(2, '0')}`,
+    title: f,
+  }));
+  const storyPhotos = [p.heroImage, ...studios.map((g) => g.src)].filter((x, i, a): x is string => !!x && a.indexOf(x) === i);
+  const storyVisual: StoryVisual = p.turntable
+    ? { kind: 'video', src: p.turntable, poster: p.heroImage }
+    : p.model
+      ? { kind: 'model', src: p.model.src, poster: p.model.poster, alt: name }
+      : { kind: 'photos', images: storyPhotos.map((src) => ({ src, alt: name })), contain: cutout };
 
   return (
     <article className="product page-enter" data-zoom-scope>
@@ -150,39 +160,58 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         {enquire('btn p-nav__btn')}
       </ProductSubnav>
 
-      {/* 2 — Form: the whole silhouette in studio light, and what shapes it */}
-      <section id="form" className="section p-form" aria-labelledby="form-h">
-        <div className="container p-form__grid">
-          <button type="button" className="p-form__figure" {...zoom(p.heroImage ?? '', t(p.heroAlt, locale) || name, dp.shot.studio)} aria-label={`${dp.enlarge}: ${name}`}>
-            <Media src={p.heroImage} alt={t(p.heroAlt, locale) || name} ratio="4 / 5" contain={cutout} className={cutout ? 'media--silhouette' : ''} sizes="(min-width: 960px) 50vw, 100vw" />
-          </button>
-          <div className="p-form__text">
-            <span className="eyebrow" data-reveal>{dp.nav.form}</span>
-            <h2 id="form-h" className="section-head__title" data-reveal>{dp.formTitle}</h2>
-            {features.length > 0 && (
-              <ul className="p-form__features" data-reveal>
-                {features.map((f, i) => (
-                  <li key={i}>
-                    <span className="p-form__n">{String(i + 1).padStart(2, '0')}</span>
-                    {f}
-                  </li>
-                ))}
-              </ul>
+      {/* 2 — Form and size: the features pass beside the turning piece, then its dimensions and drawing */}
+      <ProductStory
+        label={dp.nav.form}
+        steps={storySteps}
+        visual={storyVisual}
+        drawing={
+          <TechnicalDrawings
+            drawings={p.drawings.map((x) => ({ image: x.image, caption: t(x.caption, locale), background: x.background }))}
+            dims={dims}
+            labels={{ front: dp.front, side: dp.side, plan: dp.plan, schematic: dp.schematic, mm: dp.mm, open: dp.openDrawing }}
+          />
+        }
+        sizeStep={
+          <div className="dims">
+            <span className="eyebrow">{dp.nav.size}</span>
+            {dims ? (
+              <>
+                <p className="dims__headline">
+                  {[dims.width, dims.depth, dims.height].map((n) => (n ? fmt(n) : '—')).join(' × ')} <span>{dp.mm}</span>
+                </p>
+                <dl className="dims__list">
+                  {dims.width ? <div><dt>{dp.width}</dt><dd>{fmt(dims.width)} {dp.mm}</dd></div> : null}
+                  {dims.depth ? <div><dt>{dp.depth}</dt><dd>{fmt(dims.depth)} {dp.mm}</dd></div> : null}
+                  {dims.height ? <div><dt>{dp.height}</dt><dd>{fmt(dims.height)} {dp.mm}</dd></div> : null}
+                  {dims.seatHeight ? <div><dt>{dp.seatHeight}</dt><dd>{fmt(dims.seatHeight)} {dp.mm}</dd></div> : null}
+                </dl>
+                {dimState === 'sample' && <p className="badge-sample">{dp.dimsSample}</p>}
+              </>
+            ) : (
+              <p className="prose">{dp.dimsPending}</p>
             )}
-            {studios.length > 0 && (
-              <ul className="p-form__studios">
-                {studios.map((g, i) => (
-                  <li key={g.src}>
-                    <button type="button" {...zoom(g.src, g.alt, dp.shot.studio)} aria-label={`${dp.enlarge}: ${g.alt}`}>
-                      <Media src={g.src} alt={g.alt} ratio="4 / 5" sizes="(min-width: 960px) 14vw, 30vw" reveal delay={i * 80} />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <div className="downloads">
+              {downloads.length > 0 && (
+                <ul>
+                  {downloads.map((f, i) => (
+                    <li key={i}>
+                      <a href={f.file as string} download>
+                        <span>{t(f.label, locale) || dp.kind[f.kind]}</span>
+                        <span className="downloads__kind">{dp.kind[f.kind]} · {String(f.file).split('.').pop()?.toUpperCase()}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <p className="prose">{dp.drawingsPrivate}</p>
+              <Link className="btn btn--ghost downloads__ask" href={`/${locale}/quote?product=${p.slug}&drawings=yes`}>
+                {dp.requestDrawings} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* 3 — Wide views interleaved with close-ups: the whole, then the making */}
       {sequence.length > 0 && (
@@ -285,91 +314,6 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             show: dp.finishesShow,
           }}
         />
-      )}
-
-      {/* 6 — Dimensions, drawings and downloads (static) */}
-      <section id="size" className="section product-tech" aria-labelledby="tech-h">
-        <div className="container">
-          <header className="p-head">
-            <span className="eyebrow">{dp.nav.size}</span>
-            <h2 id="tech-h" className="section-head__title">{dp.drawings}</h2>
-          </header>
-          <div className="tech-grid">
-            <div className="dims">
-              <h3 className="eyebrow">{dp.dimensions}</h3>
-              {dims ? (
-                <>
-                  <p className="dims__headline">
-                    {[dims.width, dims.depth, dims.height].map((n) => (n ? fmt(n) : '—')).join(' × ')} <span>{dp.mm}</span>
-                  </p>
-                  <dl className="dims__list">
-                    {dims.width ? <div><dt>{dp.width}</dt><dd>{fmt(dims.width)} {dp.mm}</dd></div> : null}
-                    {dims.depth ? <div><dt>{dp.depth}</dt><dd>{fmt(dims.depth)} {dp.mm}</dd></div> : null}
-                    {dims.height ? <div><dt>{dp.height}</dt><dd>{fmt(dims.height)} {dp.mm}</dd></div> : null}
-                    {dims.seatHeight ? <div><dt>{dp.seatHeight}</dt><dd>{fmt(dims.seatHeight)} {dp.mm}</dd></div> : null}
-                  </dl>
-                  {dimState === 'sample' && <p className="badge-sample">{dp.dimsSample}</p>}
-                </>
-              ) : (
-                <p className="prose">{dp.dimsPending}</p>
-              )}
-
-              <div className="downloads">
-                <h3 className="eyebrow">{dp.downloads}</h3>
-                {downloads.length > 0 && (
-                  <ul>
-                    {downloads.map((f, i) => (
-                      <li key={i}>
-                        <a href={f.file as string} download>
-                          <span>{t(f.label, locale) || dp.kind[f.kind]}</span>
-                          <span className="downloads__kind">{dp.kind[f.kind]} · {String(f.file).split('.').pop()?.toUpperCase()}</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                <p className="prose">{dp.drawingsPrivate}</p>
-                <Link className="btn btn--ghost downloads__ask" href={`/${locale}/quote?product=${p.slug}&drawings=yes`}>
-                  {dp.requestDrawings} <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
-            <TechnicalDrawings
-              drawings={p.drawings.map((x) => ({ image: x.image, caption: t(x.caption, locale), background: x.background }))}
-              dims={dims}
-              labels={{ front: dp.front, side: dp.side, plan: dp.plan, schematic: dp.schematic, mm: dp.mm, open: dp.openDrawing }}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 7 — 360° model (glTF/GLB). Preview builds show the empty slot so it can be reviewed. */}
-      {(p.model || !IS_PRODUCTION) && (
-        <section id="model" className="section p-model" aria-labelledby="model-h">
-          <div className="container p-model__grid">
-            <header className="p-head">
-              <span className="eyebrow">{dp.nav.model}</span>
-              <h2 id="model-h" className="section-head__title">{dp.modelTitle}</h2>
-              {!p.model && <p className="prose">{dp.modelPendingNote}</p>}
-            </header>
-            {p.model ? (
-              <ModelViewer
-                src={p.model.src}
-                ios={p.model.ios}
-                poster={p.model.poster}
-                alt={name}
-                labels={{ load: dp.modelLoad, loading: dp.modelLoading, hint: dp.modelHint, ar: dp.modelAr }}
-              />
-            ) : (
-              <div className="model model--pending">
-                <div className="model__poster">
-                  {p.heroImage && <Image src={p.heroImage} alt="" fill sizes="(min-width: 960px) 60vw, 100vw" />}
-                </div>
-                <p className="model__badge badge-sample">{dp.modelPending}</p>
-              </div>
-            )}
-          </div>
-        </section>
       )}
 
       {/* 8 — Collection and purchase enquiry */}

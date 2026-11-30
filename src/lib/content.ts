@@ -95,6 +95,8 @@ export type Product = {
   editions: { key: string; name: Bi; note: Bi; image: string; cutout: boolean; bg: string; dark: boolean }[];
   /** Background film that takes over the opening photo (video.mp4 in the folder). */
   film: { src: string; mobile: string | null } | null;
+  /** One full turn of the piece (turntable.mp4 in the folder), shown in the product story. */
+  turntable: string | null;
   /** Third line of the opening title: Designer field, "-" hides it, empty = brand. */
   designer: Bi | null;
   /** glTF/GLB model for the 360° viewer ("Model: chair.glb"), optional USDZ for iPhone AR. */
@@ -320,6 +322,7 @@ function readProduct(folder: string, order: number): Product | null {
       const src = (own && /\.(mp4|webm)$/i.test(own) ? fileUrl(doc, own) : null) ?? optionalFile(doc, 'video.mp4', 'video.webm');
       return src ? { src, mobile: optionalFile(doc, 'video-mobile.mp4', 'video-mobile.webm') } : null;
     })(),
+    turntable: optionalFile(doc, 'turntable.mp4', 'turntable.webm'),
     designer: /^-$/.test(field(doc, 'Designer')) ? null : field(doc, 'Designer') ? biField(doc, 'Designer') : bi('VBamboo Design', 'VBamboo Design'),
     prices: { vnd: num(field(doc, 'PriceVND')), usd: num(field(doc, 'PriceUSD')), approved: yes(field(doc, 'PriceApproved')) },
     model: (() => {

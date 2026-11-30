@@ -16,6 +16,10 @@
 # EditionMaterial (không bắt buộc): Da | Leather
 # Video (không bắt buộc): chỉ cần bỏ file video.mp4 vào thư mục (ngang 16:9, khoảng 8-15 giây, nên dưới 3 MB).
 #   Thêm video-mobile.mp4 (bản nhẹ hơn) nếu có. Trang sản phẩm sẽ mở bằng ảnh, rồi chuyển sang video, ảnh xuất hiện lại bên dưới.
+# Video xoay 360° (không bắt buộc): bỏ file turntable.mp4 vào thư mục (vuông hoặc 4:5, một vòng quay đều 8-12 giây,
+#   nền trơn màu kem, camera đứng yên). Video sẽ xoay theo thao tác cuộn ở phần "Phom dáng". Không có thì dùng
+#   mô hình 3D (Model) nếu có, rồi đến các ảnh studio. Các ý trong "## Đặc điểm thiết kế" là các bước chữ
+#   chạy bên trái (nên 3-5 ý, mỗi ý một câu ngắn).
 # Download (không bắt buộc): file | sheet / 2d / 3d | Nhãn | Label
 # Chép thư mục này thành "31-ten-san-pham", bỏ ảnh vào, điền thông tin, rồi thêm tên thư mục vào content/products/index.txt
 
