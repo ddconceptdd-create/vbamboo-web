@@ -82,6 +82,7 @@ THÊM SẢN PHẨM MỚI
                   Không có bản vẽ: website tự vẽ sơ đồ tỉ lệ từ kích thước đã duyệt.
     Swatch        file | Tên vật liệu | Material name                    (mỗi mẫu 1 dòng)
     Download      file | sheet / 2d / 3d | Nhãn | Label                  (catalogue PDF, bản vẽ 2D, mô hình 3D)
+    video.mp4     (không cần dòng nào) bỏ file vào thư mục là trang sản phẩm có video nền; video-mobile.mp4 cho điện thoại (tuỳ chọn)
     PriceVND / PriceUSD / PriceApproved   giá theo bảng giá đã duyệt (xem mục GIÁ)
 
   Phần mô tả dưới dấu ---:

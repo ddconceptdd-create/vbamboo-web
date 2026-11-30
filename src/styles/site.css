@@ -4720,3 +4720,58 @@ html[data-splash]:has(.p-hero) .site-header__inner {
 html[data-splash] .a-hero__line {
   animation-play-state: paused;
 }
+
+/* -- Product opening film (video.mp4 in the product folder) ------------------
+   The photo holds the screen first; the film fades in over it once playing.
+   The photo then returns below as a full-width overview. */
+.p-hero__film {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pfocus, 50% 50%);
+  opacity: 0;
+  transition: opacity 1200ms var(--pe);
+  pointer-events: none;
+}
+.p-hero__film[data-on] {
+  opacity: 1;
+}
+.p-hero__controls {
+  z-index: 3;
+  right: 24px;
+  bottom: 30px;
+  opacity: var(--fade);
+}
+.p-overview {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--moss-deep);
+}
+.p-overview:focus {
+  outline: none;
+}
+.p-overview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 699px) {
+  .p-hero__controls {
+    right: 16px;
+    bottom: 20px;
+  }
+  .p-overview {
+    height: 78svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-hero__film {
+    transition: none;
+  }
+}

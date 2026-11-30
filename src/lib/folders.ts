@@ -169,6 +169,12 @@ export const num = (value: string): number | null => {
   return value.trim() && Number.isFinite(n) ? n : null;
 };
 
+/** Public address of a conventionally named file (e.g. video.mp4) when the folder has one; silent otherwise. */
+export function optionalFile(doc: Doc, ...names: string[]): string | null {
+  const n = names.find((x) => fs.existsSync(path.join(CONTENT_DIR, doc.dir, x)));
+  return n ? '/content/' + [...doc.dir.split('/'), n].map(encodeURIComponent).join('/') : null;
+}
+
 /** Public address of a file in the item's folder, or null when it does not exist. */
 export function fileUrl(doc: Doc, name: string): string | null {
   const n = name.trim();

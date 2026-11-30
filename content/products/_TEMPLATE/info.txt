@@ -11,6 +11,8 @@
 # Swatch: file | Tên vật liệu | Material name
 # Finish / Fabric (không bắt buộc, phiên bản màu khung / vải bọc): mã | Tên | Name | #mã-màu hoặc file ảnh mẫu
 # VersionPhoto (không bắt buộc): mã-khung + mã-vải | file ảnh   (dùng * cho "bất kỳ")
+# Video (không bắt buộc): chỉ cần bỏ file video.mp4 vào thư mục (ngang 16:9, khoảng 8-15 giây, nên dưới 3 MB).
+#   Thêm video-mobile.mp4 (bản nhẹ hơn) nếu có. Trang sản phẩm sẽ mở bằng ảnh, rồi chuyển sang video, ảnh xuất hiện lại bên dưới.
 # Download (không bắt buộc): file | sheet / 2d / 3d | Nhãn | Label
 # Chép thư mục này thành "31-ten-san-pham", bỏ ảnh vào, điền thông tin, rồi thêm tên thư mục vào content/products/index.txt
 

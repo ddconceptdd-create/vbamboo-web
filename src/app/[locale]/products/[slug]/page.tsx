@@ -108,9 +108,20 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         collection={collection ? { name: collection.name, href: `/${locale}/collections/${collection.slug}` } : null}
         name={name}
         designer={t(p.designer, locale)}
-        target="intro"
+        target={p.film && heroSrc ? 'overview' : 'intro'}
         scrollLabel={dp.scrollDown}
+        film={p.film}
+        filmLabels={{ play: d.home.playVideo, pause: d.home.pauseVideo }}
       />
+      {/* With a film on the opening, the original photograph follows it as a full-width overview. */}
+      {p.film && heroSrc && (
+        <section id="overview" tabIndex={-1} className="p-overview" aria-label={name}>
+          <picture>
+            {p.opening.mobile && <source media="(max-width: 699px)" srcSet={p.opening.mobile} />}
+            <img src={heroSrc} alt={opener?.alt ?? (t(p.heroAlt, locale) || name)} loading="lazy" decoding="async" style={{ objectPosition: p.opening.focus }} />
+          </picture>
+        </section>
+      )}
       <header className="p-open">
         <div id="intro" tabIndex={-1} className="container p-open__text">
           <div data-reveal>
