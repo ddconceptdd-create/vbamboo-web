@@ -9,7 +9,7 @@ export default function Footer({ locale, site, categories }: { locale: Locale; s
   const year = new Date().getFullYear();
   return (
     <footer className="site-footer woven">
-      <div className="container site-footer__grid">
+      <div className="site-footer__grid">
         <div className="site-footer__brand">
           <Link href={`/${locale}`} aria-label="VBamboo">
             <span className="logo site-footer__logo" aria-hidden="true" />
@@ -54,7 +54,7 @@ export default function Footer({ locale, site, categories }: { locale: Locale; s
           </ul>
         </div>
       </div>
-      <div className="container site-footer__base">
+      <div className="site-footer__base">
         <span>© {year} VBamboo. {d.footer.rights}</span>
         <span>{site?.footerNote ? t(site.footerNote, locale) : null}</span>
       </div>
