@@ -11,6 +11,9 @@
 # Swatch: file | Tên vật liệu | Material name
 # Finish / Fabric (không bắt buộc, phiên bản màu khung / vải bọc): mã | Tên | Name | #mã-màu hoặc file ảnh mẫu
 # VersionPhoto (không bắt buộc): mã-khung + mã-vải | file ảnh   (dùng * cho "bất kỳ")
+# Edition (không bắt buộc, từ 2 dòng trở lên mới hiện mục "Phiên bản vật liệu"): mã | Tên | Name | file ảnh | #màu nền | mô tả | description
+#   Ảnh tách nền đặt tên ...-cut.png / ...-cut.webp (cùng góc chụp, cùng khung). Mã trùng mã Fabric thì đồng bộ với bộ chọn phiên bản.
+# EditionMaterial (không bắt buộc): Da | Leather
 # Video (không bắt buộc): chỉ cần bỏ file video.mp4 vào thư mục (ngang 16:9, khoảng 8-15 giây, nên dưới 3 MB).
 #   Thêm video-mobile.mp4 (bản nhẹ hơn) nếu có. Trang sản phẩm sẽ mở bằng ảnh, rồi chuyển sang video, ảnh xuất hiện lại bên dưới.
 # Download (không bắt buộc): file | sheet / 2d / 3d | Nhãn | Label

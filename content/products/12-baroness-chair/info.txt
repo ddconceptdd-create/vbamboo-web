@@ -28,6 +28,12 @@ Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
+EditionMaterial: Da | Leather
+Edition: black | Đen | Black | edition-black.webp | #cfc8b8
+Edition: oxblood | Đỏ nâu | Oxblood | edition-oxblood.webp | #d6c9b8
+Edition: natural | Tre tự nhiên, đệm đen | Natural bamboo, black seat | edition-natural.webp | #dac9b4
+
 ---
 [VI]
 ## Đặc điểm thiết kế

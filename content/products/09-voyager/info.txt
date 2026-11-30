@@ -28,6 +28,12 @@ Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
+EditionMaterial: Da | Leather
+Edition: brown | Nâu | Brown | edition-brown.webp | #c8ae91
+Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #d4b08a
+Edition: black | Đen | Black | edition-black.webp | #d2ae87
+
 ---
 [VI]
 

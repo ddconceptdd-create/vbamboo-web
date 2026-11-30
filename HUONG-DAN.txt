@@ -83,6 +83,7 @@ THÊM SẢN PHẨM MỚI
     Swatch        file | Tên vật liệu | Material name                    (mỗi mẫu 1 dòng)
     Download      file | sheet / 2d / 3d | Nhãn | Label                  (catalogue PDF, bản vẽ 2D, mô hình 3D)
     video.mp4     (không cần dòng nào) bỏ file vào thư mục là trang sản phẩm có video nền; video-mobile.mp4 cho điện thoại (tuỳ chọn)
+    Edition       mã | Tên | Name | file ảnh | #màu nền | mô tả | description   (mỗi màu 1 dòng; từ 2 dòng mới hiện mục Phiên bản vật liệu; ảnh tách nền đặt tên ...-cut.webp)
     PriceVND / PriceUSD / PriceApproved   giá theo bảng giá đã duyệt (xem mục GIÁ)
 
   Phần mô tả dưới dấu ---:

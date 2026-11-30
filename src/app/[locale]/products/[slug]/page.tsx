@@ -6,6 +6,7 @@ import ProductGrid from '@/components/ProductGrid';
 import ProductSubnav from '@/components/ProductSubnav';
 import ZoomLightbox from '@/components/ZoomLightbox';
 import ModelViewer from '@/components/ModelViewer';
+import ProductFinishSelector from '@/components/ProductFinishSelector';
 import ProductHero from '@/components/ProductHero';
 import Image from 'next/image';
 import ProductConfigurator, { type Option } from '@/components/ProductConfigurator';
@@ -89,6 +90,7 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
     ...(hasConfigurator ? [{ id: 'versions', label: dp.nav.versions }] : []),
     { id: 'size', label: dp.nav.size },
     ...(p.model || !IS_PRODUCTION ? [{ id: 'model', label: dp.nav.model }] : []),
+    ...(p.editions.length > 1 ? [{ id: 'editions', label: dp.finishesNav }] : []),
     { id: 'enquire', label: dp.nav.enquire },
   ];
   const zoom = (src: string, alt: string, caption: string) => ({ 'data-zoom': src, 'data-zoom-alt': alt, 'data-zoom-caption': caption });
@@ -348,6 +350,23 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             )}
           </div>
         </section>
+      )}
+
+      {/* 7b — The same piece in each of its material editions (shown from two up) */}
+      {p.editions.length > 1 && (
+        <ProductFinishSelector
+          editions={p.editions.map((e) => ({ key: e.key, name: t(e.name, locale), note: t(e.note, locale), image: e.image, cutout: e.cutout, bg: e.bg, dark: e.dark }))}
+          material={p.editionMaterial ? t(p.editionMaterial, locale) : ''}
+          syncKeys={fabrics.map((f) => f.key)}
+          labels={{
+            eyebrow: dp.finishesEyebrow,
+            title: dp.finishesTitle,
+            lead: dp.finishesLead,
+            edition: `VBamboo / ${p.editionMaterial?.en ? `${p.editionMaterial.en} edition` : 'Edition'}`,
+            choose: dp.finishesChoose,
+            show: dp.finishesShow,
+          }}
+        />
       )}
 
       {/* 8 — Collection and purchase enquiry */}

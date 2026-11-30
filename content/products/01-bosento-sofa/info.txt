@@ -29,6 +29,12 @@ Swatch: swatch-leather-brown.jpg | Đai da nâu | Brown leather strap
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
+EditionMaterial: Da | Leather
+Edition: black | Đen | Black | studio-01.jpg | #7b7062
+Edition: ivory | Trắng ngà | Ivory | edition-ivory.webp | #a58b76
+Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #998778
+
 ---
 [VI]
 Đường khung tre vòng cung ôm lấy phần đệm đen chần ô, tạo nên dáng ngồi thấp đặc trưng của BOSENTO SOFA. Nhịp thanh tre ở lưng ghế và dải đai chéo bên hông bổ sung chiều sâu cho thiết kế, kết nối sắc tre ấm với vẻ trầm tĩnh của không gian đương đại.

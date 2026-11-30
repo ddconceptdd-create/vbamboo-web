@@ -91,6 +91,8 @@ export type Product = {
   prices: { vnd: number | null; usd: number | null; approved: boolean };
   /** Full-screen opening photo (HeroPhoto, else the first room photo), its mobile crop and focal points. */
   opening: { image: string | null; mobile: string | null; focus: string; focusMobile: string };
+  editionMaterial: Bi | null;
+  editions: { key: string; name: Bi; note: Bi; image: string; cutout: boolean; bg: string; dark: boolean }[];
   /** Background film that takes over the opening photo (video.mp4 in the folder). */
   film: { src: string; mobile: string | null } | null;
   /** Third line of the opening title: Designer field, "-" hides it, empty = brand. */
@@ -151,7 +153,7 @@ const both = (doc: Doc, pick: (b: Block) => string): Bi => bi(pick(doc.vi), pick
 const url = (v: string) => (/^https?:\/\//i.test(v.trim()) ? v.trim() : null);
 const kindOf = (file: string): GalleryKind => (/^studio/i.test(file) ? 'studio' : /^detail/i.test(file) ? 'detail' : 'architectural');
 const KIND_ORDER: GalleryKind[] = ['architectural', 'studio', 'detail'];
-const RESERVED = /^(silhouette|cutout|drawing|swatch|version|cover|card)/i;
+const RESERVED = /^(silhouette|cutout|drawing|swatch|version|edition|cover|card)/i;
 
 function option(doc: Doc, value: string): Option {
   const [key = '', vi = '', en = '', look = ''] = cells(value);
@@ -288,6 +290,27 @@ function readProduct(folder: string, order: number): Product | null {
       focus: focusOf(field(doc, 'HeroFocus')),
       focusMobile: field(doc, 'HeroFocusMobile') ? focusOf(field(doc, 'HeroFocusMobile')) : focusOf(field(doc, 'HeroFocus')),
     },
+    // Material editions (one panel each in "Phiên bản vật liệu"): key | Tên | Name | file | #bg | mô tả | description
+    editionMaterial: field(doc, 'EditionMaterial') ? biField(doc, 'EditionMaterial') : null,
+    editions: fieldAll(doc, 'Edition')
+      .map((v) => {
+        const [key = '', vi = '', en = '', file = '', bg = '', nVi = '', nEn = ''] = cells(v);
+        const image = fileUrl(doc, file);
+        if (!key || !image) return null;
+        const hex = /^#[0-9a-f]{6}$/i.test(bg) ? bg : '#d9cfc0';
+        const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+        return {
+          key: key.toLowerCase(),
+          name: bi(vi, en || vi),
+          note: bi(nVi, nEn || nVi),
+          image,
+          // a transparent cut-out (…-cut.png / .webp) stands on the panel colour; a photograph fills the panel
+          cutout: /-cut\.(png|webp)$/i.test(file),
+          bg: hex,
+          dark: 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.45,
+        };
+      })
+      .filter((e): e is NonNullable<typeof e> => !!e),
     // Background film for the opening: "Video: file.mp4", or simply video.mp4 dropped in the folder
     // (video-mobile.mp4 alongside, optional, is served to phones and tablets).
     film: (() => {
