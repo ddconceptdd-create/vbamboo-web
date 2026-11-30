@@ -4795,17 +4795,8 @@ html[data-splash] .a-hero__line {
   --fe: cubic-bezier(0.65, 0, 0.35, 1);
   padding-inline: 12px;
 }
-.finishes__head {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 28px;
-}
 .finishes__head .section-head__title {
   margin: 0;
-}
-.finishes__lead {
-  margin: 0;
-  color: var(--ink-muted);
 }
 .finishes__stage {
   position: relative;

@@ -79,7 +79,10 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const features = p.features.map((f) => t(f, locale)).filter(Boolean);
   const materials = p.materials.map((m) => ({ label: t(m.label, locale), value: t(m.value, locale) })).filter((m) => m.value);
   const swatches = p.materialSwatches.filter((s) => s.image).map((s) => ({ image: s.image as string, name: t(s.name, locale) }));
-  const hasConfigurator = finishes.length > 0 || fabrics.length > 0;
+  // One versions section per product: the editions accordion when there are photos of two or
+  // more editions, otherwise the finish/fabric configurator.
+  const hasEditions = p.editions.length > 1;
+  const hasConfigurator = !hasEditions && (finishes.length > 0 || fabrics.length > 0);
   const cutout = p.heroStyle !== 'photo';
   const summary = t(p.summary, locale);
   const defaults = { finish: finishes[0]?.key ?? null, fabric: fabrics[0]?.key ?? null };
@@ -87,10 +90,9 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
   const sections = [
     { id: 'form', label: dp.nav.form },
     ...(swatches.length || details.length || materials.length ? [{ id: 'materials', label: dp.nav.materials }] : []),
-    ...(hasConfigurator ? [{ id: 'versions', label: dp.nav.versions }] : []),
+    ...(hasConfigurator || hasEditions ? [{ id: 'versions', label: dp.nav.versions }] : []),
     { id: 'size', label: dp.nav.size },
     ...(p.model || !IS_PRODUCTION ? [{ id: 'model', label: dp.nav.model }] : []),
-    ...(p.editions.length > 1 ? [{ id: 'editions', label: dp.finishesNav }] : []),
     { id: 'enquire', label: dp.nav.enquire },
   ];
   const zoom = (src: string, alt: string, caption: string) => ({ 'data-zoom': src, 'data-zoom-alt': alt, 'data-zoom-caption': caption });
@@ -267,6 +269,24 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
         </section>
       )}
 
+      {/* 5 — Versions as material editions: the choice travels to the enquiry */}
+      {hasEditions && (
+        <ProductFinishSelector
+          editions={p.editions.map((e) => ({ key: e.key, name: t(e.name, locale), note: t(e.note, locale), image: e.image, cutout: e.cutout, bg: e.bg, dark: e.dark }))}
+          material={p.editionMaterial ? t(p.editionMaterial, locale) : ''}
+          syncKeys={fabrics.map((f) => f.key)}
+          quoteHref={`/${locale}/quote?product=${p.slug}${defaults.finish ? `&finish=${defaults.finish}` : ''}`}
+          labels={{
+            eyebrow: dp.finishesEyebrow,
+            title: dp.finishesTitle,
+            lead: `${dp.finishesLead} ${dp.finishesPrefill}`,
+            edition: `VBamboo / ${p.editionMaterial?.en ? `${p.editionMaterial.en} edition` : 'Edition'}`,
+            choose: dp.finishesChoose,
+            show: dp.finishesShow,
+          }}
+        />
+      )}
+
       {/* 6 — Dimensions, drawings and downloads (static) */}
       <section id="size" className="section product-tech" aria-labelledby="tech-h">
         <div className="container">
@@ -350,23 +370,6 @@ export default async function ProductPage({ params }: { params: Promise<{ locale
             )}
           </div>
         </section>
-      )}
-
-      {/* 7b — The same piece in each of its material editions (shown from two up) */}
-      {p.editions.length > 1 && (
-        <ProductFinishSelector
-          editions={p.editions.map((e) => ({ key: e.key, name: t(e.name, locale), note: t(e.note, locale), image: e.image, cutout: e.cutout, bg: e.bg, dark: e.dark }))}
-          material={p.editionMaterial ? t(p.editionMaterial, locale) : ''}
-          syncKeys={fabrics.map((f) => f.key)}
-          labels={{
-            eyebrow: dp.finishesEyebrow,
-            title: dp.finishesTitle,
-            lead: dp.finishesLead,
-            edition: `VBamboo / ${p.editionMaterial?.en ? `${p.editionMaterial.en} edition` : 'Edition'}`,
-            choose: dp.finishesChoose,
-            show: dp.finishesShow,
-          }}
-        />
       )}
 
       {/* 8 — Collection and purchase enquiry */}

@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRef, useState } from 'react';
 import { setSelection, useSelection } from '@/lib/selection';
 
@@ -16,18 +17,21 @@ export type Edition = {
 type Props = {
   editions: Edition[];
   material: string;
-  /** Keys that the version picker above also offers: choosing here selects them there too. */
+  /** Upholstery keys the quote form knows: choosing one here keeps it in the page address. */
   syncKeys: string[];
+  /** Quote form address for this product; the chosen edition is added as its fabric. */
+  quoteHref: string;
   labels: { eyebrow: string; title: string; lead: string; edition: string; choose: string; show: string };
 };
 
 /**
- * "Phiên bản vật liệu": the same piece in each of its colours, side by side.
+ * The product's versions section ("Phiên bản vật liệu"): the same piece in each of its
+ * colours, side by side. The chosen edition travels to the quote request as its fabric.
  * Desktop: one panel open at a time (flex-grow 2.5 against 1, CSS-animated, so a
  * new click carries on from wherever the motion is). Phone: one 4:5 panel that
  * cross-fades, with swatches below and a sideways swipe.
  */
-export default function ProductFinishSelector({ editions, material, syncKeys, labels }: Props) {
+export default function ProductFinishSelector({ editions, material, syncKeys, quoteHref, labels }: Props) {
   const sel = useSelection({ finish: null, fabric: null });
   const fromPicker = editions.find((e) => e.key === sel.fabric && syncKeys.includes(e.key))?.key;
   const [own, setOwn] = useState(editions[0]?.key);
@@ -42,21 +46,14 @@ export default function ProductFinishSelector({ editions, material, syncKeys, la
     const i = editions.findIndex((e) => e.key === active);
     choose(editions[(i + dir + editions.length) % editions.length].key);
   };
-  const toPicker = () => {
-    const to = document.getElementById('versions');
-    if (!to) return;
-    const bar = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - bar - 56, behavior: reduce ? 'auto' : 'smooth' });
-  };
 
   return (
-    <section id="editions" className="section finishes" aria-labelledby="finishes-h">
-      <div className="finishes__head">
+    <section id="versions" className="section finishes" aria-labelledby="finishes-h">
+      <header className="container p-head finishes__head">
         <span className="eyebrow">{labels.eyebrow}</span>
         <h2 id="finishes-h" className="section-head__title">{labels.title}</h2>
-        <p className="finishes__lead">{labels.lead}</p>
-      </div>
+        <p className="prose">{labels.lead}</p>
+      </header>
 
       <div
         className="finishes__stage"
@@ -96,11 +93,14 @@ export default function ProductFinishSelector({ editions, material, syncKeys, la
                 <div className="finish__detail">
                   {material && <p className="finish__material">{material}</p>}
                   {e.note && <p className="finish__note">{e.note}</p>}
-                  {syncKeys.includes(e.key) && (
-                    <button type="button" className="finish__choose link-line" tabIndex={on ? 0 : -1} onClick={(ev) => { ev.stopPropagation(); choose(e.key); toPicker(); }}>
-                      {labels.choose} <span aria-hidden="true">→</span>
-                    </button>
-                  )}
+                  <Link
+                    className="finish__choose link-line"
+                    href={`${quoteHref}${quoteHref.includes('?') ? '&' : '?'}fabric=${encodeURIComponent(e.key)}`}
+                    tabIndex={on ? 0 : -1}
+                    onClick={(ev) => { ev.stopPropagation(); choose(e.key); }}
+                  >
+                    {labels.choose} <span aria-hidden="true">→</span>
+                  </Link>
                 </div>
               </div>
             </div>

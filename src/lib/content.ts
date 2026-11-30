@@ -198,6 +198,26 @@ function readProduct(folder: string, order: number): Product | null {
   const swatchesRaw = fieldAll(doc, 'Swatch').map(cells);
   const finishes = fieldAll(doc, 'Finish').map((v) => option(doc, v));
   const fabrics = fieldAll(doc, 'Fabric').map((v) => option(doc, v));
+  // Material editions (one panel each in the versions section): key | Tên | Name | file | #bg | mô tả | description
+  const editions = fieldAll(doc, 'Edition')
+    .map((v) => {
+      const [key = '', vi = '', en = '', file = '', bg = '', nVi = '', nEn = ''] = cells(v);
+      const image = fileUrl(doc, file);
+      if (!key || !image) return null;
+      const hex = /^#[0-9a-f]{6}$/i.test(bg) ? bg : '#d9cfc0';
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+      return {
+        key: key.toLowerCase(),
+        name: bi(vi, en || vi),
+        note: bi(nVi, nEn || nVi),
+        image,
+        // a transparent cut-out (…-cut.png / .webp) stands on the panel colour; a photograph fills the panel
+        cutout: /-cut\.(png|webp)$/i.test(file),
+        bg: hex,
+        dark: 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.45,
+      };
+    })
+    .filter((e): e is NonNullable<typeof e> => !!e);
   const versions = fieldAll(doc, 'VersionPhoto').map((v) => {
     const [combo = '', file = ''] = cells(v);
     const [finish = '', fabric = ''] = combo.split('+').map((s) => s.trim().replace(/^\*$/, '').toLowerCase());
@@ -271,7 +291,8 @@ function readProduct(folder: string, order: number): Product | null {
     materials: materialRows(doc),
     materialSwatches: swatchesRaw.map(([f = '', vi = '', en = '']) => ({ image: fileUrl(doc, f), name: bi(vi, en || vi) })),
     frameFinishes: finishes,
-    upholstery: fabrics,
+    // Editions double as the upholstery choice on the quote form when no Fabric lines are given.
+    upholstery: fabrics.length || editions.length < 2 ? fabrics : editions.map((e) => ({ key: e.key, name: e.name, detail: e.note, swatchColor: '', swatchImage: null })),
     versionImages: versions,
     drawings: drawingsRaw.map(([f = '', vi = '', en = '', colour = '']) => ({
       image: fileUrl(doc, f),
@@ -290,27 +311,8 @@ function readProduct(folder: string, order: number): Product | null {
       focus: focusOf(field(doc, 'HeroFocus')),
       focusMobile: field(doc, 'HeroFocusMobile') ? focusOf(field(doc, 'HeroFocusMobile')) : focusOf(field(doc, 'HeroFocus')),
     },
-    // Material editions (one panel each in "Phiên bản vật liệu"): key | Tên | Name | file | #bg | mô tả | description
     editionMaterial: field(doc, 'EditionMaterial') ? biField(doc, 'EditionMaterial') : null,
-    editions: fieldAll(doc, 'Edition')
-      .map((v) => {
-        const [key = '', vi = '', en = '', file = '', bg = '', nVi = '', nEn = ''] = cells(v);
-        const image = fileUrl(doc, file);
-        if (!key || !image) return null;
-        const hex = /^#[0-9a-f]{6}$/i.test(bg) ? bg : '#d9cfc0';
-        const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-        return {
-          key: key.toLowerCase(),
-          name: bi(vi, en || vi),
-          note: bi(nVi, nEn || nVi),
-          image,
-          // a transparent cut-out (…-cut.png / .webp) stands on the panel colour; a photograph fills the panel
-          cutout: /-cut\.(png|webp)$/i.test(file),
-          bg: hex,
-          dark: 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.45,
-        };
-      })
-      .filter((e): e is NonNullable<typeof e> => !!e),
+    editions,
     // Background film for the opening: "Video: file.mp4", or simply video.mp4 dropped in the folder
     // (video-mobile.mp4 alongside, optional, is served to phones and tablets).
     film: (() => {
