@@ -4743,7 +4743,17 @@ html[data-splash] .a-hero__line {
   z-index: 3;
   right: 24px;
   bottom: 30px;
-  opacity: var(--fade);
+}
+/* No visible control on the film (DD, 30 Nov): the pause button only appears
+   when reached with the keyboard, so the film can still be stopped (WCAG 2.2.2). */
+.p-hero__controls button:not(:focus-visible) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  border: 0;
+  opacity: 0;
 }
 .p-overview {
   position: relative;
