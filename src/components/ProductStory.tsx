@@ -174,7 +174,7 @@ export default function ProductStory({ steps, visual, sizeStep, drawing, label }
               {s.text && <p className="prose">{s.text}</p>}
             </li>
           ))}
-          <li id="size" tabIndex={-1} className="story__step story__step--size" data-step={total - 1} data-on={atSize || undefined}>
+          <li id="size-step" tabIndex={-1} className="story__step story__step--size" data-step={total - 1} data-on={atSize || undefined}>
             {sizeStep}
             <div className="story__drawing story__drawing--inline">{drawing}</div>
           </li>

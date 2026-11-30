@@ -99,6 +99,10 @@ export type Product = {
   turntable: string | null;
   /** Third line of the opening title: Designer field, "-" hides it, empty = brand. */
   designer: Bi | null;
+  /** One centred line for the design statement (Statement: VI | EN). Empty = hidden. */
+  statement: Bi;
+  /** Where the piece is meant to be used (Usage: VI | EN). */
+  usage: Bi;
   /** glTF/GLB model for the 360° viewer ("Model: chair.glb"), optional USDZ for iPhone AR. */
   model: { src: string; poster: string | null; ios: string | null } | null;
 };
@@ -323,6 +327,8 @@ function readProduct(folder: string, order: number): Product | null {
       return src ? { src, mobile: optionalFile(doc, 'video-mobile.mp4', 'video-mobile.webm') } : null;
     })(),
     turntable: optionalFile(doc, 'turntable.mp4', 'turntable.webm'),
+    statement: biField(doc, 'Statement'),
+    usage: biField(doc, 'Usage'),
     designer: /^-$/.test(field(doc, 'Designer')) ? null : field(doc, 'Designer') ? biField(doc, 'Designer') : bi('VBamboo Design', 'VBamboo Design'),
     prices: { vnd: num(field(doc, 'PriceVND')), usd: num(field(doc, 'PriceUSD')), approved: yes(field(doc, 'PriceApproved')) },
     model: (() => {

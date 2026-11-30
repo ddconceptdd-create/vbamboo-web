@@ -4,6 +4,7 @@ import '@fontsource/be-vietnam-pro/300.css';
 import '@fontsource/be-vietnam-pro/400.css';
 import '@fontsource/be-vietnam-pro/500.css';
 import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/400.css';
 import '@/styles/globals.css';
 import '@/styles/site.css';
 import '@/styles/theme-forest.css';

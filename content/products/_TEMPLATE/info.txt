@@ -43,6 +43,9 @@ CardPhoto: hero.jpg
 # HeroFocus: 50 | 50   (điểm giữ trong khung, % ngang | % dọc)
 # HeroFocusMobile: 40 | 60
 # Designer: Tên nhà thiết kế   (để trống = VBAMBOO DESIGN; "-" = ẩn dòng này)
+# Statement: Một câu tuyên ngôn thiết kế | One design statement   (để trống = ẩn khối câu tuyên ngôn; chỉ ghi câu VBamboo đã duyệt)
+# Usage: Nơi sử dụng | Use   (vd: Trong nhà, phòng khách, sảnh khách sạn | Indoor, living room, hotel lobby; để trống = ẩn dòng này)
+# Ảnh thiếu (room-0N, detail-0N) hiện thành ô mờ để giữ bố cục; bản xem trước ghi tên file cần thêm.
 Images: all
 Drawing: drawing-01.png | Mặt đứng chính | Front elevation | ivory
 Swatch: 

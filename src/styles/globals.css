@@ -15,6 +15,11 @@
   --ivory-2: #efe8da;
   --ivory-3: #e6dcc8;
   --paper: #fbf8f2;
+  /* Editorial product page (brief 30 Nov): warm ivory, natural sand, dark earth, bamboo green */
+  --ivory-warm: #f3efe5;
+  --sand: #d1c3ad;
+  --earth: #29231d;
+  --bamboo-green: #293626;
 
   /* text */
   --ink: #23231f; /* charcoal-black text on ivory (14:1) */
@@ -33,6 +38,7 @@
   --success: #3f6b3a;
 
   /* type */
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
