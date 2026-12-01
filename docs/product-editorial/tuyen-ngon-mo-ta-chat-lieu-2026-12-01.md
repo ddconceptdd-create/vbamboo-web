@@ -87,7 +87,7 @@ Baron, Tăm, Commander, Verner, Moonlight, Sandy, Beach Hammock A, Beach Hammock
 Dưới đây là mô tả **nháp cho 12 sản phẩm chưa có đoạn mô tả**.
 
 ### 05 · Tabouret Table (ẢNH)
-VI: Mặt bàn phẳng, gọn; bên dưới, những nan uốn lượn nối thành một dải sóng chạy dọc thân bàn. Bốn chân kim loại mảnh
+VI: Mặt bàn phẳng, gọn; bên dưới, những nan uốn lượn nối thành một dải sóng chạy dọc thân bàn. Những chân kim loại mảnh
 nâng toàn bộ lên, để phần chuyển động ấy hiện rõ từ mọi góc nhìn. Cùng bộ Slender Lines với Tabouret Chair, bàn tiếp nối
 ngôn ngữ nan cong của chiếc ghế.
 EN: A flat, clean tabletop; beneath it, curving strips join into a wave that runs the length of the table. Slender
