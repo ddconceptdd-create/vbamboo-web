@@ -47,6 +47,7 @@ PriceUSD:
 PriceApproved: no
 # Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
 EditionMaterial: Da | Leather
+CutoutEdition: cognac
 Edition: cognac | Nâu cognac | Cognac | edition-cognac.webp | #b99675
 Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #c29569
 Edition: black | Đen | Black | edition-black.webp | #c1966c

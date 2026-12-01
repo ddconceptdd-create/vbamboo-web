@@ -1,0 +1,23 @@
+'use client';
+
+/** The arrow at the foot of the showcase: a real link to the list, scrolled to smoothly. */
+export default function ScrollToProductGrid({ target, label }: { target: string; label: string }) {
+  return (
+    <a
+      href={`#${target}`}
+      className="showcase__down"
+      aria-label={label}
+      onClick={(e) => {
+        const el = document.getElementById(target);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+        el.focus({ preventScroll: true });
+      }}
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+        <path d="M12 4v15M6 13l6 6 6-6" />
+      </svg>
+    </a>
+  );
+}

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import drawingsToLine from './drawings-to-line.mjs';
+import showcaseAssets from './showcase-assets.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = path.join(root, 'content');
@@ -12,6 +13,7 @@ const dest = path.join(root, 'public', 'content');
 const MAX = 25 * 1024 * 1024;
 
 await drawingsToLine();
+await showcaseAssets();
 fs.rmSync(dest, { recursive: true, force: true });
 let count = 0;
 const big = [];
