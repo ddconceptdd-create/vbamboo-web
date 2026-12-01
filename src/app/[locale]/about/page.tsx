@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import AboutHero from '@/components/AboutHero';
 import Media from '@/components/Media';
 import { getDict, t, type Locale } from '@/i18n';
 import { getAbout } from '@/lib/content';
@@ -14,19 +15,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const d = getDict(locale);
   const a = await getAbout();
   return (
-    <div className="about page-enter">
-      <section className="hero hero--about" aria-label={t(a?.title, locale)}>
-        <div className="hero__media">
-          <Media src={a?.heroImage} alt="" sizes="100vw" priority className="hero__img" />
-        </div>
-        <div className="hero__shade" aria-hidden="true" />
-        <div className="hero__content container">
-          <p className="hero__eyebrow caps">{d.nav.about} VBamboo</p>
-          <h1 className="hero__title hero__title--sentence">{t(a?.title, locale)}</h1>
-        </div>
-      </section>
+    <div className="about page-enter" data-page-theme="forest">
+      <AboutHero
+        image={a?.heroImage ?? null}
+        lines={t(a?.title, locale).split(/\s+[–—-]\s+|,\s+/).filter(Boolean)}
+        target="intro"
+        scrollLabel={d.product.scrollDown}
+      />
 
-      <section className="section about-lead">
+      <section className="section about-lead" id="intro" tabIndex={-1}>
         <div className="container">
           <p className="about-lead__text" data-reveal>{t(a?.lead, locale)}</p>
         </div>

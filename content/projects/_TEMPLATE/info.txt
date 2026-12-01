@@ -1,0 +1,50 @@
+# DỰ ÁN. Dòng bắt đầu bằng # là ghi chú, website bỏ qua. Hướng dẫn đầy đủ: HUONG-DAN.txt
+# Tạo dự án mới: chép thư mục _TEMPLATE, đổi tên thành số thứ tự + tên (vd 04-villa-da-nang), điền thông tin, thêm ảnh.
+# Trường 2 ngôn ngữ viết: Tiếng Việt | English  (chỉ 1 giá trị = dùng cho cả 2).
+# Type: resort, hotel, villa, residence, cafe, restaurant, office, other
+# Client: tên khách hàng, CHỈ điền khi khách đã đồng ý công khai (để trống = không hiện).
+# Pieces: tổng số sản phẩm VBamboo trong dự án.
+# Photo: ảnh mở đầu toàn màn hình (ngang, tối thiểu 2400 px). HeroFocus: điểm giữ trong khung (% ngang | % dọc).
+# Images: all = lấy mọi ảnh gallery-*.jpg trong thư mục theo số; hoặc liệt kê tên file cách nhau dấu phẩy.
+# Products: địa chỉ các sản phẩm dùng trong dự án (vd gentleman-chair, wave-sofa), cách nhau dấu phẩy.
+# Placeholder: yes = ảnh đang là ảnh minh hoạ tạm (website gắn nhãn "Ảnh minh hoạ"). Đổi thành no khi đã có ảnh thật.
+# Draft: yes = bản nháp, chỉ hiện ở bản xem trước.
+
+Name: Tên dự án | Project name
+Draft: yes
+Type: villa
+Location: Đà Nẵng, Việt Nam | Da Nang, Vietnam
+Year: 2026
+Client: 
+Pieces: 
+Photo: hero.jpg
+HeroFocus: 50 | 55
+Images: all
+Products: 
+Placeholder: no
+---
+[VI]
+Một đoạn ngắn giới thiệu dự án (hiện ở thẻ dự án và đầu trang).
+
+## Nhu cầu
+Khách hàng cần gì: không gian, số lượng, điều kiện sử dụng (ngoài trời, độ ẩm…), thời hạn.
+
+## Giải pháp
+VBamboo đã đề xuất và thực hiện gì: sản phẩm, phiên bản, tuỳ chỉnh, tiến độ.
+
+## Trích dẫn
+Một câu nhận xét của khách hàng (chỉ khi được phép).
+— Tên người, chức vụ
+
+[EN]
+A short introduction to the project.
+
+## Need
+What the client needed.
+
+## Solution
+What VBamboo proposed and delivered.
+
+## Quote
+A short client quote (only with permission).
+— Name, role

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import EnquiryForm from '@/components/EnquiryForm';
 import { getDict, t, type Locale } from '@/i18n';
 import { getCollections, getProducts, getSite, productName } from '@/lib/content';
@@ -34,6 +35,9 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <EnquiryForm products={formProducts} locale={locale} dict={d.contact} labels={{ finish: d.product.finish, upholstery: d.product.upholstery }} />
         </div>
         <aside className="contact__aside">
+          <Link href={`/${locale}/quote`} className="btn btn--ghost contact__quote">
+            {d.quote.cta} <span aria-hidden="true">→</span>
+          </Link>
           <ol className="steps">
             {d.contact.steps.map((s, i) => (
               <li key={i}>

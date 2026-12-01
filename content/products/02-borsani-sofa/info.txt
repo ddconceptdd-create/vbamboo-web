@@ -21,11 +21,17 @@ SeatHeight:
 SizeApproved: no
 Photo: silhouette.jpg
 PhotoStyle: cutout
+# Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
+CardCutout: silhouette-cut.webp
 CardPhoto: hero.jpg
 Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
+Edition: ivory | Trắng ngà | Ivory | edition-ivory.webp | #e9cca9
+Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #735c3d
+
 ---
 [VI]
 Khung tre vòng cung kết hợp cùng đệm bọc kem ngà tạo nên dáng vẻ mềm mại của BORSANI. Đường viền đệm và dải đai nâu làm rõ cấu trúc, trong khi nhịp thanh tre ở mặt lưng tạo chiều sâu cho thiết kế. Bảng màu sáng, ấm đem đến sự thanh nhã cho không gian sống đương đại.

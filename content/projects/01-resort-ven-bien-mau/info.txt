@@ -1,0 +1,31 @@
+# DỰ ÁN MẪU để xem trước bố cục. Ảnh là ảnh minh hoạ tạm, tên và số liệu là giả định. Không hiện trên trang chính thức.
+Name: Resort ven biển (Dự án mẫu) | Seaside resort (Sample project)
+Draft: yes
+Type: resort
+Location: Ven biển miền Trung, Việt Nam | Central coast, Vietnam
+Year: 2026
+Client: 
+Pieces: 160
+Photo: hero.jpg
+HeroFocus: 50 | 60
+Images: all
+Products: sandy-chair, beach-hammock-a, verner-hammock, xchair, lotus-chair, forest-chair
+Placeholder: yes
+---
+[VI]
+Dự án mẫu minh hoạ cách VBamboo trình bày một khu nghỉ dưỡng: ghế thư giãn, võng và ghế ngoài trời bằng tre cho bãi biển, hồ bơi và hiên phòng.
+
+## Nhu cầu
+Ghế ngoài trời chịu nắng, gió biển và độ ẩm cao; dễ di chuyển, dễ vệ sinh; cùng một ngôn ngữ thiết kế cho toàn khu.
+
+## Giải pháp
+Bộ sưu tập The Sands với khung tre xử lý chống ẩm, vải ngoài trời và phụ kiện kim loại chống gỉ; số lượng chia theo từng khu vực.
+
+[EN]
+A sample project showing how VBamboo presents a resort: bamboo loungers, hammocks and outdoor chairs for the beach, the pool and room terraces.
+
+## Need
+Outdoor seating that stands up to sun, sea wind and humidity; easy to move and clean; one design language across the property.
+
+## Solution
+The Sands collection with moisture-treated bamboo frames, outdoor fabric and rust-resistant fittings, quantities planned area by area.

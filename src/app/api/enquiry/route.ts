@@ -54,7 +54,7 @@ export async function POST(req: Request) {
     ['Delivery to', body.delivery],
     ['Store', body.store],
     ['Date', body.date],
-    ['Time', body.slot],
+    ['Time', body.time ?? body.slot],
     ['Message', body.message],
     ['Page', body.pageUrl],
   ];

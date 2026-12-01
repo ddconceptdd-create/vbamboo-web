@@ -8,6 +8,7 @@ import {
   field,
   fieldAll,
   fileUrl,
+  optionalFile,
   imagesIn,
   listFolders,
   listItems,
@@ -33,6 +34,20 @@ import {
 export const IS_PRODUCTION = process.env.VERCEL_ENV === 'production' || process.env.SHOW_SAMPLES === '0';
 const visible = <T extends { sample?: boolean }>(e: T) => !(IS_PRODUCTION && e.sample);
 
+/**
+ * Unpublished? "Status: draft | approved | published" (written by /admin);
+ * older files use "Draft: yes | no". Only "published" reaches the live site.
+ */
+const isDraft = (doc: Doc) => {
+  const status = field(doc, 'Status').trim().toLowerCase();
+  return status ? status !== 'published' : yes(field(doc, 'Draft'));
+};
+
+/** "Order: 25" in info.txt, or the position in index.txt (× 10). */
+const orderOf = (doc: Doc, position: number) => num(field(doc, 'Order')) ?? position;
+const byOrder = <T extends { order: number }>(list: T[]) =>
+  list.map((e, i) => ({ e, i })).sort((a, b) => a.e.order - b.e.order || a.i - b.i).map(({ e }) => e);
+
 const EMPTY: Bi = { vi: '', en: '' };
 const bi = (vi: string, en: string): Bi => ({ vi, en });
 
@@ -40,6 +55,18 @@ const bi = (vi: string, en: string): Bi => ({ vi, en });
    Types
    -------------------------------------------------------------------------- */
 export type Option = { key: string; name: Bi; detail: Bi; swatchColor: string; swatchImage: string | null };
+export type DrawingView = 'plan' | 'front' | 'side' | 'rear' | 'all';
+/** Which orthographic view a drawing is, from its caption (VI or EN). */
+const drawingView = (caption: string): DrawingView =>
+  /các hình chiếu|elevations and plan|views/i.test(caption)
+    ? 'all'
+    : /mặt bằng|plan/i.test(caption)
+      ? 'plan'
+      : /mặt sau|rear|back/i.test(caption)
+        ? 'rear'
+        : /bên|side/i.test(caption)
+          ? 'side'
+          : 'front';
 export type GalleryKind = 'architectural' | 'studio' | 'detail';
 
 export type Product = {
@@ -57,6 +84,10 @@ export type Product = {
   heroImage: string | null;
   heroStyle: 'cutout' | 'photo';
   cardImage: string | null;
+  /** Card studio shot already composed on the master studio background (StudioPhoto), 4:5. */
+  studioImage: string | null;
+  /** Transparent version of a white-background studio shot (CardCutout), for the card's studio background. */
+  cardCutout: string | null;
   heroAlt: Bi;
   gallery: { image: string | null; kind: GalleryKind; alt: Bi }[];
   dimensions: { width: number | null; depth: number | null; height: number | null; seatHeight: number | null; approved: boolean };
@@ -66,10 +97,27 @@ export type Product = {
   frameFinishes: Option[];
   upholstery: Option[];
   versionImages: { finish: string; fabric: string; image: string | null }[];
-  drawings: { image: string | null; caption: Bi; background: 'light' | 'dark' }[];
+  /** line: the same drawing as charcoal lines on a transparent ground (scripts/drawings-to-line.mjs). */
+  drawings: { image: string | null; line: string | null; view: DrawingView; caption: Bi; background: 'light' | 'dark' }[];
   downloads: { label: Bi; kind: 'sheet' | '2d' | '3d'; file: string | null }[];
   collectionImage: string | null;
   prices: { vnd: number | null; usd: number | null; approved: boolean };
+  /** Full-screen opening photo (HeroPhoto, else the first room photo), its mobile crop and focal points. */
+  opening: { image: string | null; mobile: string | null; focus: string; focusMobile: string };
+  editionMaterial: Bi | null;
+  editions: { key: string; name: Bi; note: Bi; image: string; cutout: boolean; bg: string; dark: boolean }[];
+  /** Background film that takes over the opening photo (video.mp4 in the folder). */
+  film: { src: string; mobile: string | null } | null;
+  /** One full turn of the piece (turntable.mp4 in the folder), shown in the product story. */
+  turntable: string | null;
+  /** Third line of the opening title: Designer field, "-" hides it, empty = brand. */
+  designer: Bi | null;
+  /** One centred line for the design statement (Statement: VI | EN). Empty = hidden. */
+  statement: Bi;
+  /** Where the piece is meant to be used (Usage: VI | EN). */
+  usage: Bi;
+  /** glTF/GLB model for the 360° viewer ("Model: chair.glb"), optional USDZ for iPhone AR. */
+  model: { src: string; poster: string | null; ios: string | null } | null;
 };
 
 export type Collection = {
@@ -86,13 +134,24 @@ export type Collection = {
   textures: { image: string | null; caption: Bi }[];
   settingImage: string | null;
   settingAlt: Bi;
+  /** Where the name sits in the opening image's negative space, and its tone. */
+  namePosition: NamePosition;
+  nameTone: 'light' | 'dark';
+  /** Pieces visible in the opening image: product address + position in % of the photo. */
+  hotspots: { slug: string; x: number; y: number }[];
+  /** Home-page collections showcase: the catalogue's opening photograph and where its subject sits. */
+  opening: string | null;
+  openingFocus: string;
 };
+
+export type NamePosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center';
+const POSITIONS: NamePosition[] = ['top-left', 'top-right', 'bottom-left', 'bottom-right', 'center'];
 
 export type Store = {
   slug: string;
   name: string;
   sample: boolean;
-  kind: 'showroom' | 'dealer';
+  kind: 'showroom' | 'dealer' | 'visit';
   order: number;
   city: Bi;
   country: Bi;
@@ -113,7 +172,7 @@ const both = (doc: Doc, pick: (b: Block) => string): Bi => bi(pick(doc.vi), pick
 const url = (v: string) => (/^https?:\/\//i.test(v.trim()) ? v.trim() : null);
 const kindOf = (file: string): GalleryKind => (/^studio/i.test(file) ? 'studio' : /^detail/i.test(file) ? 'detail' : 'architectural');
 const KIND_ORDER: GalleryKind[] = ['architectural', 'studio', 'detail'];
-const RESERVED = /^(silhouette|cutout|drawing|swatch|version|cover|card)/i;
+const RESERVED = /^(silhouette|cutout|drawing|swatch|version|edition|cover|card)/i;
 
 function option(doc: Doc, value: string): Option {
   const [key = '', vi = '', en = '', look = ''] = cells(value);
@@ -158,16 +217,46 @@ function readProduct(folder: string, order: number): Product | null {
   const swatchesRaw = fieldAll(doc, 'Swatch').map(cells);
   const finishes = fieldAll(doc, 'Finish').map((v) => option(doc, v));
   const fabrics = fieldAll(doc, 'Fabric').map((v) => option(doc, v));
+  // Material editions (one panel each in the versions section): key | Tên | Name | file | #bg | mô tả | description
+  const editions = fieldAll(doc, 'Edition')
+    .map((v) => {
+      const [key = '', vi = '', en = '', file = '', bg = '', nVi = '', nEn = ''] = cells(v);
+      const image = fileUrl(doc, file);
+      if (!key || !image) return null;
+      const hex = /^#[0-9a-f]{6}$/i.test(bg) ? bg : '#d9cfc0';
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+      return {
+        key: key.toLowerCase(),
+        name: bi(vi, en || vi),
+        note: bi(nVi, nEn || nVi),
+        image,
+        // a transparent cut-out (…-cut.png / .webp) stands on the panel colour; a photograph fills the panel
+        cutout: /-cut\.(png|webp)$/i.test(file),
+        bg: hex,
+        dark: 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.45,
+      };
+    })
+    .filter((e): e is NonNullable<typeof e> => !!e);
   const versions = fieldAll(doc, 'VersionPhoto').map((v) => {
     const [combo = '', file = ''] = cells(v);
     const [finish = '', fabric = ''] = combo.split('+').map((s) => s.trim().replace(/^\*$/, '').toLowerCase());
     return { finish, fabric, image: fileUrl(doc, file) };
   });
 
-  // Gallery: listed files in order, or "all" = every photo in the folder, architectural → studio → detail.
+  // Gallery: photos by role (Hero/Room/Studio/Detail, written by /admin), or the
+  // files listed in Images, or "all" = every photo in the folder, architectural → studio → detail.
+  const roles: { file: string; kind: GalleryKind }[] = [
+    ...fieldAll(doc, 'Hero').map((file) => ({ file, kind: 'architectural' as const })),
+    ...fieldAll(doc, 'Room').map((file) => ({ file, kind: 'architectural' as const })),
+    ...fieldAll(doc, 'Studio').map((file) => ({ file, kind: 'studio' as const })),
+    ...fieldAll(doc, 'Detail').map((file) => ({ file, kind: 'detail' as const })),
+  ];
+  const roleKind = new Map(roles.map((r) => [r.file, r.kind]));
   const imagesField = field(doc, 'Images');
   let files: string[];
-  if (!imagesField || /^all$/i.test(imagesField)) {
+  if (roles.length) {
+    files = roles.map((r) => r.file);
+  } else if (!imagesField || /^all$/i.test(imagesField)) {
     const used = new Set([photoFile, ...drawingsRaw.map((d) => d[0]), ...swatchesRaw.map((s) => s[0])].map((f) => f?.toLowerCase()));
     files = imagesIn(doc)
       .filter((f) => !used.has(f.toLowerCase()) && !RESERVED.test(f))
@@ -181,7 +270,10 @@ function readProduct(folder: string, order: number): Product | null {
     detail: bi(`Chi tiết ${name}`, `${name}, detail`),
   };
   const gallery = files
-    .map((f) => ({ image: fileUrl(doc, f), kind: kindOf(f), alt: altFor[kindOf(f)] }))
+    .map((f) => {
+      const kind = roleKind.get(f) ?? kindOf(f);
+      return { image: fileUrl(doc, f), kind, alt: altFor[kind] };
+    })
     .filter((g) => g.image);
 
   const [width = null, depth = null, height = null] = (field(doc, 'Size').match(/\d+/g) ?? []).map(Number);
@@ -198,10 +290,10 @@ function readProduct(folder: string, order: number): Product | null {
     slug: slugOf(doc),
     name,
     nameVi: nameBi.vi !== nameBi.en ? nameBi.vi : '',
-    sample: yes(field(doc, 'Draft')),
+    sample: isDraft(doc),
     category,
     collection: field(doc, 'Collection').toLowerCase().replace(/^\d+[-_ .]*/, '') || null,
-    order,
+    order: orderOf(doc, order),
     featured: yes(field(doc, 'Featured')),
     typeLabel: biField(doc, 'Type'),
     summary: bi(intro(doc.vi)[0] ?? '', intro(doc.en)[0] ?? ''),
@@ -209,6 +301,8 @@ function readProduct(folder: string, order: number): Product | null {
     heroImage,
     heroStyle: style,
     cardImage: card,
+    studioImage: fileUrl(doc, field(doc, 'StudioPhoto')),
+    cardCutout: fileUrl(doc, field(doc, 'CardCutout')),
     heroAlt: bi(`${name}, toàn bộ sản phẩm`, `${name}, full view`),
     gallery,
     dimensions: { width, depth, height, seatHeight: num(field(doc, 'SeatHeight')), approved: yes(field(doc, 'SizeApproved')) },
@@ -216,10 +310,13 @@ function readProduct(folder: string, order: number): Product | null {
     materials: materialRows(doc),
     materialSwatches: swatchesRaw.map(([f = '', vi = '', en = '']) => ({ image: fileUrl(doc, f), name: bi(vi, en || vi) })),
     frameFinishes: finishes,
-    upholstery: fabrics,
+    // Editions double as the upholstery choice on the quote form when no Fabric lines are given.
+    upholstery: fabrics.length || editions.length < 2 ? fabrics : editions.map((e) => ({ key: e.key, name: e.name, detail: e.note, swatchColor: '', swatchImage: null })),
     versionImages: versions,
     drawings: drawingsRaw.map(([f = '', vi = '', en = '', colour = '']) => ({
       image: fileUrl(doc, f),
+      line: f ? optionalFile(doc, f.replace(/\.[a-z0-9]+$/i, '') + '-line.webp') : null,
+      view: drawingView(`${vi} ${en}`),
       caption: bi(vi, en || vi),
       background: /^(green|xanh|dark|tối)/i.test(colour) ? 'dark' : 'light',
     })),
@@ -229,14 +326,44 @@ function readProduct(folder: string, order: number): Product | null {
       return { label: bi(vi, en || vi), kind: k, file: fileUrl(doc, f) };
     }),
     collectionImage: fileUrl(doc, field(doc, 'CollectionPhoto')),
+    opening: {
+      image: fileUrl(doc, field(doc, 'HeroPhoto')) ?? gallery.find((g) => g.kind === 'architectural')?.image ?? null,
+      mobile: fileUrl(doc, field(doc, 'HeroPhotoMobile')),
+      focus: focusOf(field(doc, 'HeroFocus')),
+      focusMobile: field(doc, 'HeroFocusMobile') ? focusOf(field(doc, 'HeroFocusMobile')) : focusOf(field(doc, 'HeroFocus')),
+    },
+    editionMaterial: field(doc, 'EditionMaterial') ? biField(doc, 'EditionMaterial') : null,
+    editions,
+    // Background film for the opening: "Video: file.mp4", or simply video.mp4 dropped in the folder
+    // (video-mobile.mp4 alongside, optional, is served to phones and tablets).
+    film: (() => {
+      const own = field(doc, 'Video');
+      const src = (own && /\.(mp4|webm)$/i.test(own) ? fileUrl(doc, own) : null) ?? optionalFile(doc, 'video.mp4', 'video.webm');
+      return src ? { src, mobile: optionalFile(doc, 'video-mobile.mp4', 'video-mobile.webm') } : null;
+    })(),
+    turntable: optionalFile(doc, 'turntable.mp4', 'turntable.webm'),
+    statement: biField(doc, 'Statement'),
+    usage: biField(doc, 'Usage'),
+    designer: /^-$/.test(field(doc, 'Designer')) ? null : field(doc, 'Designer') ? biField(doc, 'Designer') : bi('VBamboo Design', 'VBamboo Design'),
     prices: { vnd: num(field(doc, 'PriceVND')), usd: num(field(doc, 'PriceUSD')), approved: yes(field(doc, 'PriceApproved')) },
+    model: (() => {
+      const src = fileUrl(doc, field(doc, 'Model'));
+      if (!src) return null;
+      if (!/\.(glb|gltf)$/i.test(src)) {
+        warn(`content/${doc.dir}: Model must be a .glb or .gltf file`);
+        return null;
+      }
+      return { src, poster: fileUrl(doc, field(doc, 'ModelPoster')) ?? heroImage, ios: fileUrl(doc, field(doc, 'ModelIOS')) };
+    })(),
   };
 }
 
 export const getProducts = cache(async (): Promise<Product[]> => {
-  const all = listFolders('products')
-    .map((f, i) => readProduct(f, (i + 1) * 10))
-    .filter((p): p is Product => Boolean(p));
+  const all = byOrder(
+    listFolders('products')
+      .map((f, i) => readProduct(f, (i + 1) * 10))
+      .filter((p): p is Product => Boolean(p)),
+  );
   const seen = new Set<string>();
   return all.filter(visible).filter((p) => {
     if (seen.has(p.slug)) {
@@ -253,8 +380,14 @@ export const getProduct = cache(async (slug: string) => (await getProducts()).fi
 /* --------------------------------------------------------------------------
    Collections
    -------------------------------------------------------------------------- */
+/** "40 70" or "40% 70%" → "40% 70%" (CSS object-position); anything else → centre. */
+function focusOf(v: string) {
+  const n = v.match(/\d+(?:[.,]\d+)?/g)?.slice(0, 2).map((x) => Math.min(100, parseFloat(x.replace(',', '.'))));
+  return n && n.length === 2 ? `${n[0]}% ${n[1]}%` : '50% 50%';
+}
+
 export const getCollections = cache(async (): Promise<Collection[]> => {
-  return listFolders('collections')
+  const list = listFolders('collections')
     .map((folder, i): Collection | null => {
       const doc = readDoc(`collections/${folder}`);
       if (!doc) return null;
@@ -263,8 +396,8 @@ export const getCollections = cache(async (): Promise<Collection[]> => {
       return {
         slug: slugOf(doc),
         name,
-        sample: yes(field(doc, 'Draft')),
-        order: i,
+        sample: isDraft(doc),
+        order: orderOf(doc, (i + 1) * 10),
         tagline: biField(doc, 'Tagline'),
         intro: both(doc, (b) => b.paragraphs.join('\n\n')),
         story: both(doc, (b) => sectionText(sectionOf(b, quote))),
@@ -277,10 +410,19 @@ export const getCollections = cache(async (): Promise<Collection[]> => {
         }),
         settingImage: fileUrl(doc, field(doc, 'Setting')),
         settingAlt: bi(`Các thiết kế ${name} trong không gian`, `${name} pieces in their setting`),
+        namePosition: POSITIONS.find((p) => p === field(doc, 'NamePosition').trim().toLowerCase()) ?? 'bottom-left',
+        nameTone: /^(dark|tối|toi)/i.test(field(doc, 'NameTone')) ? 'dark' : 'light',
+        hotspots: fieldAll(doc, 'Hotspot')
+          .map(cells)
+          .map(([slug = '', x = '', y = '']) => ({ slug: slug.toLowerCase().replace(/^\d+[-_ .]*/, ''), x: parseFloat(x.replace(",", ".")), y: parseFloat(y.replace(",", ".")) }))
+          .filter((h) => h.slug && h.x >= 0 && h.x <= 100 && h.y >= 0 && h.y <= 100),
+        opening: fileUrl(doc, field(doc, 'Opening')),
+        openingFocus: focusOf(field(doc, 'OpeningFocus')),
       };
     })
     .filter((c): c is Collection => Boolean(c))
     .filter(visible);
+  return byOrder(list);
 });
 
 export const getCollection = cache(async (slug: string) => (await getCollections()).find((c) => c.slug === slug) ?? null);
@@ -289,7 +431,7 @@ export const getCollection = cache(async (slug: string) => (await getCollections
    Stores
    -------------------------------------------------------------------------- */
 export const getStores = cache(async (): Promise<Store[]> => {
-  return listFolders('stores')
+  const list = listFolders('stores')
     .map((folder, i): Store | null => {
       const doc = readDoc(`stores/${folder}`);
       if (!doc) return null;
@@ -297,9 +439,9 @@ export const getStores = cache(async (): Promise<Store[]> => {
       return {
         slug: slugOf(doc),
         name: field(doc, 'Name') || folder,
-        sample: yes(field(doc, 'Draft')),
-        kind: /^dealer|đại lý/i.test(field(doc, 'Kind')) ? 'dealer' : 'showroom',
-        order: i,
+        sample: isDraft(doc),
+        kind: /^dealer|đại lý/i.test(field(doc, 'Kind')) ? 'dealer' : /^(visit|address|địa chỉ|tham quan)/i.test(field(doc, 'Kind')) ? 'visit' : 'showroom',
+        order: orderOf(doc, (i + 1) * 10),
         city: biField(doc, 'City'),
         country: biField(doc, 'Country'),
         address: lines(biField(doc, 'Address')),
@@ -314,11 +456,101 @@ export const getStores = cache(async (): Promise<Store[]> => {
     })
     .filter((s): s is Store => Boolean(s))
     .filter(visible);
+  return byOrder(list);
 });
+
+/* --------------------------------------------------------------------------
+   Projects (content/projects/<NN-slug>/info.txt)
+   -------------------------------------------------------------------------- */
+export const PROJECT_TYPES = ['resort', 'hotel', 'villa', 'residence', 'cafe', 'restaurant', 'office', 'other'] as const;
+export type ProjectType = (typeof PROJECT_TYPES)[number];
+
+export type Project = {
+  slug: string;
+  name: Bi;
+  sample: boolean;
+  placeholder: boolean;
+  order: number;
+  type: ProjectType;
+  location: Bi;
+  year: string;
+  client: string;
+  pieces: number | null;
+  hero: string | null;
+  heroFocus: string;
+  gallery: string[];
+  products: string[];
+  intro: Bi;
+  need: Bi;
+  solution: Bi;
+  quote: { text: Bi; by: Bi } | null;
+};
+
+const quoteOf = (s: ReturnType<typeof sectionOf>) => {
+  const lines = paragraphs2(sectionText(s));
+  const by = lines.find((l) => /^[—–-]\s*/.test(l)) ?? '';
+  return { text: lines.filter((l) => l !== by).join('\n\n'), by: by.replace(/^[—–-]\s*/, '') };
+};
+const paragraphs2 = (t: string) => t.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+
+export const getProjects = cache(async (): Promise<Project[]> => {
+  const list = listFolders('projects')
+    .map((folder, i): Project | null => {
+      const doc = readDoc(`projects/${folder}`);
+      if (!doc) return null;
+      const type = field(doc, 'Type').toLowerCase().trim();
+      const imagesField = field(doc, 'Images');
+      const photo = field(doc, 'Photo');
+      const files =
+        !imagesField || /^all$/i.test(imagesField)
+          ? imagesIn(doc).filter((f) => f.toLowerCase() !== photo.toLowerCase() && !RESERVED.test(f))
+          : imagesField.split(',').map((f) => f.trim()).filter(Boolean);
+      const qVi = quoteOf(sectionOf(doc.vi, ['trích dẫn', 'quote']));
+      const qEn = quoteOf(sectionOf(doc.en, ['quote', 'trích dẫn']));
+      return {
+        slug: slugOf(doc),
+        name: biField(doc, 'Name'),
+        sample: isDraft(doc),
+        placeholder: yes(field(doc, 'Placeholder')),
+        order: orderOf(doc, (i + 1) * 10),
+        type: (PROJECT_TYPES as readonly string[]).includes(type) ? (type as ProjectType) : 'other',
+        location: biField(doc, 'Location'),
+        year: field(doc, 'Year'),
+        client: field(doc, 'Client'),
+        pieces: num(field(doc, 'Pieces')),
+        hero: fileUrl(doc, photo) ?? fileUrl(doc, files[0] ?? ''),
+        heroFocus: focusOf(field(doc, 'HeroFocus')),
+        gallery: files.map((f) => fileUrl(doc, f)).filter((u): u is string => Boolean(u)),
+        products: field(doc, 'Products').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean),
+        intro: bi(doc.vi.paragraphs[0] ?? '', doc.en.paragraphs[0] ?? doc.vi.paragraphs[0] ?? ''),
+        need: bi(sectionText(sectionOf(doc.vi, ['nhu cầu', 'need'])), sectionText(sectionOf(doc.en, ['need', 'nhu cầu']))),
+        solution: bi(sectionText(sectionOf(doc.vi, ['giải pháp', 'solution'])), sectionText(sectionOf(doc.en, ['solution', 'giải pháp']))),
+        quote: qVi.text || qEn.text ? { text: bi(qVi.text, qEn.text || qVi.text), by: bi(qVi.by, qEn.by || qVi.by) } : null,
+      };
+    })
+    .filter((x): x is Project => Boolean(x))
+    .filter(visible);
+  return byOrder(list);
+});
+
+export const getProject = cache(async (slug: string) => (await getProjects()).find((p) => p.slug === slug) ?? null);
 
 /* --------------------------------------------------------------------------
    Pages
    -------------------------------------------------------------------------- */
+/** "Video: https://youtu.be/ID" (or a YouTube watch/embed link), or a file in the folder (hero.mp4). */
+function videoOf(doc: Doc, value: string): { kind: 'youtube'; id: string } | { kind: 'file'; src: string } | null {
+  const v = value.trim();
+  if (!v) return null;
+  const yt = v.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/i);
+  if (yt) return { kind: 'youtube', id: yt[1] };
+  if (/^[\w-]{11}$/.test(v) && !/\./.test(v)) return { kind: 'youtube', id: v };
+  const src = fileUrl(doc, v);
+  if (src && /\.(mp4|webm)$/i.test(src)) return { kind: 'file', src };
+  warn(`content/${doc.dir}: Video "${v}" is not a YouTube link or an .mp4/.webm file in the folder`);
+  return null;
+}
+
 export const getHome = cache(async () => {
   const doc = readDoc('home');
   if (!doc) return null;
@@ -328,6 +560,8 @@ export const getHome = cache(async () => {
     heroImage: fileUrl(doc, field(doc, 'Photo')),
     heroImageMobile: fileUrl(doc, field(doc, 'PhotoMobile')),
     heroAlt: biField(doc, 'PhotoAlt'),
+    video: videoOf(doc, field(doc, 'Video')),
+    heroTitle: biField(doc, 'HeroTitle'),
     introTitle: biField(doc, 'IntroTitle'),
     introText: text(['giới thiệu', 'introduction', 'intro']),
     curatedTitle: biField(doc, 'CuratedTitle'),
@@ -444,12 +678,31 @@ export const toCard = (p: Product, locale: Locale, collections: Collection[]) =>
   collection: p.collection,
   collectionName: collections.find((c) => c.slug === p.collection)?.name ?? null,
   typeLabel: t(p.typeLabel, locale),
-  image: p.heroImage,
-  imageStyle: p.heroStyle,
+  image: p.studioImage ?? p.heroImage,
+  imageStyle: p.studioImage ? ('photo' as const) : p.heroStyle,
+  cutoutImage: p.studioImage ? null : p.cardCutout,
   hoverImage: p.cardImage && p.cardImage !== p.heroImage ? p.cardImage : null,
   alt: t(p.heroAlt, locale) || productName(p, locale),
+  hoverAlt: (locale === 'vi' ? `${productName(p, locale)} trong không gian` : `${productName(p, locale)} in situ`),
   sample: p.sample,
 });
 
 /** Categories that currently have at least one visible product, in menu order. */
 export const getCategoriesInUse = cache(async () => new Set((await getProducts()).map((p) => p.category)));
+
+/** A project as a card, in one language. */
+export const toProjectCard = (p: Project, locale: Locale, labels: { types: Record<string, string>; pieces: (n: number) => string; placeholder: string }) => ({
+  slug: p.slug,
+  name: t(p.name, locale),
+  type: p.type,
+  typeLabel: labels.types[p.type] ?? p.type,
+  location: t(p.location, locale),
+  year: p.year,
+  intro: t(p.intro, locale),
+  pieces: p.pieces ? labels.pieces(p.pieces) : '',
+  image: p.hero,
+  focus: p.heroFocus,
+  placeholder: p.placeholder,
+  placeholderLabel: labels.placeholder,
+  sample: p.sample,
+});

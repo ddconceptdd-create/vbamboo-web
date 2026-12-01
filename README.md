@@ -32,11 +32,18 @@ All content lives in **`content/`**, organised like the DDConcept v11 site: one 
 | --- | --- |
 | Pages | `src/app/[locale]/…` — home, about, products, products/[slug], collections, collections/[slug], stores, contact |
 | Interface text (both languages) | `src/i18n/index.ts` |
-| Brand assets (traced from the cover) | `public/brand/` — logo SVGs, woven texture |
+| Brand assets | `public/brand/` — the supplied logo files (bamboo-yellow and grey, transparent WebP; the emblem-only files are straight crops), woven texture |
 | Design tokens & styles | `src/styles/globals.css`, `src/styles/site.css` |
 | Enquiry endpoint | `src/app/api/enquiry/route.ts` |
 
 ### Key behaviours
+
+- **Home film**: `Video:` in `content/home/info.txt` (YouTube link or an .mp4/.webm in the folder) plays muted over the poster photo, with a pause button. It never autoplays under "reduce motion" or Save-Data, and pauses when scrolled away (`HeroVideo.tsx`).
+- **Collection opening frame**: the photo opens out as you scroll (`ScrollMotion.tsx`, `data-expand`), the name sits where `NamePosition`/`NameTone` say, and `Hotspot: product | x | y` places clickable markers on the pieces (`CollectionHero.tsx`).
+- **Home collections showcase** (`CollectionShowcase.tsx`, GSAP Timeline + Flip): the active collection's catalogue opening photo (`Opening`, `OpeningFocus`) fills the screen, three vertical preview cards sit on the right; every 7 s (or on click, arrow keys, a horizontal sweep or swipe) the next card expands into the full hero while the others shift left, titles rise through a vertical mask, with progress bar, counter and pause. Reduced motion: no autoplay, instant changes.
+- **Products page**: studio shot by default, room photo on hover; touch screens get a Studio / Room switch per card and a swipe, plus a page-wide switch.
+- **Product page** (Norm/Tribù): opening room shot → sticky product bar (form, materials, versions, size & drawings, 3D, enquire) → studio silhouette with design features → wide views interleaved with close-ups → material tiles. Every image opens the zoom viewer (`ZoomLightbox.tsx`, tap to zoom 2.5×, drag to pan).
+- **3D**: `Model: file.glb` (+ optional `ModelPoster`, `ModelIOS` .usdz) shows a `<model-viewer>` that loads only when the visitor asks; Draco compression is supported (decoder self-hosted in public/draco). Preview builds show the empty slot.
 
 - **Language switch keeps place**: `/vi/products/sands-sofa?finish=smoked&fabric=clay` ↔ `/en/products/sands-sofa?finish=smoked&fabric=clay`.
 - **Product versions live in the URL** (`?finish=&fabric=`), so a version can be shared, and "Enquire to purchase" carries it into the contact form.
@@ -44,6 +51,8 @@ All content lives in **`content/`**, organised like the DDConcept v11 site: one 
 - **Dimensions are only published when approved** (`SizeApproved: yes`). Until then, previews show them marked "not yet confirmed" and production shows "Dimensions available on request".
 - **Prices**: hidden at launch (request a quote). `PriceVND`, `PriceUSD`, `PriceApproved: yes` per product plus `ShowPrices: yes` in `content/contact/info.txt` show VND on `/vi` and USD on `/en`.
 - **Product introduction photo**: `PhotoStyle: cutout` shows a cut-out or white-background studio shot whole on an ivory panel; `photo` fills the frame. `CardPhoto` cross-fades in when hovering over a product card.
+- **Product grid card**: studio image = `StudioPhoto` (a 4:5 shot already composed on the master studio background, public/brand/studio-bg.webp), else the cut-out `Photo` placed on that background (`CardCutout` = transparent copy of a white-background shot). Lifestyle image on hover / first tap = `CardPhoto`.
+- **Product opening (full screen)**: the first room photo, or `HeroPhoto`; optional `HeroPhotoMobile`, `HeroFocus: x | y` and `HeroFocusMobile: x | y` (percent focal point). The centred title reads collection / product / `Designer` (empty = VBamboo Design, `-` hides it).
 - **Technical drawings**: any number per product, each with a caption and a panel colour (ivory for dark line work, green for light line work), opening full size. Without drawings, a scaled schematic is drawn from approved dimensions.
 - **Motion**: entrance effects and image cross-fades use only opacity/transform and switch off under "reduce motion". Specification, swatch and drawing sections are intentionally static.
 
@@ -84,3 +93,19 @@ Photos are the catalogue exports (mostly 1,376 px wide) and several carry a smal
 ## Catalogue import
 
 The 2026 catalogue was imported from the Canva export (scripts in the git history, commit `cf820c3`), then converted into the `content/` folders. Edit `content/` directly from now on.
+
+## Quote requests and order emails
+
+- `/vi/quote` (`/en/quote`): quote / order request form. "Enquire to purchase" on a product page opens it with the piece and version pre-filled.
+- On submit (`/api/quote`): an email to the VBamboo inbox (reply goes to the client) and an automatic confirmation to the client, with a reference `VB-YYMMDD-XXXX`.
+- The team email has a button to the **order desk** (`/vi/orders/desk`, not linked on the site). The request travels inside the link, signed, so no database is needed. There VBamboo previews and sends, in the client's language, "Order confirmed + delivery date" (payment link optional) and "Shipped" (carrier, tracking). Each is copied to the inbox.
+
+Vercel environment variables:
+
+| Variable | What |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key (without it, emails are only written to the server log) |
+| `ENQUIRY_TO` | VBamboo inbox for requests, comma-separated for several |
+| `ENQUIRY_FROM` | Sender, e.g. `VBamboo <orders@vbamboo.vn>`; the domain must be verified in Resend |
+| `ORDER_DESK_PASSWORD` | Password for the order desk |
+| `ORDER_SECRET` | Long random string that signs the desk links (falls back to the password) |

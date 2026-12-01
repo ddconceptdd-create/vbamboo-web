@@ -22,6 +22,7 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 CardPhoto: hero.jpg
+HeroFocus: 40 | 55
 Images: all
 Drawing: drawing-01.webp | Mặt đứng chính | Front elevation | green
 Drawing: drawing-02.webp | Mặt đứng bên | Side elevation | green
@@ -29,9 +30,26 @@ Swatch: swatch-leather-cognac.jpg | Da nâu cognac | Cognac leather
 Swatch: swatch-bamboo.jpg | Tre | Bamboo
 Swatch: swatch-brass-fitting.jpg | Phụ kiện đồng thau | Brass fitting
 Swatch: swatch-leather-strap.jpg | Đai da khâu tay | Hand-stitched leather strap
+# Phiên bản mặt ngồi/tựa lưng theo catalogue 2026 trang 41 (3 ô màu: ô liu, nâu cognac, đen). VBamboo cần xác nhận tên vật liệu (da hay vải).
+Fabric: cognac | Nâu cognac | Cognac | #6e3e29
+Fabric: olive | Xanh ô liu | Olive green | #525037
+Fabric: black | Đen | Black | #1f2324
+# Ảnh riêng cho bản ô liu và đen chưa có: tạm dùng ảnh ba phiên bản từ catalogue (version-all.jpg, độ phân giải thấp).
+VersionPhoto: * + cognac | studio-01.jpg
+VersionPhoto: * + olive | version-all.jpg
+VersionPhoto: * + black | version-all.jpg
+# Mô hình 3D thử nghiệm: tạo bằng Meshy AI (21/11/2026), chỉ có hình khối, không có vật liệu/màu thật; đã giảm lưới, nén Draco, chỉnh cao 930 mm.
+Model: model-gentleman.glb
+ModelPoster: silhouette.webp
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
+EditionMaterial: Da | Leather
+Edition: cognac | Nâu cognac | Cognac | edition-cognac.webp | #b99675
+Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #c29569
+Edition: black | Đen | Black | edition-black.webp | #c1966c
+
 ---
 [VI]
 GENTLEMAN kết hợp khung tre thanh gọn với mặt ngồi và tựa lưng tông nâu cognac. Các thanh giằng chữ X tạo điểm nhấn cho cấu trúc mở, trong khi tay vịn dạng đai và khóa kim loại bổ sung sắc thái lịch lãm. Nhịp đốt tre cùng chi tiết đầu nối đem đến vẻ trầm ấm cho không gian tiếp khách riêng.

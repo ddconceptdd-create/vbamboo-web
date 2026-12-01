@@ -26,6 +26,12 @@ Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
+EditionMaterial: Da | Leather
+Edition: brown | Nâu | Brown | edition-brown.webp | #c7b095
+Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #d2b598
+Edition: black | Đen | Black | edition-black.webp | #cfae8b
+
 ---
 [VI]
 CAPTAIN gợi tinh thần của chiếc ghế đạo diễn trong một hình thức đương đại. Khung tre nâu trầm tạo nên dáng chân chữ X rõ nét, kết hợp mặt ngồi, lưng tựa và tay vịn bằng da nâu. Những chi tiết kim loại tông đồng nhấn vào các điểm giao của vật liệu, tạo vẻ thanh lịch có phần cổ điển. Đặt riêng hoặc phối cùng đôn gác chân, CAPTAIN mang đến một góc nghỉ ngơi giàu cá tính.

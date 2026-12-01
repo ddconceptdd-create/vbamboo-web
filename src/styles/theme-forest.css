@@ -1,0 +1,142 @@
+/* ==========================================================================
+   "Forest" pages and blocks (DD, 30 Nov: light and green combined).
+   Dark textured moss with gold headings and ivory text, after the catalogue,
+   for the storytelling parts: the whole About page (data-page-theme="forest" on
+   its wrapper themes the page, header included) and single blocks such as the
+   home workshop (data-theme="forest" on the section). Product, catalogue and
+   quote pages stay ivory. Gold is for headings and labels; body text is ivory,
+   because gold at small sizes reads as decoration rather than text.
+   ========================================================================== */
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) {
+  color-scheme: dark;
+  --forest: #222b1d;
+  --forest-deep: #1b2217;
+
+  /* surfaces */
+  --ivory: #222b1d;
+  --ivory-2: #2a3424;
+  --ivory-3: #36422e;
+  --paper: #27311f;
+
+  /* text */
+  --ink: #f3ecdd;
+  --charcoal: #f3ecdd;
+  --ink-muted: #c2c6b4;
+  --bronze: #e9c27f;
+
+  /* "moss" was the accent on ivory (buttons, selected states); on green it becomes gold */
+  --moss: #f9ca7f;
+  --moss-deep: #fbdcab;
+  --moss-soft: #f9ca7f;
+
+  --line: rgb(249 202 127 / 0.16);
+  --line-strong: rgb(249 202 127 / 0.36);
+  --focus: #f9ca7f;
+}
+
+/* The texture sits in a fixed layer the size of the screen: no tiling seams, and it
+   also works on phones, where fixed backgrounds are ignored. */
+:root:has([data-page-theme='forest']) body {
+  background-color: var(--forest);
+}
+:root:has([data-page-theme='forest']) body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgb(27 34 23 / 0.45), rgb(27 34 23 / 0.45)), url('/brand/woven-texture-wide.webp') center / cover no-repeat;
+}
+
+/* Panels that were green on purpose stay green (a shade deeper, so they still read as a panel). */
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) :is(.on-moss, .woven, .hero, .hero__media .media, .drawing--dark .drawing__frame, .c-hero__frame, html[data-splash] .splash) {
+  background-color: var(--forest-deep);
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) :is(.about-quote, .about-quote__media .media, .p-hero, .p-overview) {
+  background: var(--forest-deep);
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) .on-moss .prose {
+  color: var(--ink-muted);
+}
+
+/* Glass bars and small controls that were translucent ivory */
+:root:has([data-page-theme='forest']) :is(.site-header:not([data-over], [data-transparent]), .p-nav, .gallery__zoom, .gallery__arrows, .ph-tag, .cat-nav__arrow) {
+  background: rgb(31 39 26 / 0.9);
+}
+:root:has([data-page-theme='forest']) .site-header:not([data-over]) {
+  border-bottom-color: var(--line);
+}
+
+/* Buttons: gold on green, dark green type */
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) .btn {
+  color: var(--forest-deep);
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) .btn--ghost {
+  color: var(--moss);
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) .btn--ghost:hover {
+  color: var(--forest-deep);
+}
+
+/* Form fields: a quiet darker well instead of white */
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) :is(input, select, textarea) {
+  background-color: rgb(20 26 17 / 0.45);
+  color: var(--ink);
+}
+
+/* Headings and section labels in gold, as in the catalogue */
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) :is(.section-head__title, .cat-head h1, .page-title) {
+  color: var(--gold);
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) .eyebrow {
+  color: var(--bronze);
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) :is(.hero, .p-hero, .c-hero__frame, .cx) .eyebrow {
+  color: var(--gold);
+}
+
+/* Type laid over photographs keeps the original light-on-dark tokens. */
+:root:has([data-page-theme='forest']) :is(.hero, .hero-controls, .hero-video__toggle, .p-hero, .c-hero__frame, .c-hero__pieces, .cx, .finish, .site-header[data-over], .site-header[data-transparent]) {
+  --ivory: #f6f1e7;
+  --ivory-2: #efe8da;
+  --paper: #fbf8f2;
+  --moss: #2d3826;
+  --moss-deep: #222b1d;
+  --ink: #23231f;
+  --charcoal: #23231f;
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) .c-hero__pieces {
+  --ink-muted: #5b5a53;
+  --bronze: #7a5c2c;
+  --line: rgb(35 35 31 / 0.14);
+}
+:root:has([data-page-theme='forest']) :is(.site-header[data-over], .site-header[data-transparent]) {
+  background: transparent;
+}
+:root:has([data-page-theme='forest']) :is(.mobile-menu, .site-header[data-menu]) {
+  --ivory: #f6f1e7;
+  --moss: #2d3826;
+  --charcoal: #f6f1e7;
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) .product-card__title {
+  color: var(--ink);
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) .product-card__desc {
+  color: var(--ink-muted);
+}
+:is(:root:has([data-page-theme='forest']), [data-theme='forest']) .c-hero__pieces .eyebrow {
+  color: #7a5c2c;
+}
+
+/* A single themed block paints the texture itself. */
+[data-theme='forest'] {
+  background-color: var(--forest);
+  background-image: linear-gradient(rgb(27 34 23 / 0.45), rgb(27 34 23 / 0.45)), url('/brand/woven-texture-wide.webp');
+  background-size: cover;
+  background-position: center;
+  color: var(--ink);
+}
+/* The About page wrapper lets the page texture show through. */
+[data-page-theme='forest'] {
+  --forest: #222b1d;
+}

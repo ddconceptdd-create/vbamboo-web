@@ -15,7 +15,7 @@ export type FormProduct = {
   fabrics: { key: string; name: string }[];
 };
 
-const TYPES = ['purchase', 'project', 'partnership', 'general'] as const;
+const TYPES = ['purchase', 'project', 'partnership', 'appointment', 'general'] as const;
 
 const subscribe = () => () => {};
 
@@ -60,6 +60,7 @@ function EnquiryFormInner({
     };
   })();
   const [type, setType] = useState<string>(init.type);
+  const [tomorrow] = useState(() => new Date(Date.now() + 864e5).toISOString().slice(0, 10));
   const [product, setProduct] = useState<string>(init.product);
   const [finish, setFinish] = useState<string>(init.finish);
   const [fabric, setFabric] = useState<string>(init.fabric);
@@ -133,7 +134,7 @@ function EnquiryFormInner({
   if (state === 'sent') {
     return (
       <div className="form-done" role="status" ref={formRef as unknown as React.RefObject<HTMLDivElement>}>
-        <span className="logo logo--emblem form-done__mark" aria-hidden="true" />
+        <span className="logo logo--emblem logo--grey form-done__mark" aria-hidden="true" />
         <h2 className="section-head__title">{dict.sent}</h2>
         {type === 'purchase' && <p className="prose">{dict.sentNext}</p>}
       </div>
@@ -206,6 +207,21 @@ function EnquiryFormInner({
                 )}
               </div>
             )}
+          </div>
+        </div>
+      )}
+
+      {type === 'appointment' && (
+        <div className="form__row">
+          <div className="field">
+            <label className="field__label" htmlFor="f-date">{dict.visitDate}</label>
+            <input id="f-date" name="date" type="date" min={tomorrow} required {...aria('date')} />
+            {err('date')}
+          </div>
+          <div className="field">
+            <label className="field__label" htmlFor="f-time">{dict.visitTime}</label>
+            <input id="f-time" name="time" type="time" step={900} required {...aria('time')} />
+            {err('time')}
           </div>
         </div>
       )}

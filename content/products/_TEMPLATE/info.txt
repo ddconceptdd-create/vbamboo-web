@@ -11,8 +11,17 @@
 # Swatch: file | Tên vật liệu | Material name
 # Finish / Fabric (không bắt buộc, phiên bản màu khung / vải bọc): mã | Tên | Name | #mã-màu hoặc file ảnh mẫu
 # VersionPhoto (không bắt buộc): mã-khung + mã-vải | file ảnh   (dùng * cho "bất kỳ")
+# Edition (không bắt buộc, từ 2 dòng trở lên mới hiện mục "Phiên bản vật liệu"): mã | Tên | Name | file ảnh | #màu nền | mô tả | description
+#   Ảnh tách nền đặt tên ...-cut.png / ...-cut.webp (cùng góc chụp, cùng khung). Mã trùng mã Fabric thì đồng bộ với bộ chọn phiên bản.
+# EditionMaterial (không bắt buộc): Da | Leather
+# Video (không bắt buộc): chỉ cần bỏ file video.mp4 vào thư mục (ngang 16:9, khoảng 8-15 giây, nên dưới 3 MB).
+#   Thêm video-mobile.mp4 (bản nhẹ hơn) nếu có. Trang sản phẩm sẽ mở bằng ảnh, rồi chuyển sang video, ảnh xuất hiện lại bên dưới.
+# Video xoay 360° (không bắt buộc): bỏ file turntable.mp4 vào thư mục (vuông hoặc 4:5, một vòng quay đều 8-12 giây,
+#   nền trơn màu kem, camera đứng yên). Video sẽ xoay theo thao tác cuộn ở phần "Phom dáng". Không có thì dùng
+#   mô hình 3D (Model) nếu có, rồi đến các ảnh studio. Các ý trong "## Đặc điểm thiết kế" là các bước chữ
+#   chạy bên trái (nên 3-5 ý, mỗi ý một câu ngắn).
 # Download (không bắt buộc): file | sheet / 2d / 3d | Nhãn | Label
-# Chép thư mục này thành "27-ten-san-pham", bỏ ảnh vào, điền thông tin, rồi thêm tên thư mục vào content/products/index.txt
+# Chép thư mục này thành "31-ten-san-pham", bỏ ảnh vào, điền thông tin, rồi thêm tên thư mục vào content/products/index.txt
 
 Name: 
 Collection: 
@@ -26,12 +35,27 @@ SizeApproved: no
 Photo: silhouette.jpg
 PhotoStyle: cutout
 CardPhoto: hero.jpg
+# Ảnh studio cho lưới sản phẩm (không bắt buộc): đã ghép trên nền studio chung, 4:5, góc 3/4.
+# StudioPhoto: studio-card.webp
+# Ảnh mở đầu toàn màn hình (không bắt buộc): mặc định là ảnh room đầu tiên.
+# HeroPhoto: room-01.jpg
+# HeroPhotoMobile: room-01-doc.jpg   (ảnh dọc riêng cho điện thoại)
+# HeroFocus: 50 | 50   (điểm giữ trong khung, % ngang | % dọc)
+# HeroFocusMobile: 40 | 60
+# Designer: Tên nhà thiết kế   (để trống = VBAMBOO DESIGN; "-" = ẩn dòng này)
+# Statement: Một câu tuyên ngôn thiết kế | One design statement   (để trống = ẩn khối câu tuyên ngôn; chỉ ghi câu VBamboo đã duyệt)
+# Usage: Nơi sử dụng | Use   (vd: Trong nhà, phòng khách, sảnh khách sạn | Indoor, living room, hotel lobby; để trống = ẩn dòng này)
+# Ảnh thiếu (room-0N, detail-0N) hiện thành ô mờ để giữ bố cục; bản xem trước ghi tên file cần thêm.
 Images: all
 Drawing: drawing-01.png | Mặt đứng chính | Front elevation | ivory
 Swatch: 
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Model: file .glb (mô hình 3D nén Draco, nên dưới 5 MB) để xoay 360°. ModelPoster: ảnh hiện trước khi tải mô hình. ModelIOS: file .usdz cho AR trên iPhone (không bắt buộc).
+Model: 
+ModelPoster: 
+ModelIOS: 
 ---
 [VI]
 Đoạn mô tả ngắn: điều làm thiết kế này khác biệt.
