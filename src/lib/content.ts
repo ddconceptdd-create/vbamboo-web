@@ -116,6 +116,8 @@ export type Product = {
   designer: Bi | null;
   /** One centred line for the design statement (Statement: VI | EN). Empty = hidden. */
   statement: Bi;
+  /** StatementDraft: VI | EN, a line still awaiting VBamboo's approval. Shown on previews only, never in production. */
+  statementDraft: Bi;
   /** Where the piece is meant to be used (Usage: VI | EN). */
   usage: Bi;
   /** glTF/GLB model for the 360° viewer ("Model: chair.glb"), optional USDZ for iPhone AR. */
@@ -363,6 +365,7 @@ function readProduct(folder: string, order: number): Product | null {
     })(),
     turntable: optionalFile(doc, 'turntable.mp4', 'turntable.webm'),
     statement: biField(doc, 'Statement'),
+    statementDraft: biField(doc, 'StatementDraft'),
     usage: biField(doc, 'Usage'),
     designer: /^-$/.test(field(doc, 'Designer')) ? null : field(doc, 'Designer') ? biField(doc, 'Designer') : bi('VBamboo Design', 'VBamboo Design'),
     prices: { vnd: num(field(doc, 'PriceVND')), usd: num(field(doc, 'PriceUSD')), approved: yes(field(doc, 'PriceApproved')) },

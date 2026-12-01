@@ -36,6 +36,8 @@ Edition: black | Đen | Black | studio-01.jpg | #7b7062
 Edition: ivory | Trắng ngà | Ivory | edition-ivory.webp | #a58b76
 Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #998778
 
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một đường cong tre, ôm trọn dáng ngồi. | One bamboo curve, holding the whole seat.
 ---
 [VI]
 Đường khung tre vòng cung ôm lấy phần đệm đen chần ô, tạo nên dáng ngồi thấp đặc trưng của BOSENTO SOFA. Nhịp thanh tre ở lưng ghế và dải đai chéo bên hông bổ sung chiều sâu cho thiết kế, kết nối sắc tre ấm với vẻ trầm tĩnh của không gian đương đại.

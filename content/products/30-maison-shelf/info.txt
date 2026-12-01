@@ -30,6 +30,8 @@ Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Những thân tre thẳng đứng, nâng từng tầng kệ. | Upright bamboo, carrying each shelf.
 ---
 [VI]
 

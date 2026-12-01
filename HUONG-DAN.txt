@@ -75,6 +75,9 @@ THÊM SẢN PHẨM MỚI
     HeroFocus     điểm giữ trong khung ảnh mở đầu: % ngang | % dọc (vd 40 | 55)
     HeroFocusMobile  như trên, cho điện thoại
     Designer      dòng thứ 3 của tiêu đề; trống = VBAMBOO DESIGN, "-" = ẩn
+    Statement     câu tuyên ngôn đã duyệt: Tiếng Việt | English (trống = ẩn khối này)
+    StatementDraft  câu tuyên ngôn nháp: chỉ hiện ở bản xem trước, có nhãn "Nháp".
+                  Duyệt thì đổi tên trường thành Statement:
     Images        all = tự lấy hết ảnh hero, room, studio, detail trong thư mục (theo thứ tự đó, theo số)
                   hoặc liệt kê tên từng ảnh cách nhau dấu phẩy để tự chọn và sắp xếp
     Drawing       file | Tên hình chiếu | View name | green hoặc ivory     (mỗi bản vẽ 1 dòng)

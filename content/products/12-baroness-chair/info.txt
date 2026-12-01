@@ -35,6 +35,8 @@ Edition: black | Đen | Black | edition-black.webp | #cfc8b8
 Edition: oxblood | Đỏ nâu | Oxblood | edition-oxblood.webp | #d6c9b8
 Edition: natural | Tre tự nhiên, đệm đen | Natural bamboo, black seat | edition-natural.webp | #dac9b4
 
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một vòng cung nối liền tựa lưng và tay vịn. | One arc joining back and arms.
 ---
 [VI]
 ## Đặc điểm thiết kế

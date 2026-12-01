@@ -51,6 +51,8 @@ Edition: cognac | Nâu cognac | Cognac | edition-cognac.webp | #b99675
 Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #c29569
 Edition: black | Đen | Black | edition-black.webp | #c1966c
 
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Lịch lãm nằm ở sự tiết chế. | Refinement lies in restraint.
 ---
 [VI]
 GENTLEMAN kết hợp khung tre thanh gọn với mặt ngồi và tựa lưng tông nâu cognac. Các thanh giằng chữ X tạo điểm nhấn cho cấu trúc mở, trong khi tay vịn dạng đai và khóa kim loại bổ sung sắc thái lịch lãm. Nhịp đốt tre cùng chi tiết đầu nối đem đến vẻ trầm ấm cho không gian tiếp khách riêng.

@@ -34,6 +34,8 @@ Edition: black | Đen | Black | edition-black.webp | #e7e1cf
 Edition: brown | Nâu sẫm | Dark brown | edition-brown.webp | #ebddcd
 Edition: cognac | Nâu cognac | Cognac | edition-cognac.webp | #cfc7bd
 
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một vòng tựa để ánh sáng đi qua. | An arc that lets the light through.
 ---
 [VI]
 Lưng tựa bọc da đen uốn thành vòng cung, nối liền hai tay vịn. Khoảng hở giữa vòng tựa và mặt ngồi cho ánh sáng đi qua, làm nhẹ dáng ghế. Ở bốn chân tre sẫm màu, sắc vàng trầm của đồng thau gợi một nét cổ điển.

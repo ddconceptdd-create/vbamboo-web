@@ -28,6 +28,8 @@ Drawing: drawing-01.webp | Các hình chiếu | Elevations and plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Dáng tre thanh thoát, nhịp nghỉ nhẹ nhàng. | Graceful bamboo, an easy pause.
 ---
 [VI]
 Dáng tre thanh thoát, nhịp nghỉ nhẹ nhàng. VERNER HAMMOCK kết hợp khung tre vươn cao với mặt võng kem ngà rủ mềm. Những thanh tre giao chéo định hình phần đế, trong khi nút buộc ở đỉnh tạo điểm nhấn cho thiết kế. Sắc tre ấm và bề mặt sợi sáng màu gợi một góc nghỉ yên tĩnh, gần gũi với ánh sáng và thiên nhiên.

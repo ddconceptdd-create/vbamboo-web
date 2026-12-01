@@ -27,6 +27,8 @@ Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một tấm da căng trên chân tre. | A single sheet of leather on bamboo legs.
 ---
 [VI]
 

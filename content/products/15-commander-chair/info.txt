@@ -27,6 +27,8 @@ Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Tay vịn nằm ngang, mảnh như một nét kẻ. | Level armrests, fine as a drawn line.
 ---
 [VI]
 Hai tay vịn bằng tre sẫm màu chạy ngang rồi uốn xuống ở đầu ghế. Giữa khung tre, mặt ngồi và lưng tựa bọc vải xanh ô liu, tách nhau bằng một khoảng hở. Một thanh nối ánh vàng mảnh như nét kẻ kéo dài tay vịn về phía sau.

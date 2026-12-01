@@ -27,6 +27,8 @@ Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Vải màu cát, võng theo dáng nghỉ. | Sand-coloured fabric, dipping to the shape of rest.
 ---
 [VI]
 Giữa hai tay vịn tre tròn, tấm vải màu cát võng nhẹ từ lưng tựa cao xuống mặt ngồi. Nhìn nghiêng, đường cong của vải nổi bật trên đôi chân chữ X thanh mảnh. Ở đỉnh tựa, hai quai nhỏ giữ chiếc gối da nâu cognac.

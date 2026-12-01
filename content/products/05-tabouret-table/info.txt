@@ -29,6 +29,8 @@ Drawing: drawing-01.webp | Mặt đứng bên | Side elevation | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Phẳng lặng bên trên, chuyển động bên dưới. | Still on top, in motion beneath.
 ---
 [VI]
 

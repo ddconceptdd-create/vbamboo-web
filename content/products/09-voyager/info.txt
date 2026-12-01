@@ -34,6 +34,8 @@ Edition: brown | Nâu | Brown | edition-brown.webp | #c8ae91
 Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #d4b08a
 Edition: black | Đen | Black | edition-black.webp | #d2ae87
 
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Chân chữ X, tinh thần của những chuyến đi. | Crossed legs, the spirit of the journey.
 ---
 [VI]
 
