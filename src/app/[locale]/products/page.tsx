@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import ProductCatalog from '@/components/ProductCatalog';
+import ProductShowcase from '@/components/showcase/ProductShowcase';
 import { getDict, type Locale } from '@/i18n';
-import { getCollections, getProducts, toCard } from '@/lib/content';
+import { getCollections, getProducts, toCard, toShowcase } from '@/lib/content';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -13,7 +14,8 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
   const [products, collections] = await Promise.all([getProducts(), getCollections()]);
   return (
     <div className="page-enter">
-      <section className="catalog catalog--compact">
+      <ProductShowcase products={products.map((p) => toShowcase(p, locale, collections))} locale={locale} gridId="catalog" />
+      <section id="catalog" tabIndex={-1} className="catalog catalog--compact">
         <ProductCatalog
           products={products.map((p) => toCard(p, locale, collections))}
           collections={collections.map((c) => ({ slug: c.slug, name: c.name }))}
