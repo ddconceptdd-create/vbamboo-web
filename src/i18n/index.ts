@@ -191,6 +191,16 @@ const vi = {
     textures: 'Chất liệu',
     inFrame: 'Trong khung hình',
     scrollOn: 'Xem câu chuyện bộ sưu tập',
+    experience: {
+      seeDetail: 'Khám phá bộ sưu tập',
+      back: 'Trở về các bộ sưu tập',
+      of: 'trên',
+      drag: 'Kéo để khám phá',
+      prevPiece: 'Sản phẩm trước',
+      nextPiece: 'Sản phẩm tiếp theo',
+      more: 'Đọc tiếp',
+      less: 'Thu gọn',
+    },
   },
   stores: {
     title: 'Cửa hàng',
@@ -493,6 +503,16 @@ const en: Dict = {
     textures: 'Materials',
     inFrame: 'In this frame',
     scrollOn: 'Read the collection story',
+    experience: {
+      seeDetail: 'See detail',
+      back: 'Back to collections',
+      of: 'of',
+      drag: 'Drag to explore',
+      prevPiece: 'Previous piece',
+      nextPiece: 'Next piece',
+      more: 'Read more',
+      less: 'Show less',
+    },
   },
   stores: {
     title: 'Stores',

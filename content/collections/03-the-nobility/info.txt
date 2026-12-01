@@ -20,6 +20,10 @@ Hotspot: gentleman-chair | 39 | 79
 # Opening: ảnh mở đầu trong catalogue, dùng cho phần bộ sưu tập ở trang chủ. OpeningFocus: vị trí chủ thể (x | y, %).
 Opening: opening.jpg
 OpeningFocus: 42 | 70
+# Trang Bộ sưu tập. HeroPhoto/HeroFocus: ảnh toàn màn hình và vị trí chủ thể (x | y, %). FilmProduct: sản phẩm có video làm nền.
+HeroPhoto: opening.jpg
+HeroFocus: 50 | 66
+FilmProduct: gentleman-chair
 ---
 [VI]
 The Nobility tập hợp những chiếc ghế tựa mang tinh thần cổ điển: chân tre giao chéo, da nâu cognac và da đen, chi tiết đồng thau ánh vàng trầm. Một bộ sưu tập dành cho phòng đọc, sảnh tiếp khách và những góc nghỉ có chiều sâu.

@@ -9,6 +9,7 @@ import '@/styles/globals.css';
 import '@/styles/site.css';
 import '@/styles/theme-forest.css';
 import '@/styles/story.css';
+import '@/styles/collections.css';
 import { LOCALES, getDict, isLocale, type Locale } from '@/i18n';
 import { getCategoriesInUse, getSearchIndex, getSite, IS_PRODUCTION } from '@/lib/content';
 import Header from '@/components/Header';

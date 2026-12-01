@@ -21,6 +21,9 @@ Hotspot: tabouret-chair | 28 | 62
 # Opening: ảnh mở đầu trong catalogue, dùng cho phần bộ sưu tập ở trang chủ. OpeningFocus: vị trí chủ thể (x | y, %).
 Opening: opening.jpg
 OpeningFocus: 50 | 62
+# Trang Bộ sưu tập. HeroPhoto/HeroFocus: ảnh toàn màn hình và vị trí chủ thể (x | y, %). FilmProduct: sản phẩm có video làm nền.
+HeroFocus: 50 | 60
+FilmProduct: tabouret-table
 ---
 [VI]
 Hệ nan song song chuyển cong trên khung chân kim loại mảnh. Slender Lines là bộ bàn ghế ăn gọn, thoáng và nhẹ về thị giác, để bữa ăn trở thành trung tâm của căn phòng.

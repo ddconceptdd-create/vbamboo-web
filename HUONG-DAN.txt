@@ -124,6 +124,15 @@ BỘ SƯU TẬP
     Opening       ảnh mở đầu lấy từ catalogue, dùng làm nền toàn màn hình và thẻ dọc ở phần bộ sưu tập
                   trang chủ (không có thì dùng Photo).
     OpeningFocus  x | y   vị trí chủ thể trong ảnh Opening, tính bằng % (vd: 45 | 70), để ảnh cắt đúng chỗ.
+    -- Trang Bộ sưu tập (toàn màn hình, trượt dọc; bấm "Khám phá bộ sưu tập" để xem video và gallery sản phẩm) --
+    HeroPhoto     ảnh toàn màn hình (không có thì dùng Photo).  HeroFocus  x | y   vị trí chủ thể, tính bằng %.
+    HeroCutout    (tuỳ chọn) nội thất tách nền từ ĐÚNG ảnh HeroPhoto, cùng khung và kích thước, đứng trước tên bộ sưu tập.
+    FilmProduct   sản phẩm đại diện: video nền lấy từ video.mp4 trong thư mục sản phẩm đó.
+                  Để trống thì lấy sản phẩm đầu tiên của bộ sưu tập có video. Không có video nào thì giữ ảnh tĩnh.
+    Film          (tuỳ chọn) video riêng của bộ sưu tập; hoặc chỉ cần bỏ video.mp4 (và video-mobile.mp4) vào thư mục.
+    FilmPoster    (tuỳ chọn) ảnh thay video khi mạng chậm.  FilmFocus  x | y  vị trí chủ thể trong video.
+    Ảnh của từng sản phẩm trong gallery (tỷ lệ 4:5): dòng GalleryPhoto: file | x | y trong info.txt của SẢN PHẨM,
+    không có thì dùng CardPhoto.
   Phần dưới ---: đoạn giới thiệu; ## Trích dẫn (EN: ## Quote) là câu trích dẫn (không bắt buộc).
   Sản phẩm thuộc bộ sưu tập nào do dòng Collection: trong info.txt của sản phẩm quyết định.
 

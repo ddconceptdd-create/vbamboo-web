@@ -22,6 +22,7 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 CardPhoto: hero.jpg
+GalleryPhoto: room-01.jpg | 55 | 60
 Images: all
 PriceVND: 
 PriceUSD: 
