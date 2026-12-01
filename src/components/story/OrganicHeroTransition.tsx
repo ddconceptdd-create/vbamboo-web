@@ -32,6 +32,21 @@ export default function OrganicHeroTransition({ hero, children }: { hero: ReactN
       const photo = el.querySelector<HTMLElement>('.oht__stage .p-hero__media');
       const q = (s: string) => el.querySelectorAll<SVGGElement>(s);
       el.classList.add('is-live');
+      // The page below is see-through, so cut the held hero off exactly at the rising edge
+      // (tied to the raw scroll, not the smoothed timeline, so no gap ever opens).
+      let frame = 0;
+      const clip = () => {
+        frame = 0;
+        if (!stage) return;
+        const covered = Math.min(Math.max(-el.getBoundingClientRect().top, 0), stage.offsetHeight);
+        stage.style.clipPath = covered > 0 ? `inset(0 0 ${covered}px 0)` : '';
+      };
+      const onScroll = () => {
+        if (!frame) frame = requestAnimationFrame(clip);
+      };
+      clip();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
@@ -54,8 +69,14 @@ export default function OrganicHeroTransition({ hero, children }: { hero: ReactN
         .fromTo(q('.oht__loose'), { y: 70, opacity: 0 }, { y: -10, opacity: 1, duration: 0.5 }, 0.1)
         .set({}, {}, 1);
       return () => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        cancelAnimationFrame(frame);
         el.classList.remove('is-live');
-        if (stage) stage.style.visibility = '';
+        if (stage) {
+          stage.style.visibility = '';
+          stage.style.clipPath = '';
+        }
       };
     });
     return () => mm.revert();

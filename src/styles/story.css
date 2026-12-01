@@ -1,13 +1,23 @@
 /* ==========================================================================
-   About as a scroll story (DD brief, 30 Nov): forest opening → ivory journey
-   in six chapters. Components in src/components/story/.
-   Ivory throughout the main content; space, picture placement and type
-   separate the chapters (no rules, no cards). Only transform/opacity move.
+   About as a scroll story (DD brief, 30 Nov): forest opening → journey in six
+   chapters. Components in src/components/story/. Colours come from the page
+   theme: DD chose (1 Dec) the moss-green forest theme for About (gold headings,
+   ivory text, textured green); on an ivory page the same CSS gives ivory.
+   Space, picture placement and type separate the chapters (no rules, no cards).
+   Only transform/opacity move.
    ========================================================================== */
 .about--story {
   --story-line: #8a8360; /* olive-sepia, used at low opacity for the journey line */
   --story-air: clamp(120px, 14vw, 220px); /* room above each chapter: the line swings through it */
-  background: var(--ivory);
+  --story-head: var(--ink);
+}
+/* Forest theme: gold headings, a gold line, ivory text (theme-forest.css sets the rest). */
+[data-page-theme='forest'].about--story {
+  --story-line: #f9ca7f;
+  --story-head: var(--gold);
+}
+[data-page-theme='forest'] .journey__line {
+  opacity: 0.32;
 }
 
 /* -- OrganicHeroTransition ------------------------------------------------- */
@@ -15,7 +25,7 @@
   position: relative;
 }
 .oht__stage {
-  position: sticky;
+  position: relative;
   top: 0;
   z-index: 0;
   height: 100vh;
@@ -28,10 +38,15 @@
   height: calc(100svh - 30vh);
   pointer-events: none;
 }
+/* Held in place only while the transition runs (JS on, motion allowed); the page
+   below is see-through so the page background (textured green or ivory) shows, and the
+   script clips the hero at the rising edge instead. */
+.oht.is-live .oht__stage {
+  position: sticky;
+}
 .oht__panel {
   position: relative;
   z-index: 1;
-  background: var(--ivory);
 }
 .oht__edge {
   position: absolute;
@@ -64,18 +79,6 @@
     height: clamp(110px, 20vh, 180px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .oht__stage {
-    position: relative;
-  }
-}
-/* Browsers without sticky: the hero simply scrolls away. */
-@supports not (position: sticky) {
-  .oht__stage {
-    position: relative;
-  }
-}
-
 /* -- Story wrapper and journey line ---------------------------------------- */
 .story {
   position: relative;
@@ -146,7 +149,7 @@
   font-weight: 300;
   line-height: 1.2;
   letter-spacing: 0.005em;
-  color: var(--ink);
+  color: var(--story-head);
   text-wrap: balance;
 }
 .story-ch__subtitle {
@@ -187,7 +190,7 @@
   font-size: clamp(28px, 1.2rem + 1.9vw, 44px);
   font-weight: 300;
   line-height: 1.3;
-  color: var(--ink);
+  color: var(--story-head);
   text-wrap: balance;
 }
 

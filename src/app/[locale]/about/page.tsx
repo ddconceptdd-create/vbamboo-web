@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 /*
  * About: one continuous journey on ivory, in six chapters taken in order from
  * content/about/info.txt — Origin, Material, Philosophy, Craft, Design, Vision.
- * The bamboo-forest opening is unchanged; the ivory page rises over it with a leaf edge.
+ * Forest theme (DD, 1 Dec): textured moss green, gold headings, ivory text.
+ * The bamboo-forest opening is unchanged; the page rises over it with a leaf edge.
  */
 export default async function AboutPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
@@ -44,7 +45,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const visionPic = vision?.images[0];
 
   return (
-    <div className="about about--story page-enter">
+    <div className="about about--story page-enter" data-page-theme="forest">
       <OrganicHeroTransition
         hero={
           <AboutHero
