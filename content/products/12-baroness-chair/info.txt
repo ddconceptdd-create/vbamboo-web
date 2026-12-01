@@ -24,6 +24,7 @@ PhotoStyle: cutout
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
 CardPhoto: hero.jpg
+GalleryPhoto: room-02.jpg
 Images: all
 PriceVND: 
 PriceUSD: 

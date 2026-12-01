@@ -86,6 +86,8 @@ export type Product = {
   cardImage: string | null;
   /** Card studio shot already composed on the master studio background (StudioPhoto), 4:5. */
   studioImage: string | null;
+  /** Picture in the Collections page gallery, cropped 4:5 (GalleryPhoto: file | x | y), else the room photo. */
+  galleryCard: { image: string | null; cutout: boolean; focus: string };
   /** Transparent version of a white-background studio shot (CardCutout), for the card's studio background. */
   cardCutout: string | null;
   heroAlt: Bi;
@@ -121,6 +123,8 @@ export type Product = {
 };
 
 export type Collection = {
+  /** The folder, e.g. 03-the-nobility. */
+  id: string;
   slug: string;
   name: string;
   sample: boolean;
@@ -142,6 +146,17 @@ export type Collection = {
   /** Home-page collections showcase: the catalogue's opening photograph and where its subject sits. */
   opening: string | null;
   openingFocus: string;
+  /** Collections page, full screen: HeroPhoto (else Photo), its focal point, and the optional
+      furniture cut-out of the very same photograph (HeroCutout) that stands in front of the name. */
+  cinema: { image: string | null; focus: string; cutout: string | null };
+  /** Own background film (Film: file.mp4, or video.mp4 in the folder); otherwise the featured piece's film is used. */
+  film: { src: string; mobile: string | null } | null;
+  filmPoster: string | null;
+  filmFocus: string;
+  /** Piece whose film represents the collection (FilmProduct), else the first piece that has a film. */
+  featuredProductId: string | null;
+  /** Addresses of its pieces, from the Collection: line of each product. */
+  productIds: string[];
 };
 
 export type NamePosition = 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center';
@@ -303,6 +318,11 @@ function readProduct(folder: string, order: number): Product | null {
     cardImage: card,
     studioImage: fileUrl(doc, field(doc, 'StudioPhoto')),
     cardCutout: fileUrl(doc, field(doc, 'CardCutout')),
+    galleryCard: (() => {
+      const [file = '', x = '', y = ''] = cells(field(doc, 'GalleryPhoto'));
+      const photo = fileUrl(doc, file) ?? card;
+      return { image: photo ?? fileUrl(doc, field(doc, 'CardCutout')) ?? heroImage, cutout: !photo && style === 'cutout', focus: focusOf(`${x} ${y}`) };
+    })(),
     heroAlt: bi(`${name}, toàn bộ sản phẩm`, `${name}, full view`),
     gallery,
     dimensions: { width, depth, height, seatHeight: num(field(doc, 'SeatHeight')), approved: yes(field(doc, 'SizeApproved')) },
@@ -387,14 +407,23 @@ function focusOf(v: string) {
 }
 
 export const getCollections = cache(async (): Promise<Collection[]> => {
+  const products = await getProducts();
   const list = listFolders('collections')
     .map((folder, i): Collection | null => {
       const doc = readDoc(`collections/${folder}`);
       if (!doc) return null;
       const name = field(doc, 'Name') || folder;
       const quote = ['trích dẫn', 'quote'];
+      const slug = slugOf(doc);
+      const pieces = products.filter((p) => p.collection === slug);
+      const filmProduct = field(doc, 'FilmProduct').toLowerCase().replace(/^\d+[-_ .]*/, '');
+      const featured = pieces.find((p) => p.slug === filmProduct);
+      if (filmProduct && !featured) warn(`content/${doc.dir}: FilmProduct "${filmProduct}" is not a visible piece of this collection`);
+      const ownFilm = field(doc, 'Film');
+      const filmSrc = (/\.(mp4|webm)$/i.test(ownFilm) ? fileUrl(doc, ownFilm) : null) ?? optionalFile(doc, 'video.mp4', 'video.webm');
       return {
-        slug: slugOf(doc),
+        id: folder,
+        slug,
         name,
         sample: isDraft(doc),
         order: orderOf(doc, (i + 1) * 10),
@@ -418,6 +447,16 @@ export const getCollections = cache(async (): Promise<Collection[]> => {
           .filter((h) => h.slug && h.x >= 0 && h.x <= 100 && h.y >= 0 && h.y <= 100),
         opening: fileUrl(doc, field(doc, 'Opening')),
         openingFocus: focusOf(field(doc, 'OpeningFocus')),
+        cinema: {
+          image: fileUrl(doc, field(doc, 'HeroPhoto')) ?? fileUrl(doc, field(doc, 'Photo')),
+          focus: focusOf(field(doc, 'HeroFocus')),
+          cutout: fileUrl(doc, field(doc, 'HeroCutout')),
+        },
+        film: filmSrc ? { src: filmSrc, mobile: optionalFile(doc, 'video-mobile.mp4', 'video-mobile.webm') } : null,
+        filmPoster: fileUrl(doc, field(doc, 'FilmPoster')),
+        filmFocus: focusOf(field(doc, 'FilmFocus')),
+        featuredProductId: (featured ?? pieces.find((p) => p.film) ?? pieces[0])?.slug ?? null,
+        productIds: pieces.map((p) => p.slug),
       };
     })
     .filter((c): c is Collection => Boolean(c))

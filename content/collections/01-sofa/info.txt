@@ -20,6 +20,9 @@ Hotspot: wave-sofa | 33 | 63
 # Opening: ảnh mở đầu trong catalogue, dùng cho phần bộ sưu tập ở trang chủ. OpeningFocus: vị trí chủ thể (x | y, %).
 Opening: opening.jpg
 OpeningFocus: 45 | 72
+# Trang Bộ sưu tập. HeroPhoto/HeroFocus: ảnh toàn màn hình và vị trí chủ thể (x | y, %). FilmProduct: sản phẩm có video làm nền.
+HeroFocus: 45 | 60
+FilmProduct: wave-sofa
 ---
 [VI]
 Bốn mẫu sofa đơn của VBamboo cùng chia sẻ một ý tưởng: khung tre uốn cong làm nên đường viền, còn đệm, da và mây làm nên cảm giác ngồi. Từ BOSENTO chần ô đen đến WAVE nan tre và mây đan, mỗi thiết kế là một cách để tre bước vào phòng khách đương đại.

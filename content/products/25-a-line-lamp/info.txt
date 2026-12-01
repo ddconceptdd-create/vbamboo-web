@@ -24,6 +24,7 @@ PhotoStyle: cutout
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
 CardPhoto: room-01.jpg
+GalleryPhoto: room-01.jpg
 Images: all
 Drawing: drawing-01.webp | Các hình chiếu | Elevations and plan | ivory
 PriceVND: 

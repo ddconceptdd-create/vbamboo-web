@@ -22,6 +22,7 @@ SizeApproved: yes
 Photo: hero.jpg
 PhotoStyle: photo
 CardPhoto: room-01.jpg
+GalleryPhoto: room-01.jpg
 Images: all
 PriceVND: 
 PriceUSD: 

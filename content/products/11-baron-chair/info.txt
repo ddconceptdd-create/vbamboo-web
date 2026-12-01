@@ -22,6 +22,7 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 CardPhoto: hero.jpg
+GalleryPhoto: studio-01.jpg
 Images: all
 Drawing: drawing-01.webp | Các hình chiếu | Elevations and plan | ivory
 PriceVND: 

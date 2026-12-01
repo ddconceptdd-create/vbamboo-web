@@ -23,6 +23,14 @@ NameTone: light
 # Opening: ảnh mở đầu trong catalogue (vuông hoặc ngang), dùng cho phần bộ sưu tập ở trang chủ. OpeningFocus: x% y% vị trí chủ thể trong ảnh.
 # Opening: opening.jpg
 # OpeningFocus: 50 60
+# Trang Bộ sưu tập. HeroPhoto/HeroFocus: ảnh toàn màn hình và vị trí chủ thể (x | y, %). FilmProduct: sản phẩm có video làm nền.
+# HeroPhoto: hero-full.jpg
+# HeroFocus: 50 | 60
+# HeroCutout: hero-cutout.webp   (nội thất tách nền từ ĐÚNG ảnh HeroPhoto, cùng khung, cùng kích thước)
+# Film: video.mp4   (hoặc chỉ cần bỏ video.mp4 / video-mobile.mp4 vào thư mục)
+# FilmProduct: ten-san-pham
+# FilmPoster: poster.jpg
+# FilmFocus: 50 | 50
 ---
 [VI]
 Đoạn giới thiệu bộ sưu tập.

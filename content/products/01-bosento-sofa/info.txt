@@ -22,6 +22,7 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 CardPhoto: hero.jpg
+GalleryPhoto: room-04.jpg
 Images: all
 Drawing: drawing-01.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-02.webp | Mặt bằng (kích thước) | Plan view (dimensions) | ivory
