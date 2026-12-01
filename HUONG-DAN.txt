@@ -143,12 +143,16 @@ TRANG CHỦ (content/home/info.txt)
   Phần dưới ---: ## Giới thiệu và ## Xưởng (EN: ## Introduction, ## Workshop).
 
 GIỚI THIỆU (content/about/info.txt)
-  Title, Photo (ảnh mở đầu), QuotePhoto (ảnh nền sau câu trích dẫn).
-  Phần dưới ---: đoạn đầu là lời mở đầu. Mỗi chương:
-      ## Tiêu đề nhỏ | Tiêu đề chương
-      Ảnh: chapter-1.jpg        (ảnh dọc 4:5; chỉ cần ghi trong phần [VI])
+  Title (slogan trên ảnh rừng tre), Photo (ảnh mở đầu).
+  Phần dưới ---: 6 chương theo thứ tự Khởi nguồn, Vật liệu, Triết lý, Chế tác, Thiết kế, Tầm nhìn.
+  Mỗi chương:
+      ## Tên chương | Tiêu đề chương
+      Ảnh: ten-file.jpg | Chú thích tiếng Việt |          (mỗi ảnh một dòng; ảnh đầu tiên là ảnh chính)
+      Tuyên ngôn: một câu ngắn                          (chỉ chương Triết lý; phần [EN] ghi Statement:)
       các đoạn văn...
-  ## Trích dẫn (EN: ## Quote) và ## Giá trị cốt lõi (EN: ## Core values; mỗi dòng "- Tên: nội dung").
+  Trong phần [EN] ghi  Photo: ten-file.jpg | | English caption
+  Ảnh chưa có file vẫn giữ chỗ bằng ô mờ, bố cục không đổi.
+  ## Giá trị cốt lõi (EN: ## Core values; mỗi dòng "- Tên: nội dung") hiện ở cuối chương Tầm nhìn.
 
 LIÊN HỆ & CHÂN TRANG (content/contact/info.txt)
   Address, Tel, Email (hiện ở chân trang), Facebook, Instagram, LinkedIn (link đầy đủ https://...),

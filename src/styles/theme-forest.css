@@ -1,9 +1,9 @@
 /* ==========================================================================
    "Forest" pages and blocks (DD, 30 Nov: light and green combined).
    Dark textured moss with gold headings and ivory text, after the catalogue,
-   for the storytelling parts: the whole About page (data-page-theme="forest" on
-   its wrapper themes the page, header included) and single blocks such as the
-   home workshop (data-theme="forest" on the section). Product, catalogue and
+   for storytelling blocks: single blocks such as the home workshop
+   (data-theme="forest" on the section), or a whole page via data-page-theme="forest"
+   on its wrapper (header included): the About page (DD confirmed 1 Dec). Product, catalogue and
    quote pages stay ivory. Gold is for headings and labels; body text is ivory,
    because gold at small sizes reads as decoration rather than text.
    ========================================================================== */

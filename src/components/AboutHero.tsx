@@ -9,12 +9,26 @@ import { scrollToTarget, useHeroMotion } from './useHeroMotion';
  * transparent bar, the slogan sits centred on two light, widely spaced lines.
  * Same motion as the product opening (CSS entrance, slow drift, title fade).
  */
-export default function AboutHero({ image, lines, target, scrollLabel }: { image: string | null; lines: string[]; target: string; scrollLabel: string }) {
+export default function AboutHero({
+  image,
+  lines,
+  target,
+  scrollLabel,
+  headerOver = true,
+}: {
+  image: string | null;
+  lines: string[];
+  target: string;
+  scrollLabel: string;
+  /** false when a wrapper (OrganicHeroTransition) tells the header where the photo ends */
+  headerOver?: boolean;
+}) {
   const root = useRef<HTMLElement>(null);
-  useHeroMotion(root, 56);
+  // Inside OrganicHeroTransition the hero is held in place and the wrapper moves the photo.
+  useHeroMotion(root, headerOver ? 56 : 0);
 
   return (
-    <section ref={root} className="p-hero p-hero--about" data-header-over>
+    <section ref={root} className="p-hero p-hero--about" data-header-over={headerOver ? '' : undefined}>
       <div className="p-hero__media">
         <div className="p-hero__img">{image && <Image src={image} alt="" fill sizes="100vw" preload />}</div>
       </div>

@@ -1,0 +1,411 @@
+/* ==========================================================================
+   About as a scroll story (DD brief, 30 Nov): forest opening → journey in six
+   chapters. Components in src/components/story/. Colours come from the page
+   theme: DD chose (1 Dec) the moss-green forest theme for About (gold headings,
+   ivory text, textured green); on an ivory page the same CSS gives ivory.
+   Space, picture placement and type separate the chapters (no rules, no cards).
+   Only transform/opacity move.
+   ========================================================================== */
+.about--story {
+  --story-line: #8a8360; /* olive-sepia, used at low opacity for the journey line */
+  --story-air: clamp(120px, 14vw, 220px); /* room above each chapter: the line swings through it */
+  --story-head: var(--ink);
+}
+/* Forest theme: gold headings, a gold line, ivory text (theme-forest.css sets the rest). */
+[data-page-theme='forest'].about--story {
+  --story-line: #f9ca7f;
+  --story-head: var(--gold);
+}
+[data-page-theme='forest'] .journey__line {
+  opacity: 0.32;
+}
+
+/* -- OrganicHeroTransition ------------------------------------------------- */
+.oht {
+  position: relative;
+}
+.oht__stage {
+  position: relative;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100svh;
+}
+.oht__probe {
+  position: absolute;
+  inset: 0 0 auto;
+  /* bottom ≈ where the leaf edge meets the header */
+  height: calc(100svh - 30vh);
+  pointer-events: none;
+}
+/* Held in place only while the transition runs (JS on, motion allowed); the page
+   below is see-through so the page background (textured green or ivory) shows, and the
+   script clips the hero at the rising edge instead. */
+.oht.is-live .oht__stage {
+  position: sticky;
+}
+.oht__panel {
+  position: relative;
+  z-index: 1;
+}
+.oht__edge {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: clamp(150px, 30vh, 340px);
+  overflow: visible;
+  fill: var(--ivory);
+  pointer-events: none;
+  /* nothing shows until the transition runs (no JS, reduced motion: plain edge) */
+  visibility: hidden;
+}
+.oht.is-live .oht__edge {
+  visibility: visible;
+}
+.oht__back {
+  opacity: 0.45;
+}
+.oht__loose {
+  opacity: 0;
+}
+@media (max-width: 699px) {
+  /* phones: the solid front row only */
+  .oht__back,
+  .oht__loose {
+    display: none;
+  }
+  .oht__edge {
+    height: clamp(110px, 20vh, 180px);
+  }
+}
+/* -- Story wrapper and journey line ---------------------------------------- */
+.story {
+  position: relative;
+  padding-bottom: clamp(96px, 12vw, 180px);
+  overflow-x: clip;
+}
+.journey {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  width: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.journey__line {
+  stroke: var(--story-line);
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+.story > :not(.journey) {
+  position: relative;
+  z-index: 1;
+}
+
+/* -- ScrollStorySection ---------------------------------------------------- */
+.story-ch {
+  padding-top: var(--story-air);
+}
+.story-ch:focus {
+  outline: none;
+}
+.story-ch--origin {
+  padding-top: clamp(72px, 10vh, 120px);
+}
+.story-ch__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.story-ch__mark {
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin-bottom: 36px;
+  border: 1px solid var(--story-line);
+  border-radius: 50%;
+  background: var(--ivory);
+}
+.story-ch__label {
+  margin: 0;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.story-ch__num {
+  font-variant-numeric: tabular-nums;
+}
+.story-ch__title,
+.story-ch__subtitle {
+  max-width: 24ch;
+  margin: 28px auto 0;
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 1.6rem + 1.6vw, 52px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  color: var(--story-head);
+  text-wrap: balance;
+}
+.story-ch__subtitle {
+  font-size: clamp(26px, 1.4rem + 1vw, 38px);
+  margin: 0 auto 28px;
+}
+.story-ch__intro {
+  max-width: calc(62ch + 2 * var(--gutter));
+  margin-top: clamp(36px, 4vw, 56px);
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: var(--fs-md);
+  line-height: 1.8;
+}
+.story-ch__intro p + p {
+  margin-top: 1.1em;
+}
+.story-ch__intro--after {
+  margin-top: 0;
+}
+.story-ch__lead {
+  font-family: var(--font-serif);
+  font-size: clamp(21px, 1.05rem + 0.6vw, 26px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* -- Design statement (chapter 03): one sentence, nothing else ------------- */
+.story-statement {
+  max-width: calc(800px + 2 * var(--gutter));
+  padding-block: clamp(100px, 10vw, 140px);
+  text-align: center;
+}
+.story-statement__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 1.2rem + 1.9vw, 44px);
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--story-head);
+  text-wrap: balance;
+}
+
+/* -- ScrollTextReveal ------------------------------------------------------ */
+.str__p {
+  display: inline-block;
+}
+.js [data-reveal='rise'] {
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 900ms var(--ease-out),
+    transform 900ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal='rise'].is-in {
+  transform: none;
+}
+
+/* -- EditorialCollage ------------------------------------------------------ */
+.collage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: clamp(56px, 6vw, 96px);
+  align-items: start;
+  margin-top: clamp(56px, 7vw, 112px);
+}
+.collage__item,
+.collage__text {
+  grid-column: var(--col);
+  grid-row: var(--row);
+  margin: calc(var(--top) * 1vw) 0 0;
+  min-width: 0;
+}
+.collage__text {
+  align-self: start;
+  color: var(--ink-muted);
+  font-size: var(--fs-base);
+  line-height: 1.8;
+}
+.collage__text p + p {
+  margin-top: 1em;
+}
+.collage__quote {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 1.1rem + 0.8vw, 29px);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.collage__float {
+  will-change: transform;
+}
+.collage__frame {
+  rotate: var(--tilt, 0deg);
+}
+.collage__item--drawing .media {
+  background: transparent;
+}
+.collage__item--drawing .media img {
+  object-fit: contain;
+}
+.collage__caption {
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.collage__item--drawing .collage__caption {
+  rotate: var(--tilt, 0deg);
+}
+.collage__missing {
+  position: relative;
+  overflow: hidden;
+  background: var(--sand, #d1c3ad);
+}
+.collage__missing-blur {
+  position: absolute;
+  inset: -12%;
+  filter: blur(28px) saturate(0.8);
+  opacity: 0.55;
+}
+
+/* Tablet: same grid, its own placements; gentler parallax (in ParallaxScope). */
+@media (min-width: 700px) and (max-width: 1023px) {
+  .collage__item,
+  .collage__text {
+    grid-column: var(--tcol);
+    grid-row: var(--trow);
+    margin-top: calc(var(--top) * 0.5vw);
+  }
+  .collage__text {
+    max-width: 62ch;
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+/* Phones: two columns, main pictures across both, small step between the columns. */
+@media (max-width: 699px) {
+  .collage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    column-gap: 12px;
+    row-gap: 28px;
+  }
+  .collage__item,
+  .collage__text {
+    grid-column: auto;
+    grid-row: auto;
+    margin-top: 0;
+  }
+  .collage__text,
+  .collage__item--wide {
+    grid-column: 1 / -1;
+  }
+  .collage__text {
+    order: -1;
+  }
+  .collage__item:not(.collage__item--wide):nth-of-type(even) {
+    margin-top: 36px;
+  }
+  .collage__frame {
+    rotate: calc(var(--tilt, 0deg) * 0.5);
+  }
+  .collage--origin .collage__item {
+    grid-column: 1 / -1;
+    width: 62%;
+    margin: 0 0 0 auto;
+  }
+}
+
+/* -- Chapter 06: space, values, way on ------------------------------------- */
+.story-vision {
+  margin-top: clamp(56px, 7vw, 112px);
+}
+.story-vision__figure {
+  margin: 0;
+}
+.collage__item {
+  margin-inline: 0;
+}
+/* Phones: long paragraphs read better ranged left; headings stay centred. */
+@media (max-width: 699px) {
+  .story-ch__intro:not(:has(.story-ch__lead)) {
+    text-align: left;
+  }
+  .story-ch__intro .story-ch__subtitle {
+    text-align: center;
+  }
+}
+.story-vision__float {
+  will-change: transform;
+}
+.story-ch--vision .story-ch__intro + .story-values,
+.story-vision + .story-ch__intro {
+  margin-top: clamp(56px, 6vw, 96px);
+}
+.story-values {
+  margin-top: clamp(72px, 8vw, 128px);
+}
+.story-values__title {
+  margin: 0 0 clamp(28px, 3vw, 48px);
+  text-align: center;
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.story-values__list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.story-values__list h4 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.story-values__list p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+@media (max-width: 1023px) {
+  .story-values__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .story-values__list {
+    grid-template-columns: 1fr;
+  }
+}
+.story-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(72px, 8vw, 128px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal='rise'] {
+    opacity: 1;
+    transform: none;
+  }
+  .collage__float,
+  .story-vision__float {
+    will-change: auto;
+  }
+}
