@@ -381,3 +381,38 @@ blockquote.textures__story {
   --t-meta-weight: 500;
   font-weight: var(--t-body-weight);
 }
+
+/* ---------- Products showcase (PR #9/#10): same scale, case left as designed ---------- */
+/* The large wordmark is a graphic, not text, and keeps its own size. */
+.sc-title__strip {
+  font-family: var(--serif);
+  font-size: var(--t-title-size);
+  line-height: var(--t-title-lh);
+  font-weight: var(--t-title-weight);
+  letter-spacing: 0;
+}
+.sc-title__collection,
+.showcase__turn,
+.showcase__index,
+.showcase__hint,
+.showcase__down,
+.showcase__jump select {
+  font-size: var(--t-meta-size);
+  line-height: var(--t-meta-lh);
+  letter-spacing: var(--t-meta-track);
+  word-spacing: var(--t-caps-word);
+}
+.hotspot__label,
+.callout__label,
+.sc-info dt,
+.sc-info__link,
+.variants button {
+  font-size: var(--t-label-size);
+  line-height: var(--t-label-lh);
+  letter-spacing: var(--t-label-track);
+  word-spacing: var(--t-caps-word);
+}
+.sc-info {
+  font-size: var(--t-caption-size);
+  line-height: var(--t-caption-lh);
+}
