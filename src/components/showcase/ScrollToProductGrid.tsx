@@ -1,7 +1,7 @@
 'use client';
 
-/** The arrow at the foot of the showcase: a real link to the list, scrolled to smoothly. */
-export default function ScrollToProductGrid({ target, label }: { target: string; label: string }) {
+/** The sign at the foot of the showcase: a real link to the list, scrolled to smoothly. */
+export default function ScrollToProductGrid({ target, label, hint }: { target: string; label: string; hint: string }) {
   return (
     <a
       href={`#${target}`}
@@ -15,7 +15,8 @@ export default function ScrollToProductGrid({ target, label }: { target: string;
         el.focus({ preventScroll: true });
       }}
     >
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+      <span>{hint}</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
         <path d="M12 4v15M6 13l6 6 6-6" />
       </svg>
     </a>

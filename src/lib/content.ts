@@ -127,6 +127,10 @@ export type Product = {
   /** Showcase on the Products page: the cut-out on its own (cutout.webp, else CardCutout, else the cut-out Photo),
       the edition it shows (CutoutEdition: key) and edition cut-outs (edition-<key>-cut.webp). */
   showcase: { cutout: string | null; edition: string; editionCutouts: Record<string, string> };
+  /** Turntable for the showcase: spin-01.webp, spin-02.webp… (12 or more = a full turn), SpinStart: n (first frame shown). */
+  spin: { frames: string[]; start: number };
+  /** Notes that appear while the piece is turned (SpinNote: from-to | x | y | left/right | VI | EN). */
+  spinNotes: { from: number; to: number; x: number; y: number; side: 'left' | 'right'; text: Bi }[];
   /** Notes pinned to a point of the 3D model (ModelNote: x y z | nx ny nz | VI | EN), three at most. */
   modelNotes: { position: string; normal: string; text: Bi }[];
   /** glTF/GLB model for the 360° viewer ("Model: chair.glb"), optional USDZ for iPhone AR. */
@@ -198,7 +202,7 @@ const both = (doc: Doc, pick: (b: Block) => string): Bi => bi(pick(doc.vi), pick
 const url = (v: string) => (/^https?:\/\//i.test(v.trim()) ? v.trim() : null);
 const kindOf = (file: string): GalleryKind => (/^studio/i.test(file) ? 'studio' : /^detail/i.test(file) ? 'detail' : 'architectural');
 const KIND_ORDER: GalleryKind[] = ['architectural', 'studio', 'detail'];
-const RESERVED = /^(silhouette|cutout|drawing|swatch|version|edition|cover|card)/i;
+const RESERVED = /^(spin[-_]?\d|silhouette|cutout|drawing|swatch|version|edition|cover|card)/i;
 
 function option(doc: Doc, value: string): Option {
   const [key = '', vi = '', en = '', look = ''] = cells(value);
@@ -388,6 +392,20 @@ function readProduct(folder: string, order: number): Product | null {
           .filter((x): x is readonly [string, string] => !!x[1]),
       ),
     },
+    spin: (() => {
+      const frames = imagesIn(doc)
+        .filter((f) => /^spin[-_]?\d+\.(webp|png|jpe?g)$/i.test(f))
+        .map((f) => fileUrl(doc, f))
+        .filter((u): u is string => !!u);
+      return { frames, start: Math.min(Math.max(0, (num(field(doc, 'SpinStart')) ?? 1) - 1), Math.max(0, frames.length - 1)) };
+    })(),
+    spinNotes: fieldAll(doc, 'SpinNote')
+      .map(cells)
+      .map(([range = '', x = '', y = '', side = '', vi = '', en = '']) => {
+        const [from = 0, to = from] = (range.match(/\d+/g) ?? []).map(Number);
+        return { from, to, x: Number(x), y: Number(y), side: /^(l|trái|trai)/i.test(side) ? ('left' as const) : ('right' as const), text: bi(vi, en || vi) };
+      })
+      .filter((s) => s.text.vi && s.x >= 0 && s.x <= 100 && s.y >= 0 && s.y <= 100),
     modelNotes: fieldAll(doc, 'ModelNote')
       .map(cells)
       .map(([position = '', normal = '', vi = '', en = '']) => ({ position, normal, text: bi(vi, en || vi) }))
@@ -807,9 +825,19 @@ function picture(url: string | null, studio: boolean, crop?: { ratio: number; fo
   return { src: m.src, thumb: m.thumb, kind, ...box, base: m.base, left: m.left, right: m.right, shadow: m.shadow || !m.alpha, focus: crop?.focus ?? '50% 50%' };
 }
 
+/** Previews only: where the notes of a piece will stand, until its SpinNote lines are written (12 steps of the tilt). */
+const placeholderNotes = (locale: Locale) =>
+  ([
+    { from: 0, to: 5, x: 62, y: 30, side: 'right' },
+    { from: 6, to: 11, x: 38, y: 58, side: 'left' },
+  ] as const).map((s, i) => ({ ...s, side: s.side as 'left' | 'right', text: locale === 'vi' ? `Chi tiết 0${i + 1} (điền nội dung)` : `Detail 0${i + 1} (to be written)` }));
+
 /** Everything the showcase needs about one piece, in one language. Same source and order as the grid. */
-export const toShowcase = (p: Product, locale: Locale, collections: Collection[]) => {
+export const toShowcase = (p: Product, locale: Locale, collections: Collection[], showPrices: boolean) => {
+  // A full turntable shows its own first frame, so nothing jumps when it starts to turn.
+  const turntable = p.spin.frames.length >= 12 ? picture(p.spin.frames[p.spin.start], true) : null;
   const main =
+    turntable ??
     picture(p.showcase.cutout, true) ?? picture(p.galleryCard.image ?? p.cardImage ?? p.heroImage, false, { ratio: 4 / 5, focus: p.galleryCard.focus });
   const d = p.dimensions;
   const colour = new Map(p.upholstery.map((o) => [o.key, o.swatchColor]));
@@ -827,7 +855,8 @@ export const toShowcase = (p: Product, locale: Locale, collections: Collection[]
           };
         })
       : [];
-  const summary = t(p.summary, locale);
+  const paragraphs = [t(p.summary, locale), ...t(p.story, locale).split(/\n{2,}/)].map((s) => s.trim()).filter(Boolean).slice(0, 3);
+  const story = paragraphs.length ? paragraphs : p.features.map((f) => t(f, locale)).filter(Boolean).slice(0, 4);
   return {
     slug: p.slug,
     title: productName(p, locale),
@@ -838,8 +867,18 @@ export const toShowcase = (p: Product, locale: Locale, collections: Collection[]
     /** W × D × H, only once approved. */
     size: d.approved && d.width && d.depth && d.height ? [d.width, d.depth, d.height] : null,
     materials: p.materials.map((m) => t(m.value, locale)).filter(Boolean).slice(0, 2),
-    /** First sentence of the description. */
-    summary: summary.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? summary,
+    price: showPrices && p.prices.approved ? (locale === 'vi' ? p.prices.vnd && `${p.prices.vnd.toLocaleString('vi-VN')} ₫` : p.prices.usd && `US$${p.prices.usd.toLocaleString('en-US')}`) || '' : '',
+    /** Two or three short paragraphs, from the product's own text; without any, its listed design features. */
+    story,
+    /** Previews only: the description still has to be written. */
+    storyMissing: !story.length && !IS_PRODUCTION,
+    frames: p.spin.frames,
+    startFrame: p.spin.start,
+    hotspots: p.spinNotes.length
+      ? p.spinNotes.map((s) => ({ ...s, text: t(s.text, locale) }))
+      : IS_PRODUCTION
+        ? []
+        : placeholderNotes(locale),
     picture: main,
     defaultVariant: variants.some((v) => v.key === p.showcase.edition) ? p.showcase.edition : null,
     variants,

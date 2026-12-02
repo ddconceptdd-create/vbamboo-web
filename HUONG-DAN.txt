@@ -108,6 +108,10 @@ THÊM SẢN PHẨM MỚI
     CutoutEdition: black             phiên bản (mã trong dòng Edition) đang thấy trên ảnh tách nền.
     edition-<mã>-cut.webp            (không bắt buộc) ảnh tách nền của từng phiên bản, cùng góc chụp với ảnh chính.
     Code: VB-001                     (không bắt buộc) mã sản phẩm, chỉ hiện khi có.
+    spin-01.webp, spin-02.webp…      ảnh xoay quanh sản phẩm, cùng khung, nền trong suốt. Từ 12 ảnh = giữ và kéo để xoay đủ vòng;
+                                     ít hơn hoặc không có = nghiêng nhẹ ±10°.   SpinStart: 1  (ảnh hiện lúc nghỉ)
+    SpinNote: 4-9 | 62 | 28 | right | Chú thích | Note    chú thích khi xoay: ảnh từ-đến (đếm từ 0; không có ảnh xoay: 0-11) | x% | y% |
+                                     left/right. Chưa có thì bản xem trước hiện chữ giữ chỗ, website chính thức ẩn.
     ModelNote: x y z | nx ny nz | Chú thích | Note    (không bắt buộc, tối đa 3) chú thích gắn vào điểm trên mô hình 3D.
     Model: ten-san-pham.glb          file glTF nhị phân (.glb), nén Draco, nên dưới 5 MB
     ModelPoster: silhouette.webp     ảnh hiện trước khi khách bấm "Xem mô hình 3D" (mặc định: ảnh chính)

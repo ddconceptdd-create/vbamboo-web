@@ -18,8 +18,8 @@ const canDraw = () => {
 };
 
 /**
- * The 3D model of the active piece, waiting behind its photograph. It loads once the slide has come
- * to rest; the first drag (or the 360° button) brings it forward, "back to the photo" puts it away.
+ * The 3D model of the active piece. Nothing 3D loads until the 360° button asks for it; the model
+ * then takes the photograph's place, and "back to the photo" puts it away.
  * Only the active piece ever has one, and it is taken down when the piece changes.
  */
 export default function InteractiveViewerStage({
@@ -45,11 +45,8 @@ export default function InteractiveViewerStage({
   const press = useRef<{ x: number; y: number; moved: boolean } | null>(null);
 
   useEffect(() => {
-    if (mode !== 'wait' || !settled) return;
-    // Data saver: nothing 3D is fetched until it is asked for.
-    const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (c?.saveData && !turned) return;
-    const id = window.setTimeout(() => setMode(canDraw() ? 'load' : 'off'), 250);
+    if (mode !== 'wait' || !settled || !turned) return;
+    const id = window.setTimeout(() => setMode(canDraw() ? 'load' : 'off'), 0);
     return () => window.clearTimeout(id);
   }, [mode, settled, turned]);
 

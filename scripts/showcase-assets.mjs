@@ -34,7 +34,7 @@ export default async function showcaseAssets() {
     const folder = path.join(products, dir.name);
     const info = path.join(folder, 'info.txt');
     if (!fs.existsSync(info)) continue;
-    const names = new Set(fs.readdirSync(folder).filter((f) => /^(silhouette|cutout|edition)[\w-]*\.(webp|png|jpe?g)$/i.test(f)));
+    const names = new Set(fs.readdirSync(folder).filter((f) => /^(silhouette|cutout|edition|spin)[\w-]*\.(webp|png|jpe?g)$/i.test(f)));
     for (const line of fs.readFileSync(info, 'utf8').split(/\r?\n/)) {
       const m = line.match(/^(Photo|CardCutout|CardPhoto|GalleryPhoto|Edition)\s*:\s*(.+)$/i);
       if (!m) continue;
@@ -70,7 +70,9 @@ export default async function showcaseAssets() {
             }
         return x1 < 0 ? { x0: 0, y0: 0, x1: i.width - 1, y1: i.height - 1 } : { x0, y0, x1, y1 };
       };
-      const any = box(6);
+      // Turntable frames share one canvas: never trimmed one by one, only measured.
+      const spin = /^spin/i.test(name);
+      const any = spin ? { x0: 0, y0: 0, x1: i.width - 1, y1: i.height - 1 } : box(6);
       const solid = box(190);
       const w = any.x1 - any.x0 + 1;
       const h = any.y1 - any.y0 + 1;

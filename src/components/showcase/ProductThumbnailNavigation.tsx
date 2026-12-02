@@ -1,92 +1,77 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { Dict } from '@/i18n';
 import type { ShowcaseProduct } from '@/lib/content';
 
-const Arrow = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-    <path d={d} />
-  </svg>
-);
+/** The element that actually scrolls: each strip on wide screens, the whole row on phones. */
+const scroller = (item: HTMLElement) => {
+  const row = item.closest<HTMLElement>('.sc-nav');
+  return row && getComputedStyle(row).overflowX !== 'visible' ? row : (item.parentElement as HTMLElement);
+};
 
-/** Every product as a small cut-out: scrolls sideways, keeps the active one in view. */
+/** Scroll positions of the row and its strips, to come back to. */
+export const thumbPositions = (root: ParentNode | null) =>
+  root ? [...root.querySelectorAll<HTMLElement>('.sc-nav, .sc-nav__track')].map((el) => el.scrollLeft) : [];
+
+/**
+ * Every product as a small cut-out, half of them on either side of the wordmark (all on one side
+ * when there are fewer than five). Each strip scrolls sideways and keeps the active one in view.
+ */
 export default function ProductThumbnailNavigation({
   products,
   active,
   start,
-  onScroll,
   onChoose,
-  onStep,
   dict,
 }: {
   products: ShowcaseProduct[];
   active: number;
-  /** Scroll position to come back to (-1: bring the active one into view). */
-  start: number;
-  onScroll: (x: number) => void;
+  /** Scroll positions to come back to (empty: bring the active one into view). */
+  start: number[];
   onChoose: (index: number) => void;
-  onStep: (dir: 1 | -1) => void;
   dict: Dict['showcase'];
 }) {
-  const track = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   const first = useRef(true);
-  const [edges, setEdges] = useState({ prev: false, next: false });
-
-  const measure = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
-    setEdges({ prev: el.scrollLeft > 2, next: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
-    onScroll(el.scrollLeft);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- onScroll only writes a ref
-  }, []);
+  const half = products.length < 5 ? products.length : Math.ceil(products.length / 2);
 
   useLayoutEffect(() => {
-    const el = track.current;
-    const item = el?.children[active] as HTMLElement | undefined;
+    const el = root.current;
+    const item = el?.querySelector<HTMLElement>('[aria-current]');
     if (!el || !item) return;
     const arriving = first.current;
     first.current = false;
-    if (arriving && start >= 0) {
-      el.scrollLeft = start;
+    if (arriving && start.length) {
+      [el, ...el.querySelectorAll<HTMLElement>('.sc-nav__track')].forEach((x, i) => (x.scrollLeft = start[i] ?? 0));
       return;
     }
     // Only the strip itself scrolls (scrollIntoView could move the page).
-    const left = item.offsetLeft - (el.clientWidth - item.offsetWidth) / 2;
-    el.scrollTo({ left, behavior: arriving || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    const box = scroller(item);
+    const left = box.scrollLeft + item.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - item.offsetWidth) / 2;
+    box.scrollTo({ left, behavior: arriving || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     // eslint-disable-next-line react-hooks/exhaustive-deps -- start only counts on arrival
   }, [active]);
 
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    el.addEventListener('scroll', measure, { passive: true });
-    return () => {
-      ro.disconnect();
-      el.removeEventListener('scroll', measure);
-    };
-  }, [measure]);
-
-  return (
-    <div className="sc-nav">
-      <button type="button" className="sc-nav__arrow sc-nav__arrow--prev" aria-label={dict.prev} onClick={() => onStep(-1)}>
-        <Arrow d="M19 12H5M11 6l-6 6 6 6" />
-      </button>
-      <div ref={track} className="sc-nav__track" role="group" aria-label={dict.thumbs} data-prev={edges.prev || undefined} data-next={edges.next || undefined}>
-        {products.map((p, i) => (
+  const strip = (from: number, to: number, side: 'left' | 'right') => (
+    <div className="sc-nav__track" data-side={side}>
+      {products.slice(from, to).map((p, k) => {
+        const i = from + k;
+        return (
           <button key={p.slug} type="button" className="sc-nav__item" aria-current={i === active ? 'true' : undefined} aria-label={p.title} title={p.title} onClick={() => onChoose(i)}>
             {p.picture && (
               // eslint-disable-next-line @next/next/no-img-element -- 144 px WebP thumbnail
               <img src={p.picture.thumb} alt="" loading="lazy" decoding="async" draggable={false} data-kind={p.picture.kind} style={p.picture.kind === 'photo' ? { objectPosition: p.picture.focus } : undefined} />
             )}
           </button>
-        ))}
-      </div>
-      <button type="button" className="sc-nav__arrow sc-nav__arrow--next" aria-label={dict.next} onClick={() => onStep(1)}>
-        <Arrow d="M5 12h14M13 6l6 6-6 6" />
-      </button>
+        );
+      })}
+    </div>
+  );
+  return (
+    <div ref={root} className="sc-nav" role="group" aria-label={dict.thumbs}>
+      {strip(0, half, 'left')}
+      {half < products.length && strip(half, products.length, 'right')}
     </div>
   );
 }

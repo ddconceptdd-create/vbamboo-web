@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, getDict, type Locale } from '@/i18n';
@@ -8,11 +9,11 @@ import InteractiveViewerStage from './InteractiveViewerStage';
 import MaterialVariantSelector from './MaterialVariantSelector';
 import ProductHorizontalCarousel from './ProductHorizontalCarousel';
 import ProductInformationOverlay, { ProductTitle } from './ProductInformationOverlay';
-import ProductThumbnailNavigation from './ProductThumbnailNavigation';
+import ProductThumbnailNavigation, { thumbPositions } from './ProductThumbnailNavigation';
 import ScrollToProductGrid from './ScrollToProductGrid';
 
 const STORE = 'vb-showcase';
-type Saved = { id?: string; variants?: Record<string, string>; thumbs?: number };
+type Saved = { id?: string; variants?: Record<string, string>; thumbs?: number[] };
 const load = (): Saved => {
   try {
     return JSON.parse(sessionStorage.getItem(STORE) ?? '{}');
@@ -42,8 +43,8 @@ export default function ProductShowcase({ products, locale, gridId }: { products
   const [view, setView] = useState<ShowcaseView>({ active: 0, leaving: [], dir: 1, run: 0 });
   const [variants, setVariants] = useState<Record<string, string>>({});
   const [turned, setTurned] = useState(false); // the visitor is looking at the 3D model
-  const [startThumbs, setStartThumbs] = useState<number | null>(null);
-  const thumbs = useRef(0);
+  const [exploring, setExploring] = useState(false); // the piece is being held
+  const [startThumbs, setStartThumbs] = useState<number[] | null>(null);
 
   const n = products.length;
   const product = products[view.active];
@@ -57,19 +58,36 @@ export default function ProductShowcase({ products, locale, gridId }: { products
   useLayoutEffect(() => {
     const s = load();
     const category = new URLSearchParams(window.location.search).get('category');
+    // #baron-chair opens that piece; otherwise the one last seen.
+    const named = products.findIndex((p) => p.slug === decodeURIComponent(window.location.hash.slice(1)));
     const at = products.findIndex((p) => p.slug === s.id);
-    const first = at < 0 && category ? products.findIndex((p) => p.category === category) : at;
+    const first = named >= 0 ? named : at < 0 && category ? products.findIndex((p) => p.category === category) : at;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- session storage is only readable after mount
     if (first > 0) setView((v) => ({ ...v, active: first }));
     if (s.variants) setVariants(s.variants);
-    setStartThumbs(at >= 0 && typeof s.thumbs === 'number' ? s.thumbs : -1);
+    setStartThumbs(named < 0 && at >= 0 && Array.isArray(s.thumbs) ? s.thumbs : []);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
   }, []);
 
   const slug = product?.slug;
   useEffect(() => {
-    if (startThumbs !== null && slug) save({ id: slug, variants, thumbs: thumbs.current });
+    if (startThumbs !== null && slug) save({ ...load(), id: slug, variants });
   }, [startThumbs, slug, variants]);
+  useEffect(() => {
+    const el = root.current;
+    return () => {
+      // leaving through any link: remember where the thumbnails stood
+      if (el) save({ ...load(), thumbs: thumbPositions(el) });
+    };
+  }, []);
+  useEffect(() => {
+    const onHash = () => {
+      const i = products.findIndex((p) => p.slug === decodeURIComponent(window.location.hash.slice(1)));
+      if (i >= 0) setView((v) => (v.active === i || v.leaving.length ? v : { active: i, leaving: [v.active], dir: i > v.active ? 1 : -1, run: v.run + 1 }));
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, [products]);
 
   // A link that asks for a filtered list (footer categories) lands on the list, not on the showcase.
   useEffect(() => {
@@ -82,13 +100,14 @@ export default function ProductShowcase({ products, locale, gridId }: { products
   }, [gridId]);
 
   const go = (index: number, dir?: 1 | -1) => {
+    if (view.leaving.length || exploring) return;
     setTurned(false);
     setView((v) => {
       const next = (index + n) % n;
-      if (next === v.active) return v;
+      if (next === v.active || v.leaving.length) return v; // one change at a time
       return {
         active: next,
-        leaving: [...v.leaving.filter((i) => i !== next), v.active],
+        leaving: [v.active],
         dir: dir ?? (next > v.active ? 1 : -1),
         run: v.run + 1,
       };
@@ -116,7 +135,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
   const open = (e?: React.MouseEvent) => {
     if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0)) return;
     e?.preventDefault();
-    save({ id: product.slug, variants, thumbs: root.current?.querySelector('.sc-nav__track')?.scrollLeft ?? thumbs.current });
+    save({ id: product.slug, variants, thumbs: thumbPositions(root.current) });
     const href = hrefOf(product);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       router.push(href);
@@ -124,7 +143,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
     }
     // a short fade out here, the product page's own fade in there
     root.current?.setAttribute('data-leaving', '');
-    window.setTimeout(() => router.push(href), 240);
+    window.setTimeout(() => router.push(href), 320);
   };
   const prefetch = () => router.prefetch(hrefOf(product));
 
@@ -135,19 +154,33 @@ export default function ProductShowcase({ products, locale, gridId }: { products
     step(e.key === 'ArrowRight' ? 1 : -1);
   };
 
+  const arrow = (dir: 1 | -1) => (
+    <button type="button" className="sc-arrow" aria-label={dir < 0 ? dict.prev : dict.next} onClick={() => step(dir)}>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+        <path d={dir < 0 ? 'M19 12H5M11 6l-6 6 6 6' : 'M5 12h14M13 6l6 6-6 6'} />
+      </svg>
+    </button>
+  );
+
   const previous = view.leaving.length ? products[view.leaving[view.leaving.length - 1]] : null;
   const chosen = variantOf(product);
 
   return (
-    <section ref={root} className="showcase" aria-roledescription="carousel" aria-label={dict.label} onKeyDown={onKeyDown} data-turned={turned || undefined}>
+    <section ref={root} className="showcase" aria-roledescription="carousel" aria-label={dict.label} onKeyDown={onKeyDown} data-turned={turned || undefined} data-explore={exploring || undefined}>
       <p className="visually-hidden" aria-live="polite">
         {dict.position(view.active + 1, n, product.title)}
       </p>
 
-      <ProductTitle product={product} previous={previous} dir={view.dir} />
+      <ProductTitle product={product} previous={previous} dir={view.dir} run={view.run} href={hrefOf(product)} onOpen={open} />
+
+      <Link className="showcase__contact" href={`/${locale}/quote?product=${product.slug}`} aria-label={dict.contact.replace('{name}', product.title)} title={dict.contact.replace('{name}', product.title)}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 7 8.5-7" />
+        </svg>
+      </Link>
 
       <p className="showcase__wordmark" aria-hidden="true">
-        VBAMBOO
+        {dict.wordmark}
       </p>
 
       <ProductHorizontalCarousel
@@ -156,6 +189,8 @@ export default function ProductShowcase({ products, locale, gridId }: { products
         variantOf={variantOf}
         hrefOf={hrefOf}
         turned={turned}
+        exploring={exploring}
+        onExplore={setExploring}
         onStep={step}
         onGone={gone}
         onOpen={open}
@@ -191,7 +226,12 @@ export default function ProductShowcase({ products, locale, gridId }: { products
         )}
       </div>
 
-      <ProductInformationOverlay product={product} previous={previous} href={hrefOf(product)} onOpen={open} onIntent={prefetch} dict={dict} />
+      <ProductInformationOverlay product={product} previous={previous} href={hrefOf(product)} onOpen={open} onIntent={prefetch} dict={dict}>
+        <div className="sc-arrows">
+          {arrow(-1)}
+          {arrow(1)}
+        </div>
+      </ProductInformationOverlay>
 
       <div className="showcase__nav">
         {startThumbs !== null && (
@@ -199,12 +239,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
             products={products}
             active={view.active}
             start={startThumbs}
-            onScroll={(x) => {
-              thumbs.current = x;
-              save({ ...load(), thumbs: x });
-            }}
             onChoose={(i) => go(i)}
-            onStep={step}
             dict={dict}
           />
         )}
@@ -227,11 +262,18 @@ export default function ProductShowcase({ products, locale, gridId }: { products
             ))}
           </select>
         </label>
-        <ScrollToProductGrid target={gridId} label={dict.scroll} />
+        <ScrollToProductGrid target={gridId} label={dict.scroll} hint={dict.scrollHint} />
         <p className="showcase__index" aria-hidden="true">
           <span>{String(view.active + 1).padStart(2, '0')}</span> / {String(n).padStart(2, '0')}
         </p>
       </div>
+
+      <p className="showcase__hint" data-side="left" aria-hidden="true">
+        {dict.hold}
+      </p>
+      <p className="showcase__hint" data-side="right" aria-hidden="true">
+        {dict.release}
+      </p>
     </section>
   );
 }
