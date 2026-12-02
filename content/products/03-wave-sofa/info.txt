@@ -23,6 +23,8 @@ Photo: silhouette.jpg
 PhotoStyle: cutout
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
+# Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
+StudioPhoto: studio-01.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-04.jpg
 Images: all
@@ -32,6 +34,8 @@ Drawing: drawing-01.webp | Mặt bằng | Top plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Tre uốn như một con sóng dừng lại. | Bamboo bent like a wave held still.
 ---
 [VI]
 Các nan tre của WAVE uốn từ lưng tựa xuống mặt ngồi rồi cuộn lại ở mép trước. Dọc mép ghế, dây mây đan chéo thành một hàng chữ X trên nền tre màu mật ong. Nhìn nghiêng, khoảng rỗng trong nếp uốn hiện rõ phía trên những chân thép mảnh.

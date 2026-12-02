@@ -45,4 +45,5 @@ __pycache__/
 
 # copied from content/ at build time
 /public/content/
+/public/showcase/
 /public/admin/options.json

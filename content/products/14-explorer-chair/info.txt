@@ -30,6 +30,8 @@ Drawing: drawing-03.webp | Mặt bằng | Top plan | green
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Da và tre, siết lại ở từng mối nối. | Leather and bamboo, bound at every joint.
 ---
 [VI]
 

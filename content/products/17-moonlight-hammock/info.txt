@@ -30,6 +30,8 @@ Drawing: drawing-03.webp | Mặt sau | Rear elevation | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một khung tre cong, giữ lại một khoảng nghỉ. | A curved bamboo frame, holding a place to rest.
 ---
 [VI]
 Thiết kế thư giãn ngoài trời với khung tre uốn cong thanh thoát và mặt võng mềm mại, tạo cảm giác nghỉ ngơi nhẹ nhàng, tự nhiên. Moonlight Hammock mang đến vẻ đẹp thủ công tinh tế, phù hợp cho nơi cần một điểm nhấn thư giãn sang trọng và yên tĩnh.

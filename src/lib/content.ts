@@ -1,4 +1,6 @@
 import 'server-only';
+import fs from 'node:fs';
+import path from 'node:path';
 import { cache } from 'react';
 import type { Bi, Locale } from '@/i18n';
 import { CATEGORIES, t } from '@/i18n';
@@ -71,6 +73,8 @@ export type GalleryKind = 'architectural' | 'studio' | 'detail';
 
 export type Product = {
   slug: string;
+  /** Product code (Code: …), shown only when given. */
+  code: string;
   name: string;
   nameVi: string;
   sample: boolean;
@@ -116,8 +120,19 @@ export type Product = {
   designer: Bi | null;
   /** One centred line for the design statement (Statement: VI | EN). Empty = hidden. */
   statement: Bi;
+  /** StatementDraft: VI | EN, a line still awaiting VBamboo's approval. Shown on previews only, never in production. */
+  statementDraft: Bi;
   /** Where the piece is meant to be used (Usage: VI | EN). */
   usage: Bi;
+  /** Showcase on the Products page: the cut-out on its own (cutout.webp, else CardCutout, else the cut-out Photo),
+      the edition it shows (CutoutEdition: key) and edition cut-outs (edition-<key>-cut.webp). */
+  showcase: { cutout: string | null; edition: string; editionCutouts: Record<string, string> };
+  /** Turntable for the showcase: spin-01.webp, spin-02.webp… (12 or more = a full turn), SpinStart: n (first frame shown). */
+  spin: { frames: string[]; start: number };
+  /** Notes that appear while the piece is turned (SpinNote: from-to | x | y | left/right | VI | EN). */
+  spinNotes: { from: number; to: number; x: number; y: number; side: 'left' | 'right'; text: Bi }[];
+  /** Notes pinned to a point of the 3D model (ModelNote: x y z | nx ny nz | VI | EN), three at most. */
+  modelNotes: { position: string; normal: string; text: Bi }[];
   /** glTF/GLB model for the 360° viewer ("Model: chair.glb"), optional USDZ for iPhone AR. */
   model: { src: string; poster: string | null; ios: string | null } | null;
 };
@@ -187,7 +202,7 @@ const both = (doc: Doc, pick: (b: Block) => string): Bi => bi(pick(doc.vi), pick
 const url = (v: string) => (/^https?:\/\//i.test(v.trim()) ? v.trim() : null);
 const kindOf = (file: string): GalleryKind => (/^studio/i.test(file) ? 'studio' : /^detail/i.test(file) ? 'detail' : 'architectural');
 const KIND_ORDER: GalleryKind[] = ['architectural', 'studio', 'detail'];
-const RESERVED = /^(silhouette|cutout|drawing|swatch|version|edition|cover|card)/i;
+const RESERVED = /^(spin[-_]?\d|silhouette|cutout|drawing|swatch|version|edition|cover|card)/i;
 
 function option(doc: Doc, value: string): Option {
   const [key = '', vi = '', en = '', look = ''] = cells(value);
@@ -303,6 +318,7 @@ function readProduct(folder: string, order: number): Product | null {
 
   return {
     slug: slugOf(doc),
+    code: field(doc, 'Code'),
     name,
     nameVi: nameBi.vi !== nameBi.en ? nameBi.vi : '',
     sample: isDraft(doc),
@@ -363,9 +379,38 @@ function readProduct(folder: string, order: number): Product | null {
     })(),
     turntable: optionalFile(doc, 'turntable.mp4', 'turntable.webm'),
     statement: biField(doc, 'Statement'),
+    statementDraft: biField(doc, 'StatementDraft'),
     usage: biField(doc, 'Usage'),
     designer: /^-$/.test(field(doc, 'Designer')) ? null : field(doc, 'Designer') ? biField(doc, 'Designer') : bi('VBamboo Design', 'VBamboo Design'),
     prices: { vnd: num(field(doc, 'PriceVND')), usd: num(field(doc, 'PriceUSD')), approved: yes(field(doc, 'PriceApproved')) },
+    showcase: {
+      cutout: optionalFile(doc, 'cutout.webp', 'cutout.png') ?? fileUrl(doc, field(doc, 'CardCutout')) ?? (style === 'cutout' ? heroImage : null),
+      edition: field(doc, 'CutoutEdition').toLowerCase(),
+      editionCutouts: Object.fromEntries(
+        editions
+          .map((e) => [e.key, optionalFile(doc, `edition-${e.key}-cut.webp`, `edition-${e.key}-cut.png`)] as const)
+          .filter((x): x is readonly [string, string] => !!x[1]),
+      ),
+    },
+    spin: (() => {
+      const frames = imagesIn(doc)
+        .filter((f) => /^spin[-_]?\d+\.(webp|png|jpe?g)$/i.test(f))
+        .map((f) => fileUrl(doc, f))
+        .filter((u): u is string => !!u);
+      return { frames, start: Math.min(Math.max(0, (num(field(doc, 'SpinStart')) ?? 1) - 1), Math.max(0, frames.length - 1)) };
+    })(),
+    spinNotes: fieldAll(doc, 'SpinNote')
+      .map(cells)
+      .map(([range = '', x = '', y = '', side = '', vi = '', en = '']) => {
+        const [from = 0, to = from] = (range.match(/\d+/g) ?? []).map(Number);
+        return { from, to, x: Number(x), y: Number(y), side: /^(l|trái|trai)/i.test(side) ? ('left' as const) : ('right' as const), text: bi(vi, en || vi) };
+      })
+      .filter((s) => s.text.vi && s.x >= 0 && s.x <= 100 && s.y >= 0 && s.y <= 100),
+    modelNotes: fieldAll(doc, 'ModelNote')
+      .map(cells)
+      .map(([position = '', normal = '', vi = '', en = '']) => ({ position, normal, text: bi(vi, en || vi) }))
+      .filter((n) => /^\S+ \S+ \S+$/.test(n.position) && /^\S+ \S+ \S+$/.test(n.normal) && n.text.vi)
+      .slice(0, 3),
     model: (() => {
       const src = fileUrl(doc, field(doc, 'Model'));
       if (!src) return null;
@@ -744,6 +789,104 @@ export const toCard = (p: Product, locale: Locale, collections: Collection[]) =>
   hoverAlt: (locale === 'vi' ? `${productName(p, locale)} trong không gian` : `${productName(p, locale)} in situ`),
   sample: p.sample,
 });
+
+/* Showcase (top of the Products page) ------------------------------------------------------- */
+type Measured = { src: string; thumb: string; w: number; h: number; alpha: boolean; base: number; left: number; right: number; shadow: boolean };
+const measured = cache((): Record<string, Measured> => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'public', 'showcase', 'manifest.json'), 'utf8'));
+  } catch {
+    return {};
+  }
+});
+
+/** A picture ready for the showcase. cutout: stands on the page; white: white ground melted into it; photo: a photograph. */
+export type ShowcasePicture = {
+  src: string;
+  thumb: string;
+  kind: 'cutout' | 'white' | 'photo';
+  w: number;
+  h: number;
+  /** Where the piece itself ends in the picture (0–1): its feet, left and right edge. */
+  base: number;
+  left: number;
+  right: number;
+  /** The cut-out already carries its floor shadow. */
+  shadow: boolean;
+  focus: string;
+};
+
+function picture(url: string | null, studio: boolean, crop?: { ratio: number; focus: string }): ShowcasePicture | null {
+  if (!url) return null;
+  const m = measured()[decodeURIComponent(url)];
+  if (!m) return { src: url, thumb: url, kind: studio ? (/\.jpe?g$/i.test(url) ? 'white' : 'cutout') : 'photo', w: 1000, h: 1000, base: 1, left: 0, right: 1, shadow: true, focus: '50% 50%' };
+  const kind = m.alpha ? 'cutout' : studio ? 'white' : 'photo';
+  const box = crop && kind === 'photo' ? { w: Math.min(m.w, Math.round(m.h * crop.ratio)), h: m.h } : { w: m.w, h: m.h };
+  return { src: m.src, thumb: m.thumb, kind, ...box, base: m.base, left: m.left, right: m.right, shadow: m.shadow || !m.alpha, focus: crop?.focus ?? '50% 50%' };
+}
+
+/** Previews only: where the notes of a piece will stand, until its SpinNote lines are written (12 steps of the tilt). */
+const placeholderNotes = (locale: Locale) =>
+  ([
+    { from: 0, to: 5, x: 62, y: 30, side: 'right' },
+    { from: 6, to: 11, x: 38, y: 58, side: 'left' },
+  ] as const).map((s, i) => ({ ...s, side: s.side as 'left' | 'right', text: locale === 'vi' ? `Chi tiết 0${i + 1} (điền nội dung)` : `Detail 0${i + 1} (to be written)` }));
+
+/** Everything the showcase needs about one piece, in one language. Same source and order as the grid. */
+export const toShowcase = (p: Product, locale: Locale, collections: Collection[], showPrices: boolean) => {
+  // A full turntable shows its own first frame, so nothing jumps when it starts to turn.
+  const turntable = p.spin.frames.length >= 12 ? picture(p.spin.frames[p.spin.start], true) : null;
+  const main =
+    turntable ??
+    picture(p.showcase.cutout, true) ?? picture(p.galleryCard.image ?? p.cardImage ?? p.heroImage, false, { ratio: 4 / 5, focus: p.galleryCard.focus });
+  const d = p.dimensions;
+  const colour = new Map(p.upholstery.map((o) => [o.key, o.swatchColor]));
+  const variants =
+    p.editions.length > 1
+      ? p.editions.map((e) => {
+          const own = p.showcase.editionCutouts[e.key];
+          const isMain = p.showcase.edition === e.key;
+          return {
+            key: e.key,
+            name: t(e.name, locale),
+            colour: colour.get(e.key) || null,
+            /** null = the piece as it stands in the showcase */
+            picture: own ? picture(own, true) : isMain ? null : picture(e.image, e.cutout),
+          };
+        })
+      : [];
+  const paragraphs = [t(p.summary, locale), ...t(p.story, locale).split(/\n{2,}/)].map((s) => s.trim()).filter(Boolean).slice(0, 3);
+  const story = paragraphs.length ? paragraphs : p.features.map((f) => t(f, locale)).filter(Boolean).slice(0, 4);
+  return {
+    slug: p.slug,
+    title: productName(p, locale),
+    code: p.code,
+    category: p.category,
+    collection: collections.find((c) => c.slug === p.collection)?.name ?? '',
+    type: t(p.typeLabel, locale) || (CATEGORIES.find((c) => c.slug === p.category)?.[locale] ?? ''),
+    /** W × D × H, only once approved. */
+    size: d.approved && d.width && d.depth && d.height ? [d.width, d.depth, d.height] : null,
+    materials: p.materials.map((m) => t(m.value, locale)).filter(Boolean).slice(0, 2),
+    price: showPrices && p.prices.approved ? (locale === 'vi' ? p.prices.vnd && `${p.prices.vnd.toLocaleString('vi-VN')} ₫` : p.prices.usd && `US$${p.prices.usd.toLocaleString('en-US')}`) || '' : '',
+    /** Two or three short paragraphs, from the product's own text; without any, its listed design features. */
+    story,
+    /** Previews only: the description still has to be written. */
+    storyMissing: !story.length && !IS_PRODUCTION,
+    frames: p.spin.frames,
+    startFrame: p.spin.start,
+    hotspots: p.spinNotes.length
+      ? p.spinNotes.map((s) => ({ ...s, text: t(s.text, locale) }))
+      : IS_PRODUCTION
+        ? []
+        : placeholderNotes(locale),
+    picture: main,
+    defaultVariant: variants.some((v) => v.key === p.showcase.edition) ? p.showcase.edition : null,
+    variants,
+    model: p.model ? { src: p.model.src, poster: p.model.poster } : null,
+    notes: p.modelNotes.map((n) => ({ position: n.position, normal: n.normal, text: t(n.text, locale) })),
+  };
+};
+export type ShowcaseProduct = ReturnType<typeof toShowcase>;
 
 /** Categories that currently have at least one visible product, in menu order. */
 export const getCategoriesInUse = cache(async () => new Set((await getProducts()).map((p) => p.category)));

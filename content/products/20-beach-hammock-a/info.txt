@@ -29,6 +29,8 @@ Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một đường tre duy nhất, từ đỉnh tựa xuống chân. | A single line of bamboo, from headrest to floor.
 ---
 [VI]
 Đường tre chạy suốt từ đỉnh tựa xuống chân trước tạo nên dáng ngả dài của BEACH HAMMOCK (A). Tấm vải màu cát xuôi theo lưng rồi cong nhẹ ở mép ngồi. Chiếc gối da nâu cognac nằm gọn giữa hai đầu tre tròn.
