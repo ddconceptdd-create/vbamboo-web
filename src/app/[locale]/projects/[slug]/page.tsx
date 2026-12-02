@@ -118,6 +118,31 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         </section>
       )}
 
+      {p.gallery.length > 1 && (
+        <section className="container project__index" aria-labelledby="index-h">
+          <h2 id="index-h" className="eyebrow project__index-h">{dp.index}</h2>
+          <ol className="project__index-grid">
+            {p.gallery.map((src, i) => (
+              <li key={src}>
+                <button
+                  type="button"
+                  className="project__index-item"
+                  data-zoom={src}
+                  data-zoom-alt={`${name} · ${i + 1}`}
+                  data-zoom-caption={name}
+                  aria-label={`${d.product.enlarge}: ${name} ${i + 1}`}
+                >
+                  <span className="project__index-thumb">
+                    <Image src={src} alt="" fill sizes="(min-width: 960px) 10vw, 25vw" />
+                  </span>
+                  <span className="project__index-n">{String(i + 1).padStart(2, '0')}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {p.quote && t(p.quote.text, locale) && (
         <section className="container project__quote" data-reveal>
           <blockquote>
