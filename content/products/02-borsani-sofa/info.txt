@@ -30,9 +30,12 @@ PriceVND:
 PriceUSD: 
 PriceApproved: no
 # Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
+CutoutEdition: ivory
 Edition: ivory | Trắng ngà | Ivory | edition-ivory.webp | #e9cca9
 Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #735c3d
 
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Mềm ở lớp đệm, rõ ở đường khung. | Soft in the cushion, clear in the frame.
 ---
 [VI]
 Khung tre vòng cung kết hợp cùng đệm bọc kem ngà tạo nên dáng vẻ mềm mại của BORSANI. Đường viền đệm và dải đai nâu làm rõ cấu trúc, trong khi nhịp thanh tre ở mặt lưng tạo chiều sâu cho thiết kế. Bảng màu sáng, ấm đem đến sự thanh nhã cho không gian sống đương đại.

@@ -30,6 +30,8 @@ Drawing: drawing-01.webp | Mặt bằng | Top plan | green
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một chiếc ghế mang dáng của cái ôm. | A chair in the shape of an embrace.
 ---
 [VI]
 Embrace mang dáng của một cái ôm. Hai tay vịn bọc da ôm lấy mặt ngồi rộng, còn gối tựa đầu nằm ngang trên lưng ghế hơi ngả. Giữa những lớp đệm xanh ô liu, khung tre vàng mật vẫn lộ rõ từng đốt và đường vân.

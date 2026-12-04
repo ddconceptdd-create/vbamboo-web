@@ -29,6 +29,8 @@ Drawing: drawing-01.webp | Mặt bằng | Top plan | green
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một dải nan, từ lưng tựa chảy xuống mặt ngồi. | One run of strips, flowing from back to seat.
 ---
 [VI]
 TABOURET chair tạo dấu ấn bằng hệ nan song song, chuyển cong từ lưng tựa xuống mặt ngồi. Sắc nâu ấm kết hợp với khung chân kim loại thanh mảnh, tạo nên tổng thể gọn và thoáng. Đường nét mềm mại giúp chiếc ghế hòa vào không gian bàn ăn đương đại.

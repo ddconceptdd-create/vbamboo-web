@@ -124,6 +124,8 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
   ];
 
   const statement = t(p.statement, locale);
+  // A draft line is only ever shown on previews, labelled, so VBamboo can judge it in place.
+  const statementDraft = preview && !statement ? t(p.statementDraft, locale) : '';
   const story = [t(p.summary, locale), ...t(p.story, locale).split(/\n{2,}/)].map((s) => s.trim()).filter(Boolean);
   const designer = t(p.designer, locale);
   const versionNames = (hasEditions ? p.editions.map((e) => t(e.name, locale)) : [...finishes, ...fabrics].map((o) => o.name)).filter(Boolean);
@@ -227,7 +229,11 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
       <SpatialGallery id="spaces" eyebrow={name} title={dp.spacesTitle} slots={spaces} enlarge={dp.enlarge} labels={{ prev: dp.prev, next: dp.next }} />
 
       {/* 5 — Design statement (only a line VBamboo approved; previews show where it goes) */}
-      <DesignStatement text={statement} missing={missingText('Statement:')} />
+      <DesignStatement
+        text={statement || statementDraft}
+        draftLabel={statementDraft ? dp.statementDraft : null}
+        missing={missingText('Statement:')}
+      />
 
       {/* 6 — Materials & craftsmanship */}
       <MaterialMosaic

@@ -1,12 +1,23 @@
-/** One centred serif line, no call to action. */
-export default function DesignStatement({ text, missing }: { text: string; missing: string | null }) {
+/** One centred serif line, no call to action. A draft line (previews only) carries a small label above it. */
+export default function DesignStatement({
+  text,
+  missing,
+  draftLabel = null,
+}: {
+  text: string;
+  missing: string | null;
+  draftLabel?: string | null;
+}) {
   if (!text && !missing) return null;
   return (
     <section className="ed-statement" aria-label={text || undefined}>
       {text ? (
-        <blockquote className="ed-statement__text" data-reveal>
-          <p>{text}</p>
-        </blockquote>
+        <>
+          {draftLabel && <p className="ed-missing">{draftLabel}</p>}
+          <blockquote className="ed-statement__text" data-reveal>
+            <p>{text}</p>
+          </blockquote>
+        </>
       ) : (
         <p className="ed-missing">{missing}</p>
       )}

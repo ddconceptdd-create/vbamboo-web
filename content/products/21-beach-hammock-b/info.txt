@@ -32,6 +32,8 @@ Drawing: drawing-01.webp | Mặt bằng | Top plan | green
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Hai dải da, một đường chéo. | Two leather straps, one diagonal.
 ---
 [VI]
 Hai dải da nâu nối lưng tựa với thanh tre phía trước, tạo thành đường chéo đặc trưng của BEACH HAMMOCK (B). Giữa hai dải da, tấm vải màu cát võng nhẹ theo dáng ngồi. Khung tre vàng mật gợi nét cổ điển của những chiếc ghế bãi biển.

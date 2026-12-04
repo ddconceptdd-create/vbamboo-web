@@ -1,8 +1,18 @@
 'use client';
 
 import { createElement, useEffect, useRef, useState } from 'react';
+import ProductHotspots, { type HotspotNote } from '@/components/showcase/ProductHotspots';
 
 type Labels = { rotate: string; zoomIn: string; zoomOut: string; fullscreen: string; reset: string; hint: string; label: string };
+/** Set on the Products page showcase: no wheel zoom (the page keeps scrolling), zoom and reset buttons only. */
+type Showcase = {
+  variant: string | null;
+  notes: HotspotNote[];
+  /** formOnly: the file has no textures, so it shows the shape but not the real materials. */
+  onReady: (formOnly: boolean) => void;
+  onTurn: () => void;
+  onFail: () => void;
+};
 type Orbit = { theta: number; phi: number; radius: number };
 type ModelEl = HTMLElement & { getCameraOrbit?: () => Orbit; jumpCameraToGoal?: () => void };
 
@@ -32,11 +42,13 @@ export default function InteractiveProductViewer({
   fallback,
   alt,
   labels,
+  showcase,
 }: {
   model: { src: string; poster: string | null } | null;
   fallback: string | null;
   alt: string;
   labels: Labels;
+  showcase?: Showcase;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const holder = useRef<HTMLDivElement>(null);
@@ -62,6 +74,38 @@ export default function InteractiveProductViewer({
     io.observe(wrap.current);
     return () => io.disconnect();
   }, [model]);
+
+  const events = useRef(showcase);
+  useEffect(() => {
+    events.current = showcase;
+  });
+  useEffect(() => {
+    const m = get();
+    if (!ready || !m || !events.current) return;
+    const onLoad = () => {
+      // the model's own material variant, when the file carries one of that name
+      const v = events.current?.variant;
+      const { availableVariants, model: scene } = m as ModelEl & {
+        availableVariants?: string[];
+        model?: { materials: { pbrMetallicRoughness: { baseColorTexture: { texture: unknown } | null } }[] };
+      };
+      const names = availableVariants ?? [];
+      if (v && names.includes(v)) m.setAttribute('variant-name', v);
+      events.current?.onReady(!!scene && scene.materials.every((x) => !x.pbrMetallicRoughness.baseColorTexture?.texture));
+    };
+    const onError = () => events.current?.onFail();
+    const onCamera = (e: Event) => {
+      if ((e as CustomEvent<{ source?: string }>).detail?.source === 'user-interaction') events.current?.onTurn();
+    };
+    m.addEventListener('load', onLoad);
+    m.addEventListener('error', onError);
+    m.addEventListener('camera-change', onCamera);
+    return () => {
+      m.removeEventListener('load', onLoad);
+      m.removeEventListener('error', onError);
+      m.removeEventListener('camera-change', onCamera);
+    };
+  }, [ready]);
 
   useEffect(() => {
     const on = () => setFull(document.fullscreenElement === wrap.current);
@@ -104,8 +148,11 @@ export default function InteractiveProductViewer({
       <div ref={holder} className="viewer__stage">
         {ready ? (
           createElement('model-viewer', {
+            'disable-zoom': showcase ? '' : undefined,
+            'disable-pan': showcase ? '' : undefined,
+            'disable-tap': showcase ? '' : undefined,
             src: model.src,
-            poster: model.poster ?? undefined,
+            poster: showcase ? undefined : (model.poster ?? undefined),
             alt,
             class: 'viewer__model',
             'camera-controls': '',
@@ -123,31 +170,35 @@ export default function InteractiveProductViewer({
             'auto-rotate': spin ? '' : undefined,
             'auto-rotate-delay': '0',
             'rotation-per-second': '12deg',
-          })
+          }, showcase?.notes.length ? <ProductHotspots notes={showcase.notes} /> : undefined)
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
-          model.poster && <img className="viewer__photo" src={model.poster} alt="" />
+          !showcase && model.poster && <img className="viewer__photo" src={model.poster} alt="" />
         )}
       </div>
       <div className="viewer__bar">
         <div className="viewer__controls" role="toolbar" aria-label={labels.label}>
-          <button type="button" onClick={() => setSpin((v) => !v)} aria-pressed={spin} aria-label={labels.rotate} title={labels.rotate}>
-            <Icon d={ICONS.rotate} />
-          </button>
+          {!showcase && (
+            <button type="button" onClick={() => setSpin((v) => !v)} aria-pressed={spin} aria-label={labels.rotate} title={labels.rotate}>
+              <Icon d={ICONS.rotate} />
+            </button>
+          )}
           <button type="button" onClick={() => zoom(0.8)} aria-label={labels.zoomIn} title={labels.zoomIn}>
             <Icon d={ICONS.zoomIn} />
           </button>
           <button type="button" onClick={() => zoom(1.25)} aria-label={labels.zoomOut} title={labels.zoomOut}>
             <Icon d={ICONS.zoomOut} />
           </button>
-          <button type="button" onClick={fullscreen} aria-pressed={full} aria-label={labels.fullscreen} title={labels.fullscreen}>
-            <Icon d={ICONS.fullscreen} />
-          </button>
+          {!showcase && (
+            <button type="button" onClick={fullscreen} aria-pressed={full} aria-label={labels.fullscreen} title={labels.fullscreen}>
+              <Icon d={ICONS.fullscreen} />
+            </button>
+          )}
           <button type="button" onClick={reset} aria-label={labels.reset} title={labels.reset}>
             <Icon d={ICONS.reset} />
           </button>
         </div>
-        <p className="viewer__hint">{labels.hint}</p>
+        {!showcase && <p className="viewer__hint">{labels.hint}</p>}
       </div>
     </div>
   );
