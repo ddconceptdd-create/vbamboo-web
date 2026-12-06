@@ -15,6 +15,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
   return (
     <div className="page-enter">
       <ProductShowcase products={products.map((p) => toShowcase(p, locale, collections, !!site?.showPrices))} locale={locale} gridId="catalog" />
+      <div className="showcase-fade" aria-hidden="true" />
       <section id="catalog" tabIndex={-1} className="catalog catalog--compact">
         <ProductCatalog
           products={products.map((p) => toCard(p, locale, collections))}

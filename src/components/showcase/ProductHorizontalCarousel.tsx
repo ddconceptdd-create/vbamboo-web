@@ -40,6 +40,10 @@ function Piece({ product, pic, shown, alt, children }: { product: ShowcaseProduc
     <span className="piece" data-kind={pic.kind} data-grounded={pic.shadow || undefined} data-shown={shown || undefined} style={sizing(product, pic)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- already sized and converted by scripts/showcase-assets.mjs */}
       <img src={pic.src} alt={shown ? alt : ''} draggable={false} decoding="async" fetchPriority={shown ? 'high' : undefined} style={pic.kind === 'photo' ? { objectPosition: pic.focus } : undefined} />
+      {pic.kind === 'cutout' && (
+        // eslint-disable-next-line @next/next/no-img-element -- the same file again, mirrored as the floor's reflection
+        <img className="piece__mirror" src={pic.src} alt="" aria-hidden="true" draggable={false} decoding="async" loading="lazy" />
+      )}
       {children}
     </span>
   );

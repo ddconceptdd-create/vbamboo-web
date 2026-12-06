@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const products = path.join(root, 'content', 'products');
 const out = path.join(root, 'public', 'showcase');
-const VERSION = 1; // raise to redraw everything
+const VERSION = 2; // raise to redraw everything
 
 export default async function showcaseAssets() {
   let sharp;
@@ -85,6 +85,25 @@ export default async function showcaseAssets() {
           const a = data[(y * i.width + x) * 4 + 3];
           if (a > 8 && a < 130) soft++;
         }
+      // A cut-out often keeps the studio's pale floor shadow around its feet: invisible on ivory, a white
+      // smudge on the dark showcase. In the lower part of the picture, see-through pale pixels become a
+      // soft dark shadow instead. Solid pixels (the piece itself) are left exactly as they are.
+      if (alpha && !spin) {
+        const from = any.y0 + Math.round(h * 0.55);
+        for (let y = from; y <= any.y1; y++)
+          for (let x = any.x0; x <= any.x1; x++) {
+            const k = (y * i.width + x) * 4;
+            const a = data[k + 3];
+            if (a === 0 || a > 235) continue;
+            const lum = 0.299 * data[k] + 0.587 * data[k + 1] + 0.114 * data[k + 2];
+            if (lum < 110) continue;
+            // the lighter the smudge, the fainter the shadow it becomes
+            data[k] = 24;
+            data[k + 1] = 28;
+            data[k + 2] = 20;
+            data[k + 3] = Math.round(a * (0.35 + 0.35 * (1 - lum / 255)));
+          }
+      }
       const buf = await sharp(data, { raw: { width: i.width, height: i.height, channels: 4 } })
         .extract({ left: any.x0, top: any.y0, width: w, height: h })
         .png()

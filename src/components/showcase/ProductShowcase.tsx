@@ -11,6 +11,7 @@ import ProductHorizontalCarousel from './ProductHorizontalCarousel';
 import ProductInformationOverlay, { ProductTitle } from './ProductInformationOverlay';
 import ProductThumbnailNavigation, { thumbPositions } from './ProductThumbnailNavigation';
 import ScrollToProductGrid from './ScrollToProductGrid';
+import { useShowcaseSpace } from './useShowcaseSpace';
 
 const STORE = 'vb-showcase';
 type Saved = { id?: string; variants?: Record<string, string>; thumbs?: number[] };
@@ -73,6 +74,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
   useEffect(() => {
     if (startThumbs !== null && slug) save({ ...load(), id: slug, variants });
   }, [startThumbs, slug, variants]);
+  useShowcaseSpace(root);
   useEffect(() => {
     const el = root.current;
     return () => {
@@ -166,7 +168,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
   const chosen = variantOf(product);
 
   return (
-    <section ref={root} className="showcase" aria-roledescription="carousel" aria-label={dict.label} onKeyDown={onKeyDown} data-turned={turned || undefined} data-explore={exploring || undefined}>
+    <section ref={root} className="showcase" data-dark="" aria-roledescription="carousel" aria-label={dict.label} onKeyDown={onKeyDown} data-turned={turned || undefined} data-explore={exploring || undefined}>
       <p className="visually-hidden" aria-live="polite">
         {dict.position(view.active + 1, n, product.title)}
       </p>
