@@ -11,10 +11,11 @@
 # Ảnh thiếu file vẫn giữ chỗ bằng một ô mờ. Ảnh đầu tiên của mỗi chương là ảnh chính.
 # ## Giá trị cốt lõi (mỗi dòng: - Tên: nội dung) hiện ở cuối chương Tầm nhìn.
 Title: Cây tre Việt – chất xám người Việt | Vietnamese bamboo, Vietnamese ingenuity
-Photo: hero.jpg
-Video: hero-forest.mp4
-MaterialVideo: material-culms.mp4
-PhilosophyVideo: philosophy-mist.mp4
+Photo: hero-poster.jpg
+Video: hero-canopy.mp4
+VideoMobile: hero-canopy-mobile.mp4
+MaterialVideo: material-stems.mp4
+PhilosophyVideo: philosophy-canopy.mp4
 ---
 [VI]
 ## Khởi nguồn | Bắt đầu từ một vật liệu quen thuộc
