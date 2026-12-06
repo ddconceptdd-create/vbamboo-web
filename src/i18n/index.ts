@@ -218,6 +218,10 @@ const vi = {
     pieces: 'Các thiết kế',
     textures: 'Chất liệu',
     inFrame: 'Trong khung hình',
+    seePieces: 'Xem các thiết kế',
+    next: 'Bộ sưu tập tiếp theo',
+    askQuote: 'Yêu cầu báo giá',
+    materialsLead: 'Chất liệu và tay nghề',
     scrollOn: 'Xem câu chuyện bộ sưu tập',
     experience: {
       seeDetail: 'Khám phá bộ sưu tập',
@@ -559,6 +563,10 @@ const en: Dict = {
     pieces: 'The pieces',
     textures: 'Materials',
     inFrame: 'In this frame',
+    seePieces: 'See the pieces',
+    next: 'Next collection',
+    askQuote: 'Request a quote',
+    materialsLead: 'Materials and craft',
     scrollOn: 'Read the collection story',
     experience: {
       seeDetail: 'See detail',

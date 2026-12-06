@@ -551,3 +551,387 @@ html:not(.js) .project__index-item::before {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   6. Collection detail, reference layout (2026-12-06)
+   Rows of cells divided by gold lines; a node (đốt) wherever two lines meet.
+   Row A: name | setting · B: photo | sketch + introduction · C: three materials
+   · D: quote · E: the pieces · F: next collection, full bleed.
+   ========================================================================== */
+.cr {
+  --cr-line: var(--gold);
+  --cr-pad: clamp(28px, 5.5vw, 88px);
+  --split: 45%;
+  background: var(--ivory);
+  border-bottom: 1px solid transparent;
+}
+.cr-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+/* top rule across the page, nodes at both ends */
+.cr-row::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: var(--node-h);
+  margin-top: calc(var(--node-h) / -2 + 0.5px);
+  background:
+    linear-gradient(var(--cr-line), var(--cr-line)) left var(--gutter) center / 12px var(--node-h) no-repeat,
+    linear-gradient(var(--cr-line), var(--cr-line)) right var(--gutter) center / 12px var(--node-h) no-repeat,
+    linear-gradient(var(--cr-line), var(--cr-line)) left center / 100% var(--rule-w) no-repeat;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1500ms var(--open-ease);
+  pointer-events: none;
+}
+.js .cr-row.is-ruled::before,
+html:not(.js) .cr-row::before {
+  transform: none;
+}
+.cr-cell {
+  position: relative;
+  min-width: 0;
+}
+.cr-cell--text,
+.cr-cell--plan {
+  padding: var(--cr-pad) var(--gutter);
+}
+.cr-cell--text {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+.cr-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.cr-title em {
+  font-style: italic;
+}
+.cr-tagline {
+  max-width: 30ch;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted, #5d5a52);
+}
+.cr-link {
+  justify-self: center;
+  display: inline-block;
+  padding-bottom: 3px;
+  font-size: 13px;
+  color: var(--ink);
+  text-decoration: none;
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 100% 1px no-repeat;
+  transition: background-size 400ms var(--ease-out);
+}
+.cr-link:hover {
+  background-size: 40% 1px;
+}
+.cr-cell--photo .media {
+  height: 100%;
+}
+.cr-cell--plan {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 32px;
+}
+.cr-sketch {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 320px);
+  aspect-ratio: 1;
+  background: #fff;
+  border: 1px solid rgb(35 35 31 / 0.08);
+}
+.cr-sketch img {
+  object-fit: contain;
+  padding: 18px;
+}
+.cr-statement {
+  align-self: end;
+  max-width: 26ch;
+  margin: 0;
+  font-size: clamp(1.15rem, 1.7vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+/* C: materials, three cells divided by culms, a node on top of each culm */
+.cr-row--c {
+  padding: var(--cr-pad) 0;
+}
+.cr-row__label {
+  margin: 0 var(--gutter) 28px;
+}
+.cr-trio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-inline: var(--gutter);
+}
+.cr-trio__cell {
+  position: relative;
+  margin: 0;
+}
+.cr-trio__cell figcaption {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.cr-trio__n {
+  color: var(--ink-muted, #5d5a52);
+  font-variant-numeric: tabular-nums;
+}
+
+/* D: quote */
+.cr-row--d {
+  justify-items: center;
+  gap: 22px;
+  padding: calc(var(--cr-pad) * 1.3) var(--gutter);
+  text-align: center;
+}
+.cr-quote {
+  max-width: 44ch;
+  margin: 0;
+}
+.cr-quote p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.8;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* E: the pieces */
+.cr-row--e {
+  padding: var(--cr-pad) 0 calc(var(--cr-pad) * 0.6);
+  scroll-margin-top: var(--header-h);
+}
+.cr-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 var(--gutter) 36px;
+}
+.cr-head__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  line-height: 1.05;
+}
+.cr-head__count {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted, #5d5a52);
+}
+
+/* F: next collection */
+.cr-next {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: min(86svh, 820px);
+  min-height: 420px;
+  overflow: hidden;
+  color: var(--ivory);
+  text-decoration: none;
+  background: var(--moss);
+}
+.cr-next__img {
+  object-fit: cover;
+  transition: transform 1400ms var(--ease-out);
+}
+.cr-next:hover .cr-next__img {
+  transform: scale(1.03);
+}
+.cr-next__shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(20 22 16 / 0.38);
+}
+/* gold frame that draws in with nodes at its corners */
+.cr-next__frame {
+  position: absolute;
+  inset: clamp(18px, 4vw, 56px);
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) left top / 12px var(--node-h) no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right top / 12px var(--node-h) no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left bottom / 12px var(--node-h) no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right bottom / 12px var(--node-h) no-repeat;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out) 900ms;
+}
+.cr-next__frame::before,
+.cr-next__frame::after {
+  content: '';
+  position: absolute;
+  inset: 1px 6px;
+  border-top: 1px solid rgb(249 202 127 / 0.8);
+  border-bottom: 1px solid rgb(249 202 127 / 0.8);
+  transform: scaleX(0);
+  transition: transform 1400ms var(--open-ease);
+}
+.cr-next__frame::after {
+  inset: 6px 1px;
+  border: 0;
+  border-left: 1px solid rgb(249 202 127 / 0.8);
+  border-right: 1px solid rgb(249 202 127 / 0.8);
+  transform: scaleY(0);
+  transform-origin: bottom;
+}
+.js .cr-next.is-ruled .cr-next__frame,
+html:not(.js) .cr-next__frame {
+  opacity: 1;
+}
+.js .cr-next.is-ruled .cr-next__frame::before,
+.js .cr-next.is-ruled .cr-next__frame::after,
+html:not(.js) .cr-next__frame::before,
+html:not(.js) .cr-next__frame::after {
+  transform: none;
+}
+.cr-next__text {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.cr-next__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.cr-next__name {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5.6vw, 5rem);
+  line-height: 1;
+  padding-bottom: 8px;
+  background: linear-gradient(var(--gold), var(--gold)) center bottom / 0 1px no-repeat;
+  transition: background-size 600ms var(--ease-out);
+}
+.cr-next:hover .cr-next__name,
+.cr-next:focus-visible .cr-next__name {
+  background-size: 100% 1px;
+}
+
+@media (min-width: 960px) {
+  .cr-row--a,
+  .cr-row--b {
+    grid-template-columns: var(--split) minmax(0, 1fr);
+    min-height: min(88svh, 880px);
+  }
+  .cr-row--b {
+    --split: 55%;
+  }
+  .cr-cell--photo .media {
+    aspect-ratio: auto !important;
+    position: absolute;
+    inset: 0;
+  }
+  /* the culm between the two cells, a node where it meets the rule above */
+  .cr-row--a::after,
+  .cr-row--b::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    width: 12px;
+    margin-left: -6px;
+    background:
+      linear-gradient(var(--cr-line), var(--cr-line)) center top / 12px var(--node-h) no-repeat,
+      linear-gradient(var(--cr-line), var(--cr-line)) center / var(--rule-w) 100% no-repeat;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1500ms var(--open-ease) 400ms;
+    pointer-events: none;
+  }
+  .js .cr-row.is-ruled::after,
+  html:not(.js) .cr-row::after {
+    transform: none;
+  }
+  .cr-trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    padding-inline: 0;
+  }
+  .cr-trio__cell {
+    padding-inline: var(--gutter);
+  }
+  .cr-trio__cell + .cr-trio__cell::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: calc(var(--cr-pad) * -1 - 40px);
+    bottom: 0;
+    width: 12px;
+    background:
+      linear-gradient(var(--cr-line), var(--cr-line)) center top / 12px var(--node-h) no-repeat,
+      linear-gradient(var(--cr-line), var(--cr-line)) center / var(--rule-w) 100% no-repeat;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1300ms var(--open-ease) 500ms;
+  }
+  .cr-trio__cell:nth-child(3)::before {
+    transition-delay: 700ms;
+  }
+  .js .cr-row--c.is-ruled .cr-trio__cell::before,
+  html:not(.js) .cr-trio__cell::before {
+    transform: none;
+  }
+}
+@media (max-width: 959px) {
+  .cr-cell--text {
+    min-height: 60svh;
+  }
+  .cr-cell--plan {
+    border-top: 1px solid var(--cr-line);
+  }
+  .cr-sketch {
+    width: min(62%, 280px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cr-row::before,
+  .cr-row::after,
+  .cr-trio__cell::before,
+  .cr-next__frame::before,
+  .cr-next__frame::after {
+    transform: none !important;
+    transition: none !important;
+  }
+  .cr-next__frame {
+    opacity: 1;
+    transition: none;
+  }
+}
