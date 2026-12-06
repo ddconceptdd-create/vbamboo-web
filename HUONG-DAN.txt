@@ -167,7 +167,8 @@ TRANG CHỦ (content/home/info.txt)
 
 GIỚI THIỆU (content/about/info.txt)
   Title (slogan trên ảnh rừng tre), Photo (ảnh mở đầu).
-  Phần dưới ---: 6 chương theo thứ tự Khởi nguồn, Vật liệu, Triết lý, Chế tác, Thiết kế, Tầm nhìn.
+  Phần dưới ---: 7 chương theo thứ tự Khởi nguồn, Vật liệu, Triết lý, Chế tác, Thiết kế, Không gian, Tầm nhìn.
+  Video (tuỳ chọn): thả file .mp4/.webm vào content/about rồi ghi ở đầu file: Video, VideoMobile (video dọc), MaterialVideo, PhilosophyVideo, SpaceVideo. Chỉ dùng video VBAMBOO có quyền khai thác; không có thì dùng ảnh tĩnh.
   Mỗi chương:
       ## Tên chương | Tiêu đề chương
       Ảnh: ten-file.jpg | Chú thích tiếng Việt |          (mỗi ảnh một dòng; ảnh đầu tiên là ảnh chính)

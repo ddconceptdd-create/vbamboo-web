@@ -1,13 +1,20 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
-import Link from 'next/link';
-import AboutHero from '@/components/AboutHero';
+import Image from 'next/image';
 import Media from '@/components/Media';
-import EditorialCollage, { MissingTile, type CollageImage } from '@/components/story/EditorialCollage';
+import AboutCinematicHero from '@/components/about/AboutCinematicHero';
+import BotanicalLineDrawing from '@/components/about/BotanicalLineDrawing';
+import ChapterProgressIndicator from '@/components/about/ChapterProgressIndicator';
+import EditorialImageReveal from '@/components/about/EditorialImageReveal';
+import EditorialStoryChapter from '@/components/about/EditorialStoryChapter';
+import FogDissolveTransition from '@/components/about/FogDissolveTransition';
+import LivingBambooVideo from '@/components/about/LivingBambooVideo';
+import SketchToReality from '@/components/about/SketchToReality';
+import SpaceFrame from '@/components/about/SpaceFrame';
+import TransitionLink from '@/components/about/TransitionLink';
+import { CHAPTERS, PICKS } from '@/components/about/chapters';
 import JourneyPath from '@/components/story/JourneyPath';
-import OrganicHeroTransition from '@/components/story/OrganicHeroTransition';
 import ParallaxScope from '@/components/story/ParallaxScope';
-import ScrollStorySection from '@/components/story/ScrollStorySection';
 import ScrollTextReveal from '@/components/story/ScrollTextReveal';
 import { getDict, t, type Locale } from '@/i18n';
 import { getAbout, type AboutChapter } from '@/lib/content';
@@ -18,14 +25,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 }
 
 /*
- * About: one continuous journey on ivory, in six chapters taken in order from
- * content/about/info.txt — Origin, Material, Philosophy, Craft, Design, Vision.
- * Forest theme (DD, 1 Dec): textured moss green, gold headings, ivory text.
- * The bamboo-forest opening is unchanged; the page rises over it with a leaf edge.
+ * About, seven chapters on a documentary rhythm (light / dark, dense / empty, picture / type):
+ *   01 Origin     centred type, oversized B, bamboo line drawing
+ *   02 Material   horizontal strip, title overlapping its edge
+ *   03 Philosophy dark rest: one sentence, oversized V (optional misty film)
+ *   04 Craft      floating collage, oversized C
+ *   05 Design     Sketch to Reality (sticky stage inside the section only)
+ *   06 Space      full-bleed architecture (optional film)
+ *   07 Vision     back on ivory: manifesto and the way to the collections
+ * Words, pictures and films come from content/about/info.txt; layout and motion live in
+ * src/components/about. The opening is a living-forest film (poster when none is supplied).
  */
 export default async function AboutPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const d = getDict(locale);
+  const vi = locale === 'vi';
   const a = await getAbout();
   const ch = a?.chapters ?? [];
   const tx = (v: Parameters<typeof t>[0]) => t(v, locale);
@@ -34,172 +48,283 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
       .split(/\n\s*\n/)
       .map((s) => s.trim())
       .filter(Boolean);
-  const pics = (c?: AboutChapter): CollageImage[] =>
-    (c?.images ?? []).map((im) => ({ src: im.src, alt: tx(im.caption) || tx(c?.title), caption: tx(im.caption) || undefined }));
   const label = (c?: AboutChapter) => tx(c?.eyebrow) || tx(c?.title);
   const rise = (i: number): CSSProperties => ({ '--d': `${i * 120}ms` }) as CSSProperties;
   const blur = a?.heroImage ?? null;
+  const films = a?.films;
+  const pic = (c: AboutChapter | undefined, i: number) => c?.images[i];
+  const alt = (c: AboutChapter | undefined, i: number) => tx(pic(c, i)?.caption) || tx(c?.title);
 
-  const [origin, material, philosophy, craft, design, vision] = ch;
-  const visionText = paras(vision);
-  const visionPic = vision?.images[0];
+  const [origin, material, philosophy, craft, design, space, vision] = ch;
+  const [C1, C2, C3, C4, C5, C6, C7] = CHAPTERS;
+
+  const stops = ch.map((c, i) => ({ id: CHAPTERS[i]?.key ?? `ch${i}`, label: label(c) })).slice(0, CHAPTERS.length);
+
+  const title = (n: string, text: string, className = '') => (
+    <ScrollTextReveal as="h2" id={`ch-${n}`} text={text} className={`ab-title ${className}`} delay={120} />
+  );
+  const body = (items: string[], start = 1, className = '') => (
+    <div className={`ab-body ${className}`}>
+      {items.map((p, i) => (
+        <p key={i} data-reveal="rise" style={rise(i + start)}>
+          {p}
+        </p>
+      ))}
+    </div>
+  );
+  const photo = (c: AboutChapter | undefined, i: number, ratio: string, sizes: string, contain?: boolean) => {
+    const im = pic(c, i);
+    return im?.src ? (
+      <Media src={im.src} alt={alt(c, i)} ratio={ratio} sizes={sizes} contain={contain} />
+    ) : (
+      <div className="ab-missing" style={{ aspectRatio: ratio }} aria-hidden="true">
+        {blur && <Media src={blur} alt="" sizes="160px" className="ab-missing__blur" />}
+      </div>
+    );
+  };
+  const cap = (c: AboutChapter | undefined, i: number) => (tx(pic(c, i)?.caption) ? <figcaption className="ab-cap">{tx(pic(c, i)?.caption)}</figcaption> : null);
+
+  const craftSpots = [
+    { col: '6 / span 3', row: '1', tcol: '1 / span 3', trow: '2', top: 0 },
+    { col: '10 / span 3', row: '1', tcol: '4 / span 3', trow: '2', top: 9 },
+    { col: '2 / span 5', row: '2', tcol: '1 / span 6', trow: '3', top: 2 },
+    { col: '8 / span 3', row: '2', tcol: '1 / span 3', trow: '4', top: 7 },
+    { col: '5 / span 3', row: '3', tcol: '4 / span 3', trow: '4', top: 3 },
+  ];
 
   return (
-    <div className="about about--story page-enter" data-page-theme="forest">
-      <OrganicHeroTransition
+    <div className="about ab page-enter">
+      <FogDissolveTransition
         hero={
-          <AboutHero
-            image={a?.heroImage ?? null}
-            lines={tx(a?.title).split(/\s+[–—-]\s+|,\s+/).filter(Boolean)}
-            target="intro"
+          <AboutCinematicHero
+            poster={a?.heroImage ?? null}
+            film={films?.hero ?? null}
+            filmMobile={films?.heroMobile ?? null}
+            name="VBAMBOO"
+            slogan={tx(a?.title)}
+            target="origin"
             scrollLabel={d.product.scrollDown}
-            headerOver={false}
+            playLabel={vi ? 'Phát video nền' : 'Play background film'}
+            pauseLabel={vi ? 'Tạm dừng video nền' : 'Pause background film'}
           />
         }
       >
-        <div className="story">
+        <ChapterProgressIndicator stops={stops} label={vi ? 'Các chương' : 'Chapters'} />
+        <ParallaxScope className="story ab-story">
           <JourneyPath />
 
-          {/* 01 — Origin: centred, a lot of air, one short introduction */}
+          {/* 01 — Origin: centred, a lot of air; B behind, bamboo drawn in line, one small photograph */}
           {origin && (
-            <ScrollStorySection index={1} id="intro" label={label(origin)} title={tx(origin.title)} className="story-ch--origin">
-              <div className="container story-ch__intro">
-                {paras(origin).map((p, i) => (
-                  <p key={i} data-reveal="rise" style={rise(i + 2)}>
-                    {p}
-                  </p>
-                ))}
+            <EditorialStoryChapter index={1} cfg={C1} label={label(origin)} title={tx(origin.title)}>
+              <div className="ab-grid container ab-origin">
+                <div className="ab-origin__text">
+                  {title("01", tx(origin.title))}
+                  {body(paras(origin), 2)}
+                </div>
+                <div className="ab-origin__art" data-depth="44">
+                  <BotanicalLineDrawing />
+                </div>
+                <figure className="ab-origin__photo" data-depth="36">
+                  <EditorialImageReveal from="bottom" delay={200}>
+                    {photo(origin, PICKS.origin.shoot, "4 / 5", "(min-width: 1024px) 24vw, 56vw")}
+                  </EditorialImageReveal>
+                  {cap(origin, PICKS.origin.shoot)}
+                </figure>
               </div>
-              {origin.images.length > 0 && <EditorialCollage preset="origin" images={pics(origin)} blur={blur} />}
-            </ScrollStorySection>
+            </EditorialStoryChapter>
           )}
 
-          {/* 02 — Material: asymmetric collage of grove, node, culm, shoots */}
+          {/* 02 — Material: a wide strip, the title set across its lower edge */}
           {material && (
-            <ScrollStorySection index={2} label={label(material)} title={tx(material.title)}>
-              <EditorialCollage
-                preset="material"
-                images={pics(material)}
-                blur={blur}
-                text={paras(material).map((p, i) => (
-                  <p key={i} data-reveal="rise" style={rise(i + 1)}>
-                    {p}
-                  </p>
-                ))}
-              />
-            </ScrollStorySection>
-          )}
-
-          {/* 03 — Philosophy: one statement, centred, with room to breathe */}
-          {philosophy && (
-            <ScrollStorySection index={3} label={label(philosophy)} className="story-ch--philosophy">
-              {tx(philosophy.statement) && (
-                <div className="story-statement container">
-                  <ScrollTextReveal as="p" text={tx(philosophy.statement)} className="story-statement__text" delay={150} />
+            <EditorialStoryChapter index={2} cfg={C2} label={label(material)} title={tx(material.title)}>
+              <div className="ab-grid container ab-material">
+                <figure className="ab-material__strip" data-depth="36">
+                  <EditorialImageReveal from="left">
+                    {films?.material ? (
+                      <div className="ab-material__film">
+                        <LivingBambooVideo src={films.material} poster={pic(material, PICKS.material.strip)?.src ?? null} sizes="70vw" />
+                      </div>
+                    ) : (
+                      photo(material, PICKS.material.strip, '16 / 9', '(min-width: 1024px) 66vw, 100vw')
+                    )}
+                  </EditorialImageReveal>
+                  {cap(material, PICKS.material.strip)}
+                </figure>
+                <div className="ab-material__title">
+                  {title("02", tx(material.title))}
                 </div>
-              )}
-              {(tx(philosophy.title) || paras(philosophy).length > 0) && (
-                <div className="container story-ch__intro story-ch__intro--after">
-                  {tx(philosophy.title) && <ScrollTextReveal as="h2" text={tx(philosophy.title)} className="story-ch__subtitle" />}
-                  {paras(philosophy).map((p, i) => (
-                    <p key={i} data-reveal="rise" style={rise(i + 1)}>
-                      {p}
-                    </p>
-                  ))}
-                </div>
-              )}
-            </ScrollStorySection>
-          )}
-
-          {/* 04 — Craft: hands, joints, finishing */}
-          {craft && (
-            <ScrollStorySection index={4} label={label(craft)} title={tx(craft.title)}>
-              <EditorialCollage
-                preset="craft"
-                images={pics(craft)}
-                blur={blur}
-                text={paras(craft).map((p, i) => (
-                  <p key={i} className="collage__quote" data-reveal="rise" style={rise(i + 1)}>
-                    {p}
-                  </p>
-                ))}
-              />
-            </ScrollStorySection>
-          )}
-
-          {/* 05 — Design: sketch, material, finished piece */}
-          {design && (
-            <ScrollStorySection index={5} label={label(design)} title={tx(design.title)}>
-              <EditorialCollage
-                preset="design"
-                images={pics(design)}
-                blur={blur}
-                text={paras(design).map((p, i) => (
-                  <p key={i} data-reveal="rise" style={rise(i + 1)}>
-                    {p}
-                  </p>
-                ))}
-              />
-            </ScrollStorySection>
-          )}
-
-          {/* 06 — Vision: bamboo in contemporary space, then on to the collections */}
-          {vision && (
-            <ScrollStorySection index={6} label={label(vision)} title={tx(vision.title)} className="story-ch--vision">
-              {visionText[0] && (
-                <div className="container story-ch__intro">
-                  <p className="story-ch__lead" data-reveal="rise" style={rise(2)}>
-                    {visionText[0]}
-                  </p>
-                </div>
-              )}
-              {visionPic && (
-                <ParallaxScope className="story-vision container">
-                  <figure className="story-vision__figure">
-                    <div className="story-vision__float" data-depth="36">
-                      {visionPic.src ? (
-                        <Media src={visionPic.src} alt={tx(visionPic.caption) || tx(vision.title)} ratio="16 / 9" sizes="(min-width: 1440px) 1328px, 100vw" reveal />
-                      ) : (
-                        <MissingTile ratio="16 / 9" blur={blur} />
-                      )}
-                      {tx(visionPic.caption) && <figcaption className="collage__caption">{tx(visionPic.caption)}</figcaption>}
-                    </div>
-                  </figure>
-                </ParallaxScope>
-              )}
-              {visionText.length > 1 && (
-                <div className="container story-ch__intro">
-                  {visionText.slice(1).map((p, i) => (
-                    <p key={i} data-reveal="rise" style={rise(i)}>
-                      {p}
-                    </p>
-                  ))}
-                </div>
-              )}
-              {(a?.principles.length ?? 0) > 0 && (
-                <div className="container story-values" aria-labelledby="values-h">
-                  <h3 id="values-h" className="story-values__title" data-reveal="rise">
-                    {d.common.values}
-                  </h3>
-                  <ol className="story-values__list">
-                    {a!.principles.map((p, i) => (
-                      <li key={i} data-reveal="rise" style={rise(i)}>
-                        <h4>{tx(p.title)}</h4>
-                        <p>{tx(p.text)}</p>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
-              <div className="container story-cta" data-reveal="rise">
-                <Link href={`/${locale}/collections`} className="btn btn--ghost">
-                  {d.home.exploreCollections}
-                </Link>
+                {body(paras(material), 1, "ab-material__body")}
+                <figure className="ab-material__sat ab-material__sat--a" data-depth="52">
+                  <EditorialImageReveal from="bottom" delay={150}>
+                    {photo(material, PICKS.material.nodeA, "1 / 1", "(min-width: 1024px) 18vw, 44vw")}
+                  </EditorialImageReveal>
+                  {cap(material, PICKS.material.nodeA)}
+                </figure>
+                <figure className="ab-material__sat ab-material__sat--b" data-depth="36">
+                  <EditorialImageReveal from="bottom" delay={270}>
+                    {photo(material, PICKS.material.nodeB, "4 / 5", "(min-width: 1024px) 14vw, 44vw")}
+                  </EditorialImageReveal>
+                  {cap(material, PICKS.material.nodeB)}
+                </figure>
               </div>
-            </ScrollStorySection>
+            </EditorialStoryChapter>
           )}
-        </div>
-      </OrganicHeroTransition>
+
+          {/* 03 — Philosophy: a pause. One sentence on moss (or on the misty film), V behind */}
+          {philosophy && (
+            <EditorialStoryChapter index={3} cfg={C3} label={label(philosophy)} title={tx(philosophy.statement) || tx(philosophy.title)}>
+              {films?.philosophy && (
+                <div className="ab-ch__bg" aria-hidden="true">
+                  <LivingBambooVideo src={films.philosophy} poster={a?.heroImage ?? null} sizes="100vw" />
+                </div>
+              )}
+              <div className="ab-phil container">
+                {tx(philosophy.statement) && <ScrollTextReveal as="h2" id="ch-03" text={tx(philosophy.statement)} className="ab-phil__statement" delay={150} />}
+                {(tx(philosophy.title) || paras(philosophy).length > 0) && (
+                  <div className="ab-phil__after">
+                    {tx(philosophy.title) && (
+                      <p className="ab-phil__sub" data-reveal="rise">
+                        {tx(philosophy.title)}
+                      </p>
+                    )}
+                    {body(paras(philosophy), 1)}
+                  </div>
+                )}
+              </div>
+            </EditorialStoryChapter>
+          )}
+
+          {/* 04 — Craft: floating collage in four ratios, C behind; pictures first, words after */}
+          {craft && (
+            <EditorialStoryChapter index={4} cfg={C4} label={label(craft)} title={tx(craft.title)}>
+              <div className="ab-grid container ab-craft">
+                <div className="ab-craft__text" style={{ '--top': 6 } as CSSProperties}>
+                  {title("04", tx(craft.title))}
+                  {paras(craft).map((p, i) => (
+                    <p key={i} className="ab-craft__quote" data-reveal="rise" style={rise(6 + i)}>
+                      {p}
+                    </p>
+                  ))}
+                </div>
+                {PICKS.craft.map((s, k) => {
+                  const spot = craftSpots[k];
+                  return (
+                    <figure
+                      key={k}
+                      className="ab-craft__item"
+                      style={{ '--col': spot.col, '--row': spot.row, '--tcol': spot.tcol, '--trow': spot.trow, '--top': spot.top } as CSSProperties}
+                    >
+                      <div data-depth={k % 2 ? 60 : 36}>
+                        <EditorialImageReveal from="bottom" delay={k * 130}>
+                          {photo(craft, s.i, s.ratio, "(min-width: 1024px) 30vw, 50vw")}
+                        </EditorialImageReveal>
+                        {cap(craft, s.i)}
+                      </div>
+                    </figure>
+                  );
+                })}
+              </div>
+            </EditorialStoryChapter>
+          )}
+
+          {/* 05 — Design: sketch to reality, then the same journey for a second piece */}
+          {design && (
+            <EditorialStoryChapter index={5} cfg={C5} label={label(design)} title={tx(design.title)}>
+              <div className="ab-design__intro container">
+                {title("05", tx(design.title))}
+                {body(paras(design), 1)}
+              </div>
+              <SketchToReality
+                sketch={{ src: pic(design, PICKS.design.sketch)?.src ?? null, alt: alt(design, PICKS.design.sketch), ratio: '3 / 2' }}
+                photo={{ src: pic(design, PICKS.design.photo)?.src ?? null, alt: alt(design, PICKS.design.photo), ratio: '8 / 7' }}
+                steps={vi ? ['Ký họa', 'Hoàn thiện nét', 'Sản phẩm'] : ['Sketch', 'Line complete', 'The piece']}
+              />
+              <div className="ab-grid container ab-design__more">
+                <figure className="ab-design__a" data-depth="40">
+                  <EditorialImageReveal from="left">
+                    {photo(design, PICKS.design.sketch2, "4 / 5", "(min-width: 1024px) 24vw, 50vw", true)}
+                  </EditorialImageReveal>
+                  {cap(design, PICKS.design.sketch2)}
+                </figure>
+                <figure className="ab-design__b" data-depth="56">
+                  <EditorialImageReveal from="bottom" delay={150}>
+                    {photo(design, PICKS.design.photo2, "16 / 9", "(min-width: 1024px) 40vw, 100vw")}
+                  </EditorialImageReveal>
+                  {cap(design, PICKS.design.photo2)}
+                </figure>
+                <figure className="ab-design__c" data-depth="32">
+                  <EditorialImageReveal from="right" delay={280}>
+                    {photo(design, PICKS.design.detail, "4 / 5", "(min-width: 1024px) 20vw, 50vw")}
+                  </EditorialImageReveal>
+                  {cap(design, PICKS.design.detail)}
+                </figure>
+              </div>
+            </EditorialStoryChapter>
+          )}
+
+          {/* 06 — Space: out of the material story into a lived space, full bleed */}
+          {space && (
+            <EditorialStoryChapter index={6} cfg={C6} label={label(space)} title={tx(space.title)} head={false}>
+              <SpaceFrame>
+                <div className="ab-space__media" data-depth="30">
+                  {films?.space ? (
+                    <LivingBambooVideo src={films.space} poster={pic(space, 0)?.src ?? null} sizes="100vw" />
+                  ) : (
+                    pic(space, 0)?.src && <Image src={pic(space, 0)!.src!} alt={alt(space, 0)} fill sizes="100vw" />
+                  )}
+                </div>
+                <div className="ab-space__shade" aria-hidden="true" />
+                <div className="ab-space__cap container">
+                  <span className="ab-ch__mark" data-journey-anchor aria-hidden="true" />
+                  <p className="ab-ch__label" data-reveal="rise">
+                    <span className="ab-ch__num">06</span>
+                    <span aria-hidden="true"> — </span>
+                    {label(space)}
+                  </p>
+                  <h2 id="ch-06" className="ab-space__title" data-reveal="rise" style={rise(1)}>
+                    {tx(space.title)}
+                  </h2>
+                  {paras(space).map((p, i) => (
+                    <p key={i} className="ab-space__text" data-reveal="rise" style={rise(i + 2)}>
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </SpaceFrame>
+            </EditorialStoryChapter>
+          )}
+
+          {/* 07 — Vision: back to ivory, a manifesto and room to breathe */}
+          {vision && (
+            <EditorialStoryChapter index={7} cfg={C7} label={label(vision)} title={tx(vision.title)}>
+              <div className="ab-vision container">
+                {title("07", tx(vision.title), "ab-title--manifesto")}
+                {body(paras(vision), 2)}
+                {(a?.principles.length ?? 0) > 0 && (
+                  <div className="ab-values" aria-labelledby="values-h">
+                    <h3 id="values-h" className="ab-values__title" data-reveal="rise">
+                      {d.common.values}
+                    </h3>
+                    <ol className="ab-values__list">
+                      {a!.principles.map((p, i) => (
+                        <li key={i} data-reveal="rise" style={rise(i)}>
+                          <h4>{tx(p.title)}</h4>
+                          <p>{tx(p.text)}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+                <div className="ab-cta" data-reveal="rise">
+                  <TransitionLink href={`/${locale}/collections`} className="btn btn--ghost">
+                    {d.home.exploreCollections}
+                  </TransitionLink>
+                </div>
+              </div>
+            </EditorialStoryChapter>
+          )}
+        </ParallaxScope>
+      </FogDissolveTransition>
     </div>
   );
 }
