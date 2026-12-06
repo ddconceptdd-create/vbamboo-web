@@ -1,6 +1,3 @@
 # Mỗi dòng là tên 1 thư mục bộ sưu tập, theo thứ tự hiển thị.
-01-sofa
-02-slender-lines
+# BẢN RÚT GỌN: nội dung còn lại nằm trong content-archive/collections/ (khôi phục: bash scripts/restore-full-content.sh)
 03-the-nobility
-04-the-sands
-05-the-light
