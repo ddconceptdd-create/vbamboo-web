@@ -12,6 +12,9 @@
 # ## Giá trị cốt lõi (mỗi dòng: - Tên: nội dung) hiện ở cuối chương Tầm nhìn.
 Title: Cây tre Việt – chất xám người Việt | Vietnamese bamboo, Vietnamese ingenuity
 Photo: hero.jpg
+Video: hero-forest.mp4
+MaterialVideo: material-culms.mp4
+PhilosophyVideo: philosophy-mist.mp4
 ---
 [VI]
 ## Khởi nguồn | Bắt đầu từ một vật liệu quen thuộc

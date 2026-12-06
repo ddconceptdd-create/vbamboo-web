@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Media from '@/components/Media';
 import AboutCinematicHero from '@/components/about/AboutCinematicHero';
 import BotanicalLineDrawing from '@/components/about/BotanicalLineDrawing';
+import BambooValues from '@/components/about/BambooValues';
+import ChapterExit from '@/components/about/ChapterExit';
 import ChapterProgressIndicator from '@/components/about/ChapterProgressIndicator';
 import EditorialImageReveal from '@/components/about/EditorialImageReveal';
 import EditorialStoryChapter from '@/components/about/EditorialStoryChapter';
@@ -110,6 +112,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         }
       >
         <ChapterProgressIndicator stops={stops} label={vi ? 'Các chương' : 'Chapters'} />
+        <ChapterExit />
         <ParallaxScope className="story ab-story">
           <JourneyPath />
 
@@ -175,7 +178,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             <EditorialStoryChapter index={3} cfg={C3} label={label(philosophy)} title={tx(philosophy.statement) || tx(philosophy.title)}>
               {films?.philosophy && (
                 <div className="ab-ch__bg" aria-hidden="true">
-                  <LivingBambooVideo src={films.philosophy} poster={a?.heroImage ?? null} sizes="100vw" />
+                  <LivingBambooVideo src={films.philosophy} poster={null} sizes="100vw" />
                 </div>
               )}
               <div className="ab-phil container">
@@ -301,19 +304,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                 {title("07", tx(vision.title), "ab-title--manifesto")}
                 {body(paras(vision), 2)}
                 {(a?.principles.length ?? 0) > 0 && (
-                  <div className="ab-values" aria-labelledby="values-h">
-                    <h3 id="values-h" className="ab-values__title" data-reveal="rise">
-                      {d.common.values}
-                    </h3>
-                    <ol className="ab-values__list">
-                      {a!.principles.map((p, i) => (
-                        <li key={i} data-reveal="rise" style={rise(i)}>
-                          <h4>{tx(p.title)}</h4>
-                          <p>{tx(p.text)}</p>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
+                  <BambooValues
+                    heading={d.common.values}
+                    items={a!.principles.map((p) => ({ title: tx(p.title), text: tx(p.text) }))}
+                  />
                 )}
                 <div className="ab-cta" data-reveal="rise">
                   <TransitionLink href={`/${locale}/collections`} className="btn btn--ghost">

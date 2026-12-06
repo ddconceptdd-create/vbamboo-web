@@ -27,6 +27,7 @@ export default function BotanicalLineDrawing({ className = '' }: { className?: s
   const idx = () => ({ '--i': n++ } as CSSProperties);
   return (
     <svg className={`ab-botanic ${className}`} viewBox="0 0 300 760" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" data-reveal="draw">
+      <g className="ab-sway">
       {/* main culm: two edges, nodes as bands */}
       <path pathLength={1} style={idx()} d="M132 756 C130 600 134 420 130 120 C129 70 134 30 138 8" />
       <path pathLength={1} style={idx()} d="M150 756 C148 600 152 420 148 120 C147 70 152 30 156 10" />
@@ -48,6 +49,7 @@ export default function BotanicalLineDrawing({ className = '' }: { className?: s
         const [d] = leaf(0, 0, a, s).split('|');
         return <path key={i} pathLength={1} style={idx()} d={d} transform={`translate(${x} ${y}) rotate(${a})`} />;
       })}
+      </g>
     </svg>
   );
 }
