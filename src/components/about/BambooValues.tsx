@@ -1,16 +1,16 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type CSSProperties } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * VBAMBOO's core values grown along a bamboo culm: the stem draws itself with the scroll
- * (two thin edges, scrubbed) and each value sits at a node, alternating left and right.
- * Only the confirmed values are shown. Phones: stem on the left, values on the right.
- * Reduced motion: the stem is simply there.
+ * VBAMBOO's core values laid along a bamboo culm turned on its side: the stem draws itself
+ * left to right with the scroll (two thin edges, scrubbed), and each value hangs from a node.
+ * Desktop: all values in one row. Tablet and phones: the row scrolls sideways, snapping to
+ * each value. Reduced motion: the stem is simply there.
  */
 export default function BambooValues({ heading, items }: { heading: string; items: { title: string; text: string }[] }) {
   const root = useRef<HTMLDivElement>(null);
@@ -19,9 +19,13 @@ export default function BambooValues({ heading, items }: { heading: string; item
     if (!el) return;
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const stem = el.querySelector<HTMLElement>('.ab-culm__stem');
-      if (!stem) return;
-      gsap.fromTo(stem, { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 65%', end: 'bottom 70%', scrub: 1 } });
+      const tubes = gsap.utils.toArray<HTMLElement>('.ab-culm__tube', el);
+      if (!tubes.length) return;
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 70%', scrub: 1 },
+      });
+      tl.fromTo(tubes, { scaleX: 0 }, { scaleX: 1, duration: 1, stagger: 1 });
     });
     return () => mm.revert();
   }, []);
@@ -30,11 +34,13 @@ export default function BambooValues({ heading, items }: { heading: string; item
       <h3 id="values-h" className="ab-values__title" data-reveal="rise">
         {heading}
       </h3>
-      <span className="ab-culm__stem" aria-hidden="true" />
       <ol className="ab-culm__list">
         {items.map((it, i) => (
-          <li key={i} className="ab-culm__item" data-reveal="rise">
-            <span className="ab-culm__node" aria-hidden="true" />
+          <li key={i} className="ab-culm__item" data-reveal="rise" style={{ '--d': `${i * 90}ms` } as CSSProperties}>
+            <span className="ab-culm__rail" aria-hidden="true">
+              <span className="ab-culm__tube" />
+              <span className="ab-culm__node" />
+            </span>
             <span className="ab-culm__num" aria-hidden="true">
               {String(i + 1).padStart(2, '0')}
             </span>

@@ -31,14 +31,6 @@ export const CHAPTERS: ChapterConfig[] = [
 export const PICKS = {
   origin: { shoot: 0 },
   material: { strip: 3, nodeA: 1, nodeB: 4, grove: 0 },
-  // ratios: 4:5, 3:4, 16:9, 1:1, 4:5
-  craft: [
-    { i: 0, ratio: '4 / 5' },
-    { i: 1, ratio: '3 / 4' },
-    { i: 2, ratio: '16 / 9' },
-    { i: 3, ratio: '1 / 1' },
-    { i: 4, ratio: '4 / 5' },
-  ],
   // sketch and finished photo of the same piece (different views: two panels, no morph)
   design: { photo: 0, sketch: 1, detail: 2, sketch2: 3, photo2: 4 },
 } as const;

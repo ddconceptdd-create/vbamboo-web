@@ -698,6 +698,8 @@ export const getAbout = cache(async () => {
     /* Films (optional; drop an .mp4/.webm in content/about and name it in the header):
        Video / VideoMobile = opening; MaterialVideo, PhilosophyVideo, SpaceVideo = chapter backgrounds. */
     films: {
+      origin: fileUrl(doc, field(doc, 'OriginVideo')),
+      originMobile: fileUrl(doc, field(doc, 'OriginVideoMobile')),
       hero: fileUrl(doc, field(doc, 'Video')),
       heroMobile: fileUrl(doc, field(doc, 'VideoMobile')),
       material: fileUrl(doc, field(doc, 'MaterialVideo')),

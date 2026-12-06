@@ -86,12 +86,22 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   };
   const cap = (c: AboutChapter | undefined, i: number) => (tx(pic(c, i)?.caption) ? <figcaption className="ab-cap">{tx(pic(c, i)?.caption)}</figcaption> : null);
 
-  const craftSpots = [
-    { col: '6 / span 3', row: '1', tcol: '1 / span 3', trow: '2', top: 0 },
-    { col: '10 / span 3', row: '1', tcol: '4 / span 3', trow: '2', top: 9 },
-    { col: '2 / span 5', row: '2', tcol: '1 / span 6', trow: '3', top: 2 },
-    { col: '8 / span 3', row: '2', tcol: '1 / span 3', trow: '4', top: 7 },
-    { col: '5 / span 3', row: '3', tcol: '4 / span 3', trow: '4', top: 3 },
+  // A field of memories: x = left edge and w = width (% of the field), y = top in "units" (1 unit = 1% of the width).
+  const MEMORY_H = 150;
+  type Spot = { x: number; y: number; w: number; ratio: string; depth: number; from: 'left' | 'right' | 'bottom' };
+  const craftSpots: Spot[] = [
+    { x: 38, y: 0, w: 21, ratio: '4 / 5', depth: 36, from: 'bottom' }, // weaving
+    { x: 66, y: 8, w: 19, ratio: '3 / 4', depth: 60, from: 'right' }, // hands
+    { x: 2, y: 40, w: 30, ratio: '16 / 9', depth: 30, from: 'left' }, // poles
+    { x: 44, y: 33, w: 17, ratio: '1 / 1', depth: 54, from: 'bottom' }, // finishing
+    { x: 70, y: 43, w: 22, ratio: '4 / 5', depth: 40, from: 'right' }, // portrait
+    { x: 6, y: 66, w: 24, ratio: '3 / 2', depth: 56, from: 'left' }, // fishtrap village
+    { x: 36, y: 57, w: 28, ratio: '3 / 2', depth: 34, from: 'bottom' }, // elder and traps
+    { x: 68, y: 78, w: 24, ratio: '3 / 2', depth: 62, from: 'right' }, // bridge, dusk
+    { x: 34, y: 84, w: 16, ratio: '2 / 3', depth: 44, from: 'bottom' }, // her hands
+    { x: 4, y: 100, w: 24, ratio: '4 / 3', depth: 32, from: 'left' }, // Hanoi workshop
+    { x: 54, y: 106, w: 28, ratio: '3 / 2', depth: 58, from: 'right' }, // evening by the river
+    { x: 18, y: 124, w: 26, ratio: '3 / 2', depth: 38, from: 'bottom' }, // traps in the sun
   ];
 
   return (
@@ -133,6 +143,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   </EditorialImageReveal>
                   {cap(origin, PICKS.origin.shoot)}
                 </figure>
+                {films?.origin && (
+                  <figure className="ab-origin__film" data-depth="30" aria-hidden="true">
+                    <EditorialImageReveal from="right" delay={120}>
+                      <div className="ab-origin__reel">
+                        <LivingBambooVideo src={films.origin} mobileSrc={films.originMobile} poster={null} sizes="60vw" />
+                      </div>
+                    </EditorialImageReveal>
+                  </figure>
+                )}
               </div>
             </EditorialStoryChapter>
           )}
@@ -150,6 +169,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     ) : (
                       photo(material, PICKS.material.strip, '16 / 9', '(min-width: 1024px) 66vw, 100vw')
                     )}
+                    <span className="ab-material__fade" aria-hidden="true" />
                   </EditorialImageReveal>
                   {cap(material, PICKS.material.strip)}
                 </figure>
@@ -200,8 +220,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           {/* 04 — Craft: floating collage in four ratios, C behind; pictures first, words after */}
           {craft && (
             <EditorialStoryChapter index={4} cfg={C4} label={label(craft)} title={tx(craft.title)}>
-              <div className="ab-grid container ab-craft">
-                <div className="ab-craft__text" style={{ '--top': 6 } as CSSProperties}>
+              <div className="container ab-craft">
+                <div className="ab-craft__text">
                   {title("04", tx(craft.title))}
                   {paras(craft).map((p, i) => (
                     <p key={i} className="ab-craft__quote" data-reveal="rise" style={rise(6 + i)}>
@@ -209,23 +229,22 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                     </p>
                   ))}
                 </div>
-                {PICKS.craft.map((s, k) => {
-                  const spot = craftSpots[k];
-                  return (
+                <div className="ab-memory">
+                  {craftSpots.map((spot, k) => (
                     <figure
                       key={k}
-                      className="ab-craft__item"
-                      style={{ '--col': spot.col, '--row': spot.row, '--tcol': spot.tcol, '--trow': spot.trow, '--top': spot.top } as CSSProperties}
+                      className="ab-memory__item"
+                      style={{ '--x': `${spot.x}%`, '--y': `${(spot.y / MEMORY_H) * 100}%`, '--w': `${spot.w}%`, '--mw': `${spot.w * 2}vw` } as CSSProperties}
                     >
-                      <div data-depth={k % 2 ? 60 : 36}>
-                        <EditorialImageReveal from="bottom" delay={k * 130}>
-                          {photo(craft, s.i, s.ratio, "(min-width: 1024px) 30vw, 50vw")}
+                      <div data-depth={spot.depth}>
+                        <EditorialImageReveal from={spot.from} delay={(k % 3) * 120}>
+                          {photo(craft, k, spot.ratio, "(min-width: 1024px) 30vw, 50vw")}
                         </EditorialImageReveal>
-                        {cap(craft, s.i)}
+                        {cap(craft, k)}
                       </div>
                     </figure>
-                  );
-                })}
+                  ))}
+                </div>
               </div>
             </EditorialStoryChapter>
           )}
