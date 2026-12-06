@@ -2,7 +2,7 @@
 # Trang kể chuyện theo 7 chương, theo đúng thứ tự dưới đây (cuộn từ rừng tre vào không gian sống):
 #   01 Khởi nguồn · 02 Vật liệu · 03 Triết lý · 04 Chế tác · 05 Thiết kế · 06 Không gian · 07 Tầm nhìn
 # Video (tuỳ chọn, thả file .mp4/.webm vào thư mục này rồi ghi tên ở đầu file, chỉ dùng video VBAMBOO có quyền khai thác):
-#   Video: hero.mp4 · VideoMobile: hero-mobile.mp4 (video dọc) · MaterialVideo: · PhilosophyVideo: · SpaceVideo:
+#   Video: (mở đầu, bỏ trống = ảnh tĩnh) · OriginVideo: · OriginVideoMobile: (video dọc) · MaterialVideo: · PhilosophyVideo: · SpaceVideo:
 #   Không có video thì trang dùng ảnh tĩnh.
 # Mỗi chương bắt đầu bằng:  ## Tên chương | Tiêu đề
 #   Ảnh: ten-file.jpg | Chú thích tiếng Việt | English caption   (mỗi ảnh một dòng, chú thích có thể bỏ trống)
@@ -11,9 +11,9 @@
 # Ảnh thiếu file vẫn giữ chỗ bằng một ô mờ. Ảnh đầu tiên của mỗi chương là ảnh chính.
 # ## Giá trị cốt lõi (mỗi dòng: - Tên: nội dung) hiện ở cuối chương Tầm nhìn.
 Title: Cây tre Việt – chất xám người Việt | Vietnamese bamboo, Vietnamese ingenuity
-Photo: hero-poster.jpg
-Video: hero-canopy.mp4
-VideoMobile: hero-canopy-mobile.mp4
+Photo: hero.jpg
+OriginVideo: hero-canopy.mp4
+OriginVideoMobile: hero-canopy-mobile.mp4
 MaterialVideo: material-stems.mp4
 PhilosophyVideo: philosophy-canopy.mp4
 ---
@@ -42,6 +42,13 @@ Không chỉ đơn thuần là sản phẩm, mỗi thiết kế là một tuyên
 Ảnh: craft-poles.jpg | Tre nguyên cây |
 Ảnh: chapter-3.jpg | Hoàn thiện |
 Ảnh: quote.jpg | |
+Ảnh: life-fishtrap-village.jpg | Làng nghề đan đó |
+Ảnh: life-elder-traps.jpg | Người thợ già và những chiếc đó |
+Ảnh: life-hoian-bridge.jpg | Cầu tre lúc hoàng hôn |
+Ảnh: life-elder-weaving.jpg | Đôi tay bà |
+Ảnh: life-hanoi-workshop.jpg | Xưởng đan Hà Nội |
+Ảnh: life-bridge-bicycle.jpg | Chiều bên sông |
+Ảnh: life-traps-hanging.jpg | Đó tre phơi nắng |
 Trong nghề mộc thủ công, có những kinh nghiệm chỉ được trao truyền qua năm tháng làm việc bên nhau. VBamboo trân trọng những người thợ đã dành cả đời để hiểu tre, rồi kiên nhẫn truyền lại điều mình biết cho người đến sau.
 
 ## Thiết kế | Từ nguyên liệu thô đến thiết kế Việt
@@ -93,6 +100,13 @@ Photo: chapter-2.jpg | | A craftsman's hands
 Photo: craft-poles.jpg | | Whole bamboo poles
 Photo: chapter-3.jpg | | Finishing
 Photo: quote.jpg | |
+Photo: life-fishtrap-village.jpg | | A weaving village
+Photo: life-elder-traps.jpg | | An elder among fish traps
+Photo: life-hoian-bridge.jpg | | A bamboo bridge at dusk
+Photo: life-elder-weaving.jpg | | Her hands at work
+Photo: life-hanoi-workshop.jpg | | A Hanoi workshop
+Photo: life-bridge-bicycle.jpg | | An evening by the river
+Photo: life-traps-hanging.jpg | | Fish traps in the sun
 In handcrafted woodwork, some knowledge is only passed on through years of working side by side. VBamboo honours the craftsmen who have spent their lives understanding bamboo, and who patiently hand down what they know to those who come after.
 
 ## The Design | From raw material to Vietnamese design
