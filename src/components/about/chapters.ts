@@ -1,5 +1,5 @@
 /**
- * Layout and motion of the seven About chapters. Words, pictures and films come from
+ * Layout and motion of the seven About chapters. The seven background letters spell V-B-A-M-B-O-O, one per chapter. Words, pictures and films come from
  * content/about/info.txt (in this order); this file only says how each chapter is set,
  * so a picture or film can be swapped in the content folder without touching the motion.
  *
@@ -18,13 +18,13 @@ export type ChapterConfig = {
 };
 
 export const CHAPTERS: ChapterConfig[] = [
-  { key: 'origin', tone: 'light', letter: { char: 'B', size: 46, x: '-3vw', y: '2%', depth: 90 } },
-  { key: 'material', tone: 'light' },
-  { key: 'philosophy', tone: 'dark', letter: { char: 'V', size: 50, x: '50%', y: '-6%', depth: 70 } },
-  { key: 'craft', tone: 'light', letter: { char: 'C', size: 44, x: 'calc(100% - 30vw)', y: '6%', depth: 110 } },
-  { key: 'design', tone: 'light', letter: { char: 'D', size: 34, x: '-4vw', y: '8%', depth: 80 } },
-  { key: 'space', tone: 'dark' },
-  { key: 'vision', tone: 'light', letter: { char: 'V', size: 42, x: 'calc(100% - 32vw)', y: '-4%', depth: 100 } },
+  { key: 'origin', tone: 'light', letter: { char: 'V', size: 46, x: '-3vw', y: '2%', depth: 90 } },
+  { key: 'material', tone: 'light', letter: { char: 'B', size: 40, x: 'calc(100% - 36vw)', y: '66%', depth: 70 } },
+  { key: 'philosophy', tone: 'dark', letter: { char: 'A', size: 50, x: '50%', y: '-6%', depth: 70 } },
+  { key: 'craft', tone: 'light', letter: { char: 'M', size: 44, x: 'calc(100% - 30vw)', y: '6%', depth: 110 } },
+  { key: 'design', tone: 'light', letter: { char: 'B', size: 34, x: '-4vw', y: '8%', depth: 80 } },
+  { key: 'space', tone: 'dark', letter: { char: 'O', size: 38, x: 'calc(100% - 34vw)', y: '-1%', depth: 80 } },
+  { key: 'vision', tone: 'light', letter: { char: 'O', size: 42, x: 'calc(100% - 32vw)', y: '-4%', depth: 100 } },
 ];
 
 /** Pictures per role. Indices follow the order of the "Ảnh:" lines in info.txt. */

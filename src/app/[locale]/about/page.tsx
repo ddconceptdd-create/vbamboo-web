@@ -9,6 +9,7 @@ import ChapterExit from '@/components/about/ChapterExit';
 import ChapterProgressIndicator from '@/components/about/ChapterProgressIndicator';
 import EditorialImageReveal from '@/components/about/EditorialImageReveal';
 import EditorialStoryChapter from '@/components/about/EditorialStoryChapter';
+import FocusText from '@/components/about/FocusText';
 import FogDissolveTransition from '@/components/about/FogDissolveTransition';
 import LivingBambooVideo from '@/components/about/LivingBambooVideo';
 import SketchToReality from '@/components/about/SketchToReality';
@@ -69,7 +70,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
     <div className={`ab-body ${className}`}>
       {items.map((p, i) => (
         <p key={i} data-reveal="rise" style={rise(i + start)}>
-          {p}
+          <FocusText text={p} />
         </p>
       ))}
     </div>
@@ -159,36 +160,42 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           {/* 02 — Material: a wide strip, the title set across its lower edge */}
           {material && (
             <EditorialStoryChapter index={2} cfg={C2} label={label(material)} title={tx(material.title)}>
-              <div className="ab-grid container ab-material">
-                <figure className="ab-material__strip" data-depth="36">
+              <div className="ab-material">
+                <figure className="ab-material__strip">
                   <EditorialImageReveal from="left">
                     {films?.material ? (
                       <div className="ab-material__film">
-                        <LivingBambooVideo src={films.material} poster={pic(material, PICKS.material.strip)?.src ?? null} sizes="70vw" />
+                        <LivingBambooVideo src={films.material} poster={pic(material, PICKS.material.strip)?.src ?? null} sizes="100vw" />
                       </div>
                     ) : (
-                      photo(material, PICKS.material.strip, '16 / 9', '(min-width: 1024px) 66vw, 100vw')
+                      pic(material, PICKS.material.strip)?.src && (
+                        <div className="ab-material__film">
+                          <Image src={pic(material, PICKS.material.strip)!.src!} alt={alt(material, PICKS.material.strip)} fill sizes="100vw" />
+                        </div>
+                      )
                     )}
                     <span className="ab-material__fade" aria-hidden="true" />
                   </EditorialImageReveal>
+                  <div className="ab-material__title">
+                    <div className="container">{title("02", tx(material.title))}</div>
+                  </div>
                   {cap(material, PICKS.material.strip)}
                 </figure>
-                <div className="ab-material__title">
-                  {title("02", tx(material.title))}
+                <div className="ab-grid container ab-material__rest">
+                  {body(paras(material), 1, "ab-material__body")}
+                  <figure className="ab-material__sat ab-material__sat--a" data-depth="52">
+                    <EditorialImageReveal from="bottom" delay={150}>
+                      {photo(material, PICKS.material.nodeA, "1 / 1", "(min-width: 1024px) 18vw, 44vw")}
+                    </EditorialImageReveal>
+                    {cap(material, PICKS.material.nodeA)}
+                  </figure>
+                  <figure className="ab-material__sat ab-material__sat--b" data-depth="36">
+                    <EditorialImageReveal from="bottom" delay={270}>
+                      {photo(material, PICKS.material.nodeB, "4 / 5", "(min-width: 1024px) 14vw, 44vw")}
+                    </EditorialImageReveal>
+                    {cap(material, PICKS.material.nodeB)}
+                  </figure>
                 </div>
-                {body(paras(material), 1, "ab-material__body")}
-                <figure className="ab-material__sat ab-material__sat--a" data-depth="52">
-                  <EditorialImageReveal from="bottom" delay={150}>
-                    {photo(material, PICKS.material.nodeA, "1 / 1", "(min-width: 1024px) 18vw, 44vw")}
-                  </EditorialImageReveal>
-                  {cap(material, PICKS.material.nodeA)}
-                </figure>
-                <figure className="ab-material__sat ab-material__sat--b" data-depth="36">
-                  <EditorialImageReveal from="bottom" delay={270}>
-                    {photo(material, PICKS.material.nodeB, "4 / 5", "(min-width: 1024px) 14vw, 44vw")}
-                  </EditorialImageReveal>
-                  {cap(material, PICKS.material.nodeB)}
-                </figure>
               </div>
             </EditorialStoryChapter>
           )}
@@ -234,7 +241,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
                   {title("04", tx(craft.title))}
                   {paras(craft).map((p, i) => (
                     <p key={i} className="ab-craft__quote" data-reveal="rise" style={rise(6 + i)}>
-                      {p}
+                      <FocusText text={p} />
                     </p>
                   ))}
                 </div>
