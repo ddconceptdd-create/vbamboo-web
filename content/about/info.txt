@@ -2,7 +2,7 @@
 # Trang kể chuyện theo 7 chương, theo đúng thứ tự dưới đây (cuộn từ rừng tre vào không gian sống):
 #   01 Khởi nguồn · 02 Vật liệu · 03 Triết lý · 04 Chế tác · 05 Thiết kế · 06 Không gian · 07 Tầm nhìn
 # Video (tuỳ chọn, thả file .mp4/.webm vào thư mục này rồi ghi tên ở đầu file, chỉ dùng video VBAMBOO có quyền khai thác):
-#   Video: (mở đầu, bỏ trống = ảnh tĩnh) · OriginVideo: · OriginVideoMobile: (video dọc) · MaterialVideo: · PhilosophyVideo: · SpaceVideo:
+#   Video: (mở đầu, bỏ trống = ảnh tĩnh) · OriginVideo: · OriginVideoMobile: (video dọc) · MaterialVideo: · PhilosophyVideo: · CraftVideo: · SpaceVideo:
 #   Không có video thì trang dùng ảnh tĩnh.
 # Mỗi chương bắt đầu bằng:  ## Tên chương | Tiêu đề
 #   Ảnh: ten-file.jpg | Chú thích tiếng Việt | English caption   (mỗi ảnh một dòng, chú thích có thể bỏ trống)
@@ -15,7 +15,8 @@ Photo: hero.jpg
 OriginVideo: hero-canopy.mp4
 OriginVideoMobile: hero-canopy-mobile.mp4
 MaterialVideo: material-stems.mp4
-PhilosophyVideo: philosophy-canopy.mp4
+PhilosophyVideo: philosophy-sunrise.mp4
+CraftVideo: craft-angklung.mp4
 ---
 [VI]
 ## Khởi nguồn | Bắt đầu từ một vật liệu quen thuộc

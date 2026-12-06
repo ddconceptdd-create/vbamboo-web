@@ -704,6 +704,7 @@ export const getAbout = cache(async () => {
       heroMobile: fileUrl(doc, field(doc, 'VideoMobile')),
       material: fileUrl(doc, field(doc, 'MaterialVideo')),
       philosophy: fileUrl(doc, field(doc, 'PhilosophyVideo')),
+      craft: fileUrl(doc, field(doc, 'CraftVideo')),
       space: fileUrl(doc, field(doc, 'SpaceVideo')),
     },
     chapters: Array.from({ length: Math.max(vi.length, en.length) }, (_, i): AboutChapter => {
