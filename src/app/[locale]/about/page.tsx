@@ -221,6 +221,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           {craft && (
             <EditorialStoryChapter index={4} cfg={C4} label={label(craft)} title={tx(craft.title)}>
               <div className="container ab-craft">
+                {films?.craft && (
+                  <div className="ab-craft__reel" data-depth="24" aria-hidden="true">
+                    <EditorialImageReveal from="left">
+                      <div className="ab-craft__film">
+                        <LivingBambooVideo src={films.craft} poster={null} sizes="80vw" />
+                      </div>
+                    </EditorialImageReveal>
+                  </div>
+                )}
                 <div className="ab-craft__text">
                   {title("04", tx(craft.title))}
                   {paras(craft).map((p, i) => (

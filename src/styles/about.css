@@ -557,6 +557,17 @@ html[data-splash] .ab-hero * {
   position: relative;
   margin-top: clamp(32px, 4vw, 64px);
 }
+.ab-craft__reel {
+  margin-bottom: clamp(40px, 5vw, 80px);
+}
+.ab-craft__film {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  background: #1c2415;
+}
+.ab-craft__film .lbv__film {
+  object-position: 50% 62%;
+}
 .ab-craft__text {
   position: relative;
   z-index: 2;
