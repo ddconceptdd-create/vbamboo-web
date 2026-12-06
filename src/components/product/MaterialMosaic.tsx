@@ -1,4 +1,5 @@
 import { EdSection } from './Editorial';
+import FallingLeaves from './FallingLeaves';
 import Slot, { type SlotImage } from './Slot';
 
 type Cell = { image: SlotImage; caption: string; blur: string | null; hint: string | null };
@@ -36,6 +37,8 @@ export default function MaterialMosaic({
   );
   return (
     <EdSection id={id} className="ed-materials" labelledBy={`${id}-h`}>
+      {/* in the empty margin left of the mosaic */}
+      <FallingLeaves area={[1, 19]} fill />
       <div className="ed-mosaic">
         {cell(tall, 'ed-mosaic__cell--tall', '1 / 2', 0)}
         {cell(a, '', '1 / 1', 100)}

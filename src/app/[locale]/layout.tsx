@@ -8,6 +8,7 @@ import '@fontsource/cormorant-garamond/400.css';
 import '@/styles/globals.css';
 import '@/styles/site.css';
 import '@/styles/theme-forest.css';
+import '@/styles/theme-night.css';
 import '@/styles/story.css';
 import '@/styles/collections.css';
 import '@/styles/showcase.css';

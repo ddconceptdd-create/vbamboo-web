@@ -24,6 +24,7 @@ import ProductTechnicalSection from './ProductTechnicalSection';
 
 const fmt = (n: number) => n.toLocaleString('en-US').replace(/,/g, ' ');
 const pad = (n: number) => String(n).padStart(2, '0');
+const glassPhoto = (src: string | null | undefined) => (src ? `url("${src}")` : 'none');
 
 /**
  * The one product page layout, shared by every category (chair, sofa, table, lamp, shelf…):
@@ -92,7 +93,8 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
     eyebrow: `${dp.nav.form} · ${pad(i + 1)}`,
     title: f,
   }));
-  const storyPhotos = [p.heroImage, ...studios.map((g) => g.src)].filter((x, i, a): x is string => !!x && a.indexOf(x) === i);
+  // the piece on its own first (the clean cut-out where there is one), so it stands in the dark room
+  const storyPhotos = [p.showcase.cutout ?? p.heroImage, ...studios.map((g) => g.src)].filter((x, i, a): x is string => !!x && a.indexOf(x) === i);
   const storyVisual: StoryVisual = p.turntable
     ? { kind: 'video', src: p.turntable, poster: p.heroImage }
     : p.model
@@ -159,7 +161,19 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
   );
 
   return (
-    <article className="product page-enter" data-zoom-scope>
+    <article
+      className="product page-enter"
+      data-zoom-scope
+      data-page-theme="forest"
+      data-night=""
+      style={
+        {
+          // photographs seen through the glass panels (statement, enquiry)
+          '--glass-a': glassPhoto(rooms[1]?.src ?? heroSrc),
+          '--glass-b': glassPhoto(rooms[rooms.length - 1]?.src ?? heroSrc),
+        } as React.CSSProperties
+      }
+    >
       {/* 1 — Hero: the piece in a curated space */}
       <ProductHero
         key={p.slug}
@@ -259,7 +273,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         viewer={
           <InteractiveProductViewer
             model={p.model ? { src: p.model.src, poster: p.model.poster } : null}
-            fallback={studios[0]?.src ?? p.heroImage}
+            fallback={p.showcase.cutout ?? studios[0]?.src ?? p.heroImage}
             alt={name}
             labels={dp.viewer}
           />
