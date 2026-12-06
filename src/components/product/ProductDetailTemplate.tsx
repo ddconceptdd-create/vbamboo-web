@@ -1,3 +1,4 @@
+import Seam from '@/components/Seam';
 import EnquireButton from '@/components/EnquireButton';
 import ProductConfigurator, { type Option } from '@/components/ProductConfigurator';
 import ProductFinishSelector from '@/components/ProductFinishSelector';
@@ -191,6 +192,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         {enquire('btn p-nav__btn')}
       </ProductSubnav>
 
+      <Seam />
       {/* 2 — Design story, 45 : 55 */}
       <DesignStory
         id="intro"
@@ -206,6 +208,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         ].filter((f) => f.label && f.value)}
       />
 
+      <Seam />
       {/* 3 — Form: the features pass beside the turning piece, ending on its drawing (kept before the photo sections) */}
       <ProductStory
         label={dp.nav.form}
@@ -225,9 +228,11 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         }
       />
 
+      <Seam />
       {/* 4 — Spatial experience */}
       <SpatialGallery id="spaces" eyebrow={name} title={dp.spacesTitle} slots={spaces} enlarge={dp.enlarge} labels={{ prev: dp.prev, next: dp.next }} />
 
+      <Seam />
       {/* 5 — Design statement (only a line VBamboo approved; previews show where it goes) */}
       <DesignStatement
         text={statement || statementDraft}
@@ -247,6 +252,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         enlarge={dp.enlarge}
       />
 
+      <Seam />
       {/* 7 — Size & drawings: orthographic drawings beside the 3D viewer, then the dimension table */}
       <ProductTechnicalSection
         id="size"
@@ -307,6 +313,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         }
       />
 
+      <Seam />
       {/* 8 — Versions: the choice travels to the enquiry */}
       {hasConfigurator && (
         <section id="versions" className="section p-versions" aria-labelledby="versions-h">
@@ -346,6 +353,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         />
       )}
 
+      <Seam />
       {/* 9 — Compact purchase enquiry */}
       <PurchaseInquiry
         id="enquire"

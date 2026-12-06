@@ -24,14 +24,14 @@
    the whole screen, with a node at each corner; the window opens to full bleed,
    then the lines step back. Plays on load (paused under the splash).
    -------------------------------------------------------------------------- */
-.c-hero__open {
+:is(.c-hero__open, .p-hero__open) {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   display: none;
 }
-.js .c-hero__open {
+.js :is(.c-hero__open, .p-hero__open) {
   display: block;
 }
 /* One clock drives the window and its lines, so they never drift apart (clip-path
@@ -73,37 +73,37 @@
   72% { --vb-open: 1; --vb-fade: 1; }
   100% { --vb-draw: 1; --vb-open: 1; --vb-fade: 0; }
 }
-.c-hero__open > i {
+:is(.c-hero__open, .p-hero__open) > i {
   position: absolute;
   inset: 0;
   --rest: calc(1 - var(--vb-open));
   opacity: var(--vb-fade);
 }
-.c-hero__open .ln-t {
+:is(.c-hero__open, .p-hero__open) .ln-t {
   border-top: var(--rule-w) solid var(--rule-node-moss);
   transform-origin: left center;
   transform: translateY(calc(var(--oy) * var(--rest))) scaleX(var(--vb-draw));
 }
-.c-hero__open .ln-b {
+:is(.c-hero__open, .p-hero__open) .ln-b {
   border-bottom: var(--rule-w) solid var(--rule-node-moss);
   transform-origin: left center;
   transform: translateY(calc(var(--oy) * var(--rest) * -1)) scaleX(var(--vb-draw));
 }
-.c-hero__open .ln-l {
+:is(.c-hero__open, .p-hero__open) .ln-l {
   border-left: var(--rule-w) solid var(--rule-node-moss);
   transform-origin: center bottom;
   transform: translateX(calc(var(--ox) * var(--rest))) scaleY(var(--vb-draw));
 }
-.c-hero__open .ln-r {
+:is(.c-hero__open, .p-hero__open) .ln-r {
   border-right: var(--rule-w) solid var(--rule-node-moss);
   transform-origin: center bottom;
   transform: translateX(calc(var(--ox) * var(--rest) * -1)) scaleY(var(--vb-draw));
 }
 /* Nodes: a full-size box moved like the corner it marks; the bar sits on that corner. */
-.c-hero__open .nd {
+:is(.c-hero__open, .p-hero__open) .nd {
   opacity: calc(clamp(0, (var(--vb-draw) - 0.6) * 2.5, 1) * var(--vb-fade));
 }
-.c-hero__open .nd::before {
+:is(.c-hero__open, .p-hero__open) .nd::before {
   content: '';
   position: absolute;
   width: 11px;
@@ -111,14 +111,14 @@
   border-radius: 2px;
   background: var(--gold);
 }
-.c-hero__open .nd-tl { transform: translate(calc(var(--ox) * var(--rest)), calc(var(--oy) * var(--rest))); }
-.c-hero__open .nd-tr { transform: translate(calc(var(--ox) * var(--rest) * -1), calc(var(--oy) * var(--rest))); }
-.c-hero__open .nd-bl { transform: translate(calc(var(--ox) * var(--rest)), calc(var(--oy) * var(--rest) * -1)); }
-.c-hero__open .nd-br { transform: translate(calc(var(--ox) * var(--rest) * -1), calc(var(--oy) * var(--rest) * -1)); }
-.c-hero__open .nd-tl::before { left: -5px; top: -1px; }
-.c-hero__open .nd-tr::before { right: -6px; top: -1px; }
-.c-hero__open .nd-bl::before { left: -5px; bottom: -2px; }
-.c-hero__open .nd-br::before { right: -6px; bottom: -2px; }
+:is(.c-hero__open, .p-hero__open) .nd-tl { transform: translate(calc(var(--ox) * var(--rest)), calc(var(--oy) * var(--rest))); }
+:is(.c-hero__open, .p-hero__open) .nd-tr { transform: translate(calc(var(--ox) * var(--rest) * -1), calc(var(--oy) * var(--rest))); }
+:is(.c-hero__open, .p-hero__open) .nd-bl { transform: translate(calc(var(--ox) * var(--rest)), calc(var(--oy) * var(--rest) * -1)); }
+:is(.c-hero__open, .p-hero__open) .nd-br { transform: translate(calc(var(--ox) * var(--rest) * -1), calc(var(--oy) * var(--rest) * -1)); }
+:is(.c-hero__open, .p-hero__open) .nd-tl::before { left: -5px; top: -1px; }
+:is(.c-hero__open, .p-hero__open) .nd-tr::before { right: -6px; top: -1px; }
+:is(.c-hero__open, .p-hero__open) .nd-bl::before { left: -5px; bottom: -2px; }
+:is(.c-hero__open, .p-hero__open) .nd-br::before { right: -6px; bottom: -2px; }
 
 /* The photograph is the window: held small until it has loaded, then it opens.
    It is requested and painted from the start (no LCP delay), only clipped. */
@@ -199,6 +199,98 @@ html[data-splash].js .c-hero--open.c-hero--go :is(.c-hero__title, .c-hero__piece
 .c-hero .hotspot:hover .hotspot__label::before,
 .c-hero .hotspot:focus-visible .hotspot__label::before {
   transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   1b. Product opening: the same four gold lines and nodes, drawn at a window in
+   the middle, step out to the edges while the photograph settles, then leave.
+   The photograph itself is not clipped (its own opening stays as it was).
+   -------------------------------------------------------------------------- */
+.p-hero {
+  --ox: 38%;
+  --oy: 34%;
+}
+@media (max-width: 699px) {
+  .p-hero {
+    --ox: 28%;
+    --oy: 36%;
+  }
+}
+.p-hero__open {
+  z-index: 1;
+}
+.js .p-hero {
+  animation: vb-open 2400ms var(--open-ease) 150ms both;
+}
+html[data-splash].js .p-hero {
+  animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   1c. Product page seams: between chapters a gold line draws across, from a
+   node on the left, with a short shoot growing down from it. Zero height, so
+   the layout does not move.
+   -------------------------------------------------------------------------- */
+.vb-seam {
+  position: relative;
+  z-index: 3;
+  height: 0;
+  pointer-events: none;
+}
+.vb-seam > i {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: 0;
+  height: var(--rule-w);
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1600ms var(--open-ease) 250ms;
+}
+.vb-seam::before,
+.vb-seam::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  width: 12px;
+  height: var(--node-h);
+  border-radius: 2px;
+  background: var(--gold);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-out);
+}
+.vb-seam::before {
+  left: calc(var(--gutter) - 6px);
+}
+.vb-seam::after {
+  right: calc(var(--gutter) - 6px);
+  transition-delay: 1700ms;
+}
+/* the shoot: a short culm growing down from the left node */
+.vb-seam > i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--rule-w);
+  height: clamp(32px, 5vw, 64px);
+  background: var(--gold);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 900ms var(--ease-out) 1500ms;
+}
+.js .vb-seam.is-ruled > i,
+.js .vb-seam.is-ruled > i::after,
+html:not(.js) .vb-seam > i,
+html:not(.js) .vb-seam > i::after {
+  transform: none;
+}
+.js .vb-seam.is-ruled::before,
+.js .vb-seam.is-ruled::after,
+html:not(.js) .vb-seam::before,
+html:not(.js) .vb-seam::after {
+  opacity: 1;
 }
 
 /* --------------------------------------------------------------------------
@@ -422,7 +514,9 @@ html:not(.js) .project__index-item::before {
 /* -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   .c-hero__open,
-  .js .c-hero__open {
+  .js .c-hero__open,
+  .p-hero__open,
+  .js .p-hero__open {
     display: none;
   }
   .js .c-hero--open,
@@ -442,8 +536,18 @@ html:not(.js) .project__index-item::before {
   .project__brief::before,
   .project__brief::after,
   .project__index-item::before,
-  .site-footer__col::before {
+  .site-footer__col::before,
+  .vb-seam > i,
+  .vb-seam > i::after {
     transform: none !important;
     transition: none !important;
+  }
+  .vb-seam::before,
+  .vb-seam::after {
+    opacity: 1;
+    transition: none !important;
+  }
+  .js .p-hero {
+    animation: none;
   }
 }
