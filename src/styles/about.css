@@ -430,53 +430,71 @@ html[data-splash] .ab-hero * {
 /* -- 02 Material --------------------------------------------------------------- */
 .ab-material {
   margin-top: clamp(24px, 3vw, 48px);
-  row-gap: clamp(28px, 3vw, 44px);
 }
+/* full-bleed film, the title set over it (no panel) */
 .ab-material__strip {
-  grid-column: 1 / span 10;
-  grid-row: 1;
-}
-.ab-material__strip .ab-mask__in {
   position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: #1c2415;
+}
+.ab-material__strip .ab-mask,
+.ab-material__strip .ab-mask__in {
+  position: absolute;
+  inset: 0;
 }
 .ab-material__film {
-  position: relative;
-  aspect-ratio: 16 / 9;
+  position: absolute;
+  inset: 0;
+}
+.ab-material__film img {
+  object-fit: cover;
 }
 .ab-material__fade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(12 20 8 / 0.62), rgb(12 20 8 / 0.18) 48%, transparent 72%);
+  background: linear-gradient(to top, rgb(12 20 8 / 0.66), rgb(12 20 8 / 0.2) 45%, transparent 72%);
   pointer-events: none;
 }
-/* the title sits on the picture itself: no panel, light type with a soft shadow */
 .ab-material__title {
-  position: relative;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(36px, 7vw, 96px);
   z-index: 3;
-  grid-column: 1 / span 8;
-  grid-row: 1;
-  align-self: end;
-  padding: 0 clamp(20px, 3.4vw, 56px) clamp(24px, 3.4vw, 52px);
   color: #fff;
 }
 .ab-material__title .ab-title {
   max-width: 16ch;
+  font-size: clamp(36px, 1.6rem + 3vw, 76px);
   color: #fff;
   text-shadow: 0 2px 28px rgb(0 0 0 / 0.5);
 }
+.ab-material__strip .ab-cap {
+  position: absolute;
+  right: clamp(16px, 3vw, 48px);
+  bottom: 18px;
+  z-index: 3;
+  margin: 0;
+  color: rgb(255 255 255 / 0.75);
+}
+.ab-material__rest {
+  margin-top: clamp(48px, 6vw, 96px);
+  row-gap: 28px;
+}
 .ab-material__body {
   grid-column: 2 / span 5;
-  grid-row: 2;
-  margin-top: clamp(0px, 1vw, 16px);
+  grid-row: 1;
 }
 .ab-material__sat--a {
   grid-column: 9 / span 2;
-  grid-row: 2;
-  margin-top: clamp(-120px, -7vw, -40px);
+  grid-row: 1;
+  margin-top: clamp(-40px, -3vw, 0px);
 }
 .ab-material__sat--b {
   grid-column: 11 / span 2;
-  grid-row: 2;
+  grid-row: 1;
   margin-top: clamp(24px, 5vw, 80px);
 }
 .ab-material__sat--a,
@@ -743,6 +761,7 @@ html[data-splash] .ab-hero * {
 
 /* -- 06 Space ------------------------------------------------------------------ */
 .ab-ch--space {
+  --ab-letter: rgb(74 80 52 / 0.055);
   padding-top: clamp(110px, 13vw, 200px);
   background: var(--ivory);
 }
@@ -958,26 +977,18 @@ html.is-leaving .ab {
   .ab-origin__photo {
     grid-column: 1 / span 5;
   }
-  .ab-material__strip {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-  .ab-material__title {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
   .ab-material__body {
     grid-column: 1 / span 7;
-    grid-row: 2;
+    grid-row: 1;
   }
   .ab-material__sat--a {
     grid-column: 8 / span 3;
-    grid-row: 2;
+    grid-row: 1;
     margin-top: 0;
   }
   .ab-material__sat--b {
     grid-column: 11 / span 2;
-    grid-row: 3;
+    grid-row: 2;
   }
   .ab-craft__text {
     width: auto;
@@ -1043,7 +1054,7 @@ html.is-leaving .ab {
     font-size: clamp(180px, 62vw, 420px);
   }
   .ab-origin,
-  .ab-material,
+  .ab-material__rest,
   .ab-design__more {
     display: block;
   }
@@ -1055,12 +1066,14 @@ html.is-leaving .ab {
     width: 62%;
     margin-top: -64px;
   }
+  .ab-material__strip {
+    height: 84svh;
+  }
   .ab-material__title {
-    margin: clamp(-130px, -30vw, -100px) 0 0;
-    padding: 0 18px 18px;
+    bottom: 40px;
   }
   .ab-material__body {
-    margin-top: 32px;
+    margin-top: 0;
   }
   .ab-material__sat--a,
   .ab-material__sat--b {
@@ -1256,5 +1269,15 @@ html.is-leaving .ab {
   }
   to {
     transform: rotate(1.1deg);
+  }
+}
+
+/* -- Reading focus (FocusText): passed sentences fade, the one in the middle is clear ---- */
+.ft__s {
+  transition: opacity 160ms linear;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft__s {
+    transition: none;
   }
 }
