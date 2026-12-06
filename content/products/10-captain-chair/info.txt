@@ -21,6 +21,8 @@ SeatHeight:
 SizeApproved: no
 Photo: silhouette.webp
 PhotoStyle: cutout
+# Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
+StudioPhoto: studio-01.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-02.jpg
 Images: all
@@ -29,10 +31,13 @@ PriceUSD:
 PriceApproved: no
 # Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
 EditionMaterial: Da | Leather
-Edition: brown | Nâu | Brown | edition-brown.webp | #c7b095
-Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #d2b598
-Edition: black | Đen | Black | edition-black.webp | #cfae8b
+CutoutEdition: brown
+Edition: brown | Nâu | Brown | studio-01.webp | #b08d74
+Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #ad947b
+Edition: black | Đen | Black | edition-black.webp | #ae8b70
 
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Tinh thần ghế đạo diễn, trong hình thức đương đại. | The director's chair, in a contemporary form.
 ---
 [VI]
 CAPTAIN gợi tinh thần của chiếc ghế đạo diễn trong một hình thức đương đại. Khung tre nâu trầm tạo nên dáng chân chữ X rõ nét, kết hợp mặt ngồi, lưng tựa và tay vịn bằng da nâu. Những chi tiết kim loại tông đồng nhấn vào các điểm giao của vật liệu, tạo vẻ thanh lịch có phần cổ điển. Đặt riêng hoặc phối cùng đôn gác chân, CAPTAIN mang đến một góc nghỉ ngơi giàu cá tính.

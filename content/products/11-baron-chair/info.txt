@@ -21,6 +21,8 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
+# Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
+StudioPhoto: studio-01.webp
 CardPhoto: hero.jpg
 GalleryPhoto: studio-01.jpg
 Images: all
@@ -30,10 +32,16 @@ PriceUSD:
 PriceApproved: no
 # Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
 EditionMaterial: Da | Leather
-Edition: black | Đen | Black | edition-black.webp | #e7e1cf
+CutoutEdition: black
+Edition: black | Đen | Black | studio-01.webp | #b28f72
 Edition: brown | Nâu sẫm | Dark brown | edition-brown.webp | #ebddcd
-Edition: cognac | Nâu cognac | Cognac | edition-cognac.webp | #cfc7bd
+Edition: cognac | Nâu cognac | Cognac | edition-cognac.webp | #b7967b
+# Hai màu mới từ bộ ảnh studio 02/12/2026, CHƯA có trong catalogue: xác nhận tên/màu với DD.
+Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #b0947b
+Edition: ivory | Trắng ngà | Ivory | edition-ivory.webp | #ae8f75
 
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một vòng tựa để ánh sáng đi qua. | An arc that lets the light through.
 ---
 [VI]
 Lưng tựa bọc da đen uốn thành vòng cung, nối liền hai tay vịn. Khoảng hở giữa vòng tựa và mặt ngồi cho ánh sáng đi qua, làm nhẹ dáng ghế. Ở bốn chân tre sẫm màu, sắc vàng trầm của đồng thau gợi một nét cổ điển.

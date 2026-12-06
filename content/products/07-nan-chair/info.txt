@@ -27,6 +27,8 @@ Images: all
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Từng nan một, nên một chiếc ghế thoáng. | Strip by strip, an open chair.
 ---
 [VI]
 ## Đặc điểm thiết kế

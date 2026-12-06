@@ -1,6 +1,8 @@
 'use client';
 
 import { createElement, useEffect, useRef, useState, type ReactNode } from 'react';
+import BambooGrove from './product/BambooGrove';
+import FallingLeaves from './product/FallingLeaves';
 
 export type StoryVisual =
   | { kind: 'video'; src: string; poster: string | null }
@@ -233,6 +235,8 @@ export default function ProductStory({ steps, visual, sizeStep, drawing, label, 
       data-at-size={(atSize && !showDims) || undefined}
       data-dims-on={(atSize && showDims) || undefined}
     >
+      <BambooGrove />
+      <FallingLeaves />
       <div className="story__grid container">
         <div className="story__stage" aria-hidden="true">
           <div ref={piece} className="story__piece">

@@ -4270,10 +4270,17 @@ html[data-splash]:has(.p-hero) .site-header__inner {
   gap: 32px;
   padding-block: clamp(48px, 7vw, 104px);
 }
+/* Norm-style text columns: facts on cols 1–3, story on cols 5–10 (≈ 34em measure) */
 @media (min-width: 960px) {
   .project__brief {
-    grid-template-columns: 4fr 8fr;
-    gap: 96px;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+  .project__brief > :first-child {
+    grid-column: 1 / span 3;
+  }
+  .project__brief > :last-child {
+    grid-column: 5 / span 6;
   }
 }
 .project__facts {
@@ -4332,6 +4339,58 @@ html[data-splash]:has(.p-hero) .site-header__inner {
   .project__shot--wide {
     aspect-ratio: 4 / 3;
   }
+}
+/* Image index: every project photo as a small thumbnail, opens the lightbox */
+.project__index {
+  padding-block: var(--section-text) 0;
+}
+.project__index-h {
+  display: block;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.project__index-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 960px) {
+  .project__index-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+.project__index-item {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  cursor: zoom-in;
+}
+.project__index-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--ivory-2);
+}
+.project__index-thumb img {
+  object-fit: cover;
+  transition: opacity 300ms var(--ease);
+}
+.project__index-item:hover .project__index-thumb img {
+  opacity: 0.82;
+}
+.project__index-n {
+  font-size: var(--t-meta-size);
+  letter-spacing: var(--t-meta-track);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 .project__quote {
   padding-block: clamp(56px, 8vw, 120px) 0;

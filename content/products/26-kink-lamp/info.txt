@@ -32,6 +32,8 @@ Drawing: drawing-03.webp | Mặt sau | Rear elevation | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
+# Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
+StatementDraft: Một nét gấp dứt khoát, một ống tre ấm. | One decisive fold, one warm bamboo cylinder.
 ---
 [VI]
 KINK tạo dấu ấn bằng khung kim loại gấp khúc và đầu đèn tre hình trụ. Những nét xiên dứt khoát kết hợp với sắc tre ấm, tạo nên một tổng thể có tính đồ họa rõ rệt. Liên kết bên hông và chân đế thấp được xử lý gọn, để đường nét cùng bề mặt vật liệu trở thành trọng tâm của thiết kế.
