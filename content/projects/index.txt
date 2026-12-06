@@ -1,3 +1,5 @@
 # Mỗi dòng là tên 1 thư mục dự án, theo thứ tự hiển thị.
-# BẢN RÚT GỌN: nội dung còn lại nằm trong content-archive/projects/ (khôi phục: bash scripts/restore-full-content.sh)
+# BẢN RÚT GỌN: phần còn lại nằm trong content-archive/projects/ (khôi phục: bash scripts/restore-full-content.sh)
+01-resort-ven-bien-mau
 02-khach-san-boutique-mau
+03-cafe-mau

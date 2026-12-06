@@ -1,3 +1,12 @@
 # Mỗi dòng là tên 1 thư mục sản phẩm, theo thứ tự hiển thị. Xóa dòng = ẩn sản phẩm khỏi website.
-# BẢN RÚT GỌN: nội dung còn lại nằm trong content-archive/products/ (khôi phục: bash scripts/restore-full-content.sh)
+# BẢN RÚT GỌN: phần còn lại nằm trong content-archive/products/ (khôi phục: bash scripts/restore-full-content.sh)
+01-bosento-sofa
+03-wave-sofa
+05-tabouret-table
+06-tabouret-chair
 08-gentleman-chair
+11-baron-chair
+16-verner-hammock
+19-sandy-chair
+25-a-line-lamp
+26-kink-lamp
