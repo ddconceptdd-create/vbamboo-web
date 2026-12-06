@@ -88,7 +88,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgb(10 18 8 / 0.38) 0%, rgb(10 18 8 / 0.16) 26%, rgb(10 18 8 / 0.2) 70%, rgb(10 18 8 / 0.34) 100%);
+  background: linear-gradient(180deg, rgb(10 18 8 / 0.5) 0%, rgb(10 18 8 / 0.34) 28%, rgb(10 18 8 / 0.36) 68%, rgb(10 18 8 / 0.5) 100%);
 }
 .ab-hero__name {
   position: absolute;
@@ -104,7 +104,7 @@
   letter-spacing: 0.26em;
   text-transform: none;
   color: #fff;
-  text-shadow: 0 1px 18px rgb(0 0 0 / 0.18);
+  text-shadow: 0 1px 22px rgb(0 0 0 / 0.45);
   pointer-events: none;
   animation: ab-rise 1000ms var(--ab-ease) 400ms backwards;
 }
