@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
         />
       )}
 
-      <section id="intro" tabIndex={-1} className="container project__brief">
+      <section id="intro" tabIndex={-1} className="container project__brief" data-rule>
         <div data-reveal>
           {!IS_PRODUCTION && p.sample && <span className="badge-sample">{d.common.sample}</span>}
           <dl className="project__facts">
@@ -121,7 +121,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ locale
       {p.gallery.length > 1 && (
         <section className="container project__index" aria-labelledby="index-h">
           <h2 id="index-h" className="eyebrow project__index-h">{dp.index}</h2>
-          <ol className="project__index-grid">
+          <ol className="project__index-grid" data-rule>
             {p.gallery.map((src, i) => (
               <li key={src}>
                 <button

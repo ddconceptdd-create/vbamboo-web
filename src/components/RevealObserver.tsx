@@ -10,20 +10,23 @@ export default function RevealObserver() {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) {
       document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+      document.querySelectorAll('[data-rule]').forEach((el) => el.classList.add('is-ruled'));
       return;
     }
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            e.target.classList.add('is-in');
+            e.target.classList.add(e.target.hasAttribute('data-rule') ? 'is-ruled' : 'is-in');
             io.unobserve(e.target);
           }
         }
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     );
-    const scan = () => document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => io.observe(el));
+    // [data-rule]: thin "bamboo node" lines (rules.css) that draw once, class is-ruled.
+    const scan = () =>
+      document.querySelectorAll('[data-reveal]:not(.is-in), [data-rule]:not(.is-ruled)').forEach((el) => io.observe(el));
     scan();
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });

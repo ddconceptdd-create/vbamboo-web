@@ -1,0 +1,449 @@
+/* ==========================================================================
+   Đường kẻ "đốt tre" (trial, 2026-12-06)
+   A thin straight line is a bamboo culm; where lines meet sits a short, slightly
+   thicker bar: the node (đốt). One weight, one colour per ground, one node shape.
+   Lines draw once when they enter the screen (grow from the bottom, like a shoot)
+   and never replay. Only transform/opacity animate. Reduced motion: drawn, still.
+   Proposal: docs/design-sync/DE-XUAT-MOTION-DUONG-KE-2026-12-06.md
+   ========================================================================== */
+:root {
+  --rule-w: 1px;
+  --rule: rgb(35 35 31 / 0.16); /* charcoal on ivory */
+  --rule-node: rgb(35 35 31 / 0.55);
+  --rule-moss: rgb(249 202 127 / 0.32); /* bamboo yellow on moss */
+  --rule-node-moss: rgb(249 202 127 / 0.85);
+  --node-w: 9px;
+  --node-h: 3px;
+  --rule-dur: 900ms;
+  --open-ease: cubic-bezier(0.65, 0, 0.25, 1); /* slow start and settle, per keyframe step */
+}
+
+/* --------------------------------------------------------------------------
+   1. Collection opening: "the frame opens"
+   The photograph starts as a small window held by four lines that run across
+   the whole screen, with a node at each corner; the window opens to full bleed,
+   then the lines step back. Plays on load (paused under the splash).
+   -------------------------------------------------------------------------- */
+.c-hero__open {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  display: none;
+}
+.js .c-hero__open {
+  display: block;
+}
+/* One clock drives the window and its lines, so they never drift apart (clip-path
+   and transform can run on different threads): three registered numbers,
+   --vb-draw (lines grow in), --vb-open (window opens), --vb-fade (lines step back). */
+@property --vb-draw {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --vb-open {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+@property --vb-fade {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1;
+}
+.c-hero--open {
+  --ox: 41%;
+  --oy: 36%;
+}
+@media (max-width: 699px) {
+  .c-hero--open {
+    --ox: 30%;
+    --oy: 38%;
+  }
+}
+.js .c-hero--open.c-hero--go {
+  animation: vb-open 2400ms var(--open-ease) 100ms both;
+}
+/* 0–18%: lines grow in at the window · 22–72%: window opens · 72–100%: lines step back */
+@keyframes vb-open {
+  0% { --vb-draw: 0; --vb-open: 0; --vb-fade: 1; }
+  18% { --vb-draw: 1; }
+  22% { --vb-open: 0; }
+  72% { --vb-open: 1; --vb-fade: 1; }
+  100% { --vb-draw: 1; --vb-open: 1; --vb-fade: 0; }
+}
+.c-hero__open > i {
+  position: absolute;
+  inset: 0;
+  --rest: calc(1 - var(--vb-open));
+  opacity: var(--vb-fade);
+}
+.c-hero__open .ln-t {
+  border-top: var(--rule-w) solid var(--rule-node-moss);
+  transform-origin: left center;
+  transform: translateY(calc(var(--oy) * var(--rest))) scaleX(var(--vb-draw));
+}
+.c-hero__open .ln-b {
+  border-bottom: var(--rule-w) solid var(--rule-node-moss);
+  transform-origin: left center;
+  transform: translateY(calc(var(--oy) * var(--rest) * -1)) scaleX(var(--vb-draw));
+}
+.c-hero__open .ln-l {
+  border-left: var(--rule-w) solid var(--rule-node-moss);
+  transform-origin: center bottom;
+  transform: translateX(calc(var(--ox) * var(--rest))) scaleY(var(--vb-draw));
+}
+.c-hero__open .ln-r {
+  border-right: var(--rule-w) solid var(--rule-node-moss);
+  transform-origin: center bottom;
+  transform: translateX(calc(var(--ox) * var(--rest) * -1)) scaleY(var(--vb-draw));
+}
+/* Nodes: a full-size box moved like the corner it marks; the bar sits on that corner. */
+.c-hero__open .nd {
+  opacity: calc(clamp(0, (var(--vb-draw) - 0.6) * 2.5, 1) * var(--vb-fade));
+}
+.c-hero__open .nd::before {
+  content: '';
+  position: absolute;
+  width: 11px;
+  height: var(--node-h);
+  border-radius: 2px;
+  background: var(--gold);
+}
+.c-hero__open .nd-tl { transform: translate(calc(var(--ox) * var(--rest)), calc(var(--oy) * var(--rest))); }
+.c-hero__open .nd-tr { transform: translate(calc(var(--ox) * var(--rest) * -1), calc(var(--oy) * var(--rest))); }
+.c-hero__open .nd-bl { transform: translate(calc(var(--ox) * var(--rest)), calc(var(--oy) * var(--rest) * -1)); }
+.c-hero__open .nd-br { transform: translate(calc(var(--ox) * var(--rest) * -1), calc(var(--oy) * var(--rest) * -1)); }
+.c-hero__open .nd-tl::before { left: -5px; top: -1px; }
+.c-hero__open .nd-tr::before { right: -6px; top: -1px; }
+.c-hero__open .nd-bl::before { left: -5px; bottom: -2px; }
+.c-hero__open .nd-br::before { right: -6px; bottom: -2px; }
+
+/* The photograph is the window: held small until it has loaded, then it opens.
+   It is requested and painted from the start (no LCP delay), only clipped. */
+.js .c-hero--open .c-hero__media {
+  clip-path: inset(calc(var(--oy) * (1 - var(--vb-open))) calc(var(--ox) * (1 - var(--vb-open))));
+}
+/* Once open, drop the clip entirely. */
+.js .c-hero--open.is-open .c-hero__media {
+  clip-path: none;
+}
+.js .c-hero--open.is-open .c-hero__open {
+  display: none;
+}
+
+/* Name, list and markers arrive once the frame is open. */
+.js .c-hero--open :is(.c-hero__title, .c-hero__pieces, .hotspot) {
+  opacity: 0;
+}
+.js .c-hero--open.c-hero--go :is(.c-hero__title, .c-hero__pieces, .hotspot) {
+  animation: open-after 700ms var(--ease-out) 1700ms both;
+}
+@keyframes open-after {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Wait while the splash is on screen. */
+html[data-splash].js .c-hero--open.c-hero--go,
+html[data-splash].js .c-hero--open.c-hero--go :is(.c-hero__title, .c-hero__pieces, .hotspot) {
+  animation-play-state: paused;
+}
+
+/* Markers become nodes: a short gold bar on a thin culm, joined to the label by a line. */
+.c-hero .hotspot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 40px;
+  margin: -20px 0 0 -0.5px;
+  background: rgb(249 202 127 / 0.75);
+  box-shadow: 0 0 6px rgb(0 0 0 / 0.25);
+}
+.c-hero .hotspot__dot {
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 6px;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 3px rgb(249 202 127 / 0.25),
+    0 2px 8px rgb(0 0 0 / 0.3);
+}
+.c-hero .hotspot::before {
+  width: 24px;
+  height: 6px;
+  border-radius: 3px;
+}
+.c-hero .hotspot:hover .hotspot__dot,
+.c-hero .hotspot:focus-visible .hotspot__dot {
+  transform: scaleX(1.3);
+}
+.c-hero .hotspot__label {
+  left: 52px;
+}
+.c-hero .hotspot__label::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 22px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease-out);
+}
+.c-hero .hotspot:hover .hotspot__label::before,
+.c-hero .hotspot:focus-visible .hotspot__label::before {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Product grid: culms in the gutters, a node where row and column meet
+   -------------------------------------------------------------------------- */
+.product-grid > .product-card::after {
+  /* row line, in the middle of the row gap, under the whole card + gap */
+  content: '';
+  position: absolute;
+  left: 0;
+  right: -6px;
+  bottom: calc(var(--row-gap, 20px) / -2);
+  height: var(--rule-w);
+  background: var(--rule);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--rule-dur) var(--ease-out);
+  transition-delay: calc(var(--d, 0ms) + 200ms);
+  pointer-events: none;
+}
+.product-grid {
+  --row-gap: 20px;
+}
+@media (min-width: 768px) {
+  .product-grid {
+    --row-gap: 24px;
+  }
+  .product-grid > .product-card::before {
+    /* column line + node at its foot, in the middle of the column gap */
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -7px;
+    width: var(--node-w);
+    height: calc(100% + var(--row-gap) / 2 + 1px);
+    background:
+      linear-gradient(var(--rule-node), var(--rule-node)) center bottom / var(--node-w) var(--node-h) no-repeat,
+      linear-gradient(var(--rule), var(--rule)) center top / var(--rule-w) 100% no-repeat;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform var(--rule-dur) var(--ease-out);
+    transition-delay: calc(var(--d, 0ms) + 120ms);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .product-grid > .product-card:nth-child(3n)::before {
+    display: none;
+  }
+  .product-grid > .product-card:nth-child(3n)::after {
+    right: 0;
+  }
+}
+@media (min-width: 1200px) {
+  .product-grid > .product-card:nth-child(4n)::before {
+    display: none;
+  }
+  .product-grid > .product-card:nth-child(4n)::after {
+    right: 0;
+  }
+}
+@media (max-width: 767px) {
+  .product-grid > .product-card:nth-child(2n)::after {
+    right: 0;
+  }
+}
+.js .product-grid > .product-card.is-in::after,
+.js .product-grid > .product-card.is-in::before,
+html:not(.js) .product-grid > .product-card::after,
+html:not(.js) .product-grid > .product-card::before {
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Project page
+   -------------------------------------------------------------------------- */
+/* One culm between the facts and the story (desktop), a rule with nodes on top. */
+.project__brief {
+  position: relative;
+}
+.project__brief::before {
+  content: '';
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  top: calc(clamp(48px, 7vw, 104px) / 2);
+  height: var(--node-h);
+  background:
+    linear-gradient(var(--rule-node), var(--rule-node)) left center / var(--node-w) var(--node-h) no-repeat,
+    linear-gradient(var(--rule-node), var(--rule-node)) right center / var(--node-w) var(--node-h) no-repeat,
+    linear-gradient(var(--rule), var(--rule)) left center / 100% var(--rule-w) no-repeat;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1200ms var(--ease-out);
+}
+@media (min-width: 960px) {
+  .project__brief::after {
+    content: '';
+    position: absolute;
+    /* column 4 of 12, centred in its cell */
+    left: calc(var(--gutter) + (100% - 2 * var(--gutter) + 24px) * 3.5 / 12 - 12px);
+    top: clamp(48px, 7vw, 104px);
+    bottom: clamp(48px, 7vw, 104px);
+    width: var(--node-w);
+    margin-left: calc(var(--node-w) / -2);
+    background:
+      linear-gradient(var(--rule-node), var(--rule-node)) center top / var(--node-w) var(--node-h) no-repeat,
+      linear-gradient(var(--rule-node), var(--rule-node)) center bottom / var(--node-w) var(--node-h) no-repeat,
+      linear-gradient(var(--rule), var(--rule)) center / var(--rule-w) 100% no-repeat;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 1400ms var(--ease-out) 200ms;
+  }
+}
+.js .project__brief.is-ruled::before,
+.js .project__brief.is-ruled::after,
+html:not(.js) .project__brief::before,
+html:not(.js) .project__brief::after {
+  transform: none;
+}
+
+/* Photo index: a rule over each frame with a node at its start, drawn one after another. */
+.project__index-item {
+  position: relative;
+  padding-top: 12px;
+}
+.project__index-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: -8px;
+  top: 0;
+  height: var(--node-h);
+  background:
+    linear-gradient(var(--rule-node), var(--rule-node)) left center / var(--node-w) var(--node-h) no-repeat,
+    linear-gradient(var(--rule), var(--rule)) left center / 100% var(--rule-w) no-repeat;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 700ms var(--ease-out);
+}
+.project__index-grid > li:last-child .project__index-item::before {
+  right: 0;
+}
+.project__index-grid > li:nth-child(1) .project__index-item::before { transition-delay: 0ms; }
+.project__index-grid > li:nth-child(2) .project__index-item::before { transition-delay: 90ms; }
+.project__index-grid > li:nth-child(3) .project__index-item::before { transition-delay: 180ms; }
+.project__index-grid > li:nth-child(4) .project__index-item::before { transition-delay: 270ms; }
+.project__index-grid > li:nth-child(5) .project__index-item::before { transition-delay: 360ms; }
+.project__index-grid > li:nth-child(n + 6) .project__index-item::before { transition-delay: 450ms; }
+.js .project__index-grid.is-ruled .project__index-item::before,
+html:not(.js) .project__index-item::before {
+  transform: none;
+}
+.project__index-item:hover::before {
+  background:
+    linear-gradient(var(--ink), var(--ink)) left center / var(--node-w) var(--node-h) no-repeat,
+    linear-gradient(var(--rule-node), var(--rule-node)) left center / 100% var(--rule-w) no-repeat;
+}
+
+/* --------------------------------------------------------------------------
+   4. Footer (moss): gold culms between the columns, a node at each top
+   -------------------------------------------------------------------------- */
+.site-footer__grid {
+  position: relative;
+}
+@media (min-width: 1024px) {
+  .site-footer__col {
+    position: relative;
+  }
+  .site-footer__col::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 2px;
+    bottom: -4px;
+    width: var(--node-w);
+    margin-left: calc(var(--node-w) / -2);
+    background:
+      linear-gradient(var(--rule-node-moss), var(--rule-node-moss)) center top / var(--node-w) var(--node-h) no-repeat,
+      linear-gradient(var(--rule-moss), var(--rule-moss)) center / var(--rule-w) 100% no-repeat;
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 1100ms var(--ease-out);
+  }
+  .site-footer__col:nth-of-type(2)::before { transition-delay: 120ms; }
+  .site-footer__col:nth-of-type(3)::before { transition-delay: 240ms; }
+  .js .site-footer__grid.is-ruled .site-footer__col::before,
+  html:not(.js) .site-footer__col::before {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Product page: the gallery progress line gets nodes at both ends
+   -------------------------------------------------------------------------- */
+.hslider__progress {
+  position: relative;
+  overflow: visible;
+}
+.hslider__progress > span {
+  overflow: hidden;
+}
+.hslider__progress::before,
+.hslider__progress::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--node-h) / -2 + 0.5px);
+  width: var(--node-w);
+  height: var(--node-h);
+  border-radius: 1px;
+  background: var(--rule-node);
+}
+.hslider__progress::before {
+  left: 0;
+}
+.hslider__progress::after {
+  right: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .c-hero__open,
+  .js .c-hero__open {
+    display: none;
+  }
+  .js .c-hero--open,
+  .js .c-hero--open.c-hero--go {
+    animation: none;
+  }
+  .js .c-hero--open .c-hero__media {
+    clip-path: none;
+  }
+  .js .c-hero--open :is(.c-hero__title, .c-hero__pieces, .hotspot),
+  .js .c-hero--open.c-hero--go :is(.c-hero__title, .c-hero__pieces, .hotspot) {
+    animation: none;
+    opacity: 1;
+  }
+  .product-grid > .product-card::after,
+  .product-grid > .product-card::before,
+  .project__brief::before,
+  .project__brief::after,
+  .project__index-item::before,
+  .site-footer__col::before {
+    transform: none !important;
+    transition: none !important;
+  }
+}
