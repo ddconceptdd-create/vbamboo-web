@@ -21,6 +21,8 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
+# Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
+StudioPhoto: studio-01.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-01.jpg
 Images: all

@@ -21,7 +21,9 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.jpg
 PhotoStyle: cutout
-# Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
+# Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung, dùng cho thẻ sản phẩm.
+StudioPhoto: studio-01.webp
+# Bản tách nền tự động (tạm), vẫn dùng cho khu trưng bày đầu trang.
 CardCutout: silhouette-cut.webp
 CardPhoto: 
 Images: all
@@ -31,9 +33,12 @@ PriceApproved: no
 # Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
 EditionMaterial: Da | Leather
 CutoutEdition: brown
-Edition: brown | Nâu | Brown | edition-brown.webp | #c8ae91
-Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #d4b08a
-Edition: black | Đen | Black | edition-black.webp | #d2ae87
+Edition: brown | Nâu | Brown | studio-01.webp | #b1967b
+Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #b0967e
+Edition: black | Đen | Black | edition-black.webp | #ae9279
+# Mô hình 3D (CH-015, DD gửi 02/12/2026): da cognac, tre màu óc chó, đồng; đúng 430 x 430 x 410 mm. Đã nén Draco + WebP (6,6 MB -> 0,54 MB).
+Model: model-voyager.glb
+ModelPoster: studio-01.webp
 
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Chân chữ X, tinh thần của những chuyến đi. | Crossed legs, the spirit of the journey.

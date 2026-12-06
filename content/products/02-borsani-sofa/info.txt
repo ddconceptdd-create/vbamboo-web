@@ -23,6 +23,8 @@ Photo: silhouette.jpg
 PhotoStyle: cutout
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
+# Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
+StudioPhoto: studio-01.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-03.jpg
 Images: all
@@ -31,7 +33,7 @@ PriceUSD:
 PriceApproved: no
 # Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
 CutoutEdition: ivory
-Edition: ivory | Trắng ngà | Ivory | edition-ivory.webp | #e9cca9
+Edition: ivory | Trắng ngà | Ivory | studio-01.webp | #cab092
 Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #735c3d
 
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:

@@ -1,0 +1,418 @@
+/* ==========================================================================
+   VBamboo — typography roles
+   Loaded last, so it is the single place that decides font family, size,
+   line-height, tracking, weight and case. It never sets colour, layout or
+   alignment (except: no justified text). Tokens live in globals.css.
+   Remove the import in layout.tsx to return to the previous typography.
+   ========================================================================== */
+
+/* ---------- hero: Latin names over an opening photo ---------- */
+.hero__title,
+.hero__title-2026,
+.p-hero__l2,
+.c-hero__name,
+.cx__name,
+.cine-title__text,
+.a-hero__title {
+  font-family: var(--serif);
+  font-size: var(--t-hero-size);
+  line-height: var(--t-hero-lh);
+  letter-spacing: var(--t-hero-track);
+  word-spacing: var(--t-caps-word);
+  font-weight: var(--t-hero-weight);
+  text-transform: uppercase;
+}
+
+/* ---------- statement: one large serif line per page ---------- */
+.home-lede,
+.intro__title,
+.ed-statement__text p,
+.story-statement__text,
+.project__quote blockquote {
+  font-family: var(--serif);
+  font-size: var(--t-statement-size);
+  line-height: var(--t-statement-lh);
+  letter-spacing: -0.005em;
+  font-weight: var(--t-statement-weight);
+  text-transform: none;
+  text-wrap: balance;
+}
+
+/* ---------- title: serif heading, sentence case ---------- */
+.section-head__title,
+.ed-title,
+.ed-title--lg,
+.ed-mosaic__dark p,
+.story__title,
+.story__title[data-long],
+.story-ch__title,
+.story-ch__subtitle,
+.collection-title__lede,
+.project-card__name,
+.store__name,
+.desk__title,
+.enquire__price,
+.dims__headline {
+  font-family: var(--serif);
+  font-size: var(--t-title-size);
+  line-height: var(--t-title-lh);
+  letter-spacing: 0;
+  font-weight: var(--t-title-weight);
+  text-transform: none;
+}
+.dims__headline {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ---------- page: page title without a photo (serif caps) ---------- */
+.page-head__title,
+.cat-head__title {
+  font-family: var(--serif);
+  font-size: var(--t-page-size);
+  line-height: var(--t-page-lh);
+  letter-spacing: var(--t-page-track);
+  word-spacing: var(--t-caps-word);
+  font-weight: var(--t-page-weight);
+  text-transform: uppercase;
+}
+
+/* ---------- section: section label (sans caps) ---------- */
+.eyebrow,
+.ed .eyebrow,
+.hero__eyebrow,
+.cx__eyebrow,
+.story-ch__label,
+.story-values__title {
+  font-family: var(--sans);
+  font-size: var(--t-section-size);
+  line-height: var(--t-section-lh);
+  letter-spacing: var(--t-section-track);
+  word-spacing: var(--t-caps-word);
+  font-weight: var(--t-section-weight);
+  text-transform: uppercase;
+}
+
+/* ---------- card: names in grids (serif caps) ---------- */
+.product-card__title,
+.cine-card__name,
+.cx__card-name,
+.finish[data-active] .finish__name {
+  font-family: var(--serif);
+  font-size: var(--t-card-size);
+  line-height: var(--t-card-lh);
+  letter-spacing: var(--t-card-track);
+  word-spacing: 0.12em;
+  font-weight: var(--t-card-weight);
+  text-transform: uppercase;
+}
+
+/* ---------- lead: story paragraphs (serif) ---------- */
+.lead,
+.hero__tagline,
+.c-hero__tagline,
+.cine-panel__tagline,
+.collection-title__intro,
+.ed-lead,
+.story-ch__intro,
+.story-ch__lead,
+.collage__quote,
+blockquote.textures__story {
+  font-family: var(--serif);
+  font-size: var(--t-lead-size);
+  line-height: var(--t-lead-lh);
+  letter-spacing: 0;
+  font-weight: var(--t-lead-weight);
+  text-transform: none;
+}
+.ed-lead,
+.story-ch__lead,
+.collection-title__intro,
+.cine-panel__tagline {
+  max-width: var(--t-lead-measure);
+}
+.story-values__list h4 {
+  font-family: var(--serif);
+  font-size: var(--t-lead-size);
+  line-height: 1.35;
+  font-weight: var(--t-card-weight);
+  letter-spacing: 0;
+}
+
+/* ---------- body: descriptive text (sans) ---------- */
+.intro__text,
+.prose,
+.cx__tagline,
+.cine-panel__intro,
+.cat-about,
+.ed-text,
+.ed-inquiry__version,
+.collage__text,
+.story-values__list p,
+.project-card__intro,
+.drawing-request p,
+.configurator__version-name,
+.swatches__current,
+.search-dialog__title {
+  font-family: var(--sans);
+  font-size: var(--t-body-size);
+  line-height: var(--t-body-lh);
+  letter-spacing: 0;
+  font-weight: var(--t-body-weight);
+  text-transform: none;
+}
+.ed-text,
+.cat-about,
+.prose,
+.project-card__intro {
+  max-width: var(--t-body-measure);
+}
+
+/* ---------- spec: specifications and numbers (sans, tabular) ---------- */
+.ed-facts > div,
+.ed-mosaic__text .ed-facts > div,
+.tech__facts,
+.project__facts div,
+.finish__detail,
+.radio,
+.check,
+.chip-radio span,
+.dim-table td {
+  font-family: var(--sans);
+  font-size: var(--t-spec-size);
+  line-height: var(--t-spec-lh);
+  letter-spacing: 0;
+  font-weight: var(--t-spec-weight);
+  font-variant-numeric: tabular-nums;
+}
+/* Dimensions are the number distributors look for first: one step larger. */
+.dim-table td {
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- meta: category | collection | year (sans caps) ---------- */
+.product-card__eyebrow,
+.project-card__kicker,
+.p-hero__l1,
+.p-hero__l3,
+.cx__pieces,
+.cx__card-num,
+.cx__card-count,
+.cine-index__count,
+.cine-panel__index,
+.cine-card__type,
+.cine-gallery__bar,
+.cat-head__crumbs,
+.story__count,
+.steps__n {
+  font-family: var(--sans);
+  font-size: var(--t-meta-size);
+  line-height: var(--t-meta-lh);
+  letter-spacing: var(--t-meta-track);
+  word-spacing: var(--t-caps-word);
+  font-weight: var(--t-meta-weight);
+  text-transform: uppercase;
+}
+/* Over a hero photo the collection and designer lines need a little more weight. */
+.p-hero__l1,
+.p-hero__l3 {
+  font-weight: 500;
+  letter-spacing: 0.24em;
+}
+
+/* ---------- label: field and spec labels (sans caps) ---------- */
+.badge-sample,
+.ph-tag,
+.search-dialog__kind,
+.ed-caption,
+.ed-inquiry__version span,
+.ortho__caption,
+.dim-table th,
+.dim-table td::before,
+.tech__facts dt,
+.store__details dt,
+.store__city,
+.materials dt,
+.drawing figcaption,
+.finish__tag,
+.finish__name,
+.hotspot__name,
+.c-hero__piece-name,
+.view-switch button,
+.cat-tabs button,
+.cat-view button,
+.p-nav__name,
+.site-footer__col .eyebrow,
+.project__quote footer {
+  font-family: var(--sans);
+  font-size: var(--t-label-size);
+  line-height: var(--t-label-lh);
+  letter-spacing: var(--t-label-track);
+  word-spacing: var(--t-caps-word);
+  font-weight: var(--t-label-weight);
+  text-transform: uppercase;
+}
+
+/* ---------- caption: image captions, hints, small sentence text (sans) ---------- */
+.workshop__fig figcaption,
+.textures__fig figcaption,
+.collage__caption,
+.ed-missing,
+.slot__hint,
+.viewer__hint,
+.model__hint,
+.zoombox__caption,
+.zoombox__hint,
+.zoombox__count,
+.product-card__desc,
+.project-card__pieces,
+.hotspot__type,
+.c-hero__piece-cta,
+.cine-panel__more,
+.cine-panel__count,
+.cat-nav__label,
+.cat-bar,
+.cat-select select,
+.finishes__chip-name,
+.swatch__name,
+.swatches__detail,
+.configurator__missing,
+.downloads__kind,
+.drawings__note,
+.store__appt,
+.field__hint,
+.field__error,
+.form-error,
+.quote__remove,
+.search-dialog__sub,
+.chip,
+.site-footer,
+.site-footer__brand p {
+  font-family: var(--sans);
+  font-size: var(--t-caption-size);
+  line-height: var(--t-caption-lh);
+  letter-spacing: var(--t-caption-track);
+  font-weight: var(--t-caption-weight);
+  text-transform: none;
+}
+/* Copyright line: smallest allowed size, no caps. */
+.site-footer__base {
+  font-size: var(--t-meta-size);
+  letter-spacing: 0.04em;
+}
+
+/* Form labels stay in sentence case: Vietnamese labels can be long. */
+.field__label {
+  font-family: var(--sans);
+  font-size: var(--t-caption-size);
+  line-height: var(--t-caption-lh);
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  text-transform: none;
+}
+.field input:not([type='radio'], [type='checkbox']),
+.field select,
+.field textarea {
+  font-size: var(--t-input-size);
+}
+
+/* ---------- nav ---------- */
+.site-nav a,
+.site-nav button,
+.lang-switch,
+.site-header .lang-switch,
+.p-nav__links a,
+.cine-back {
+  font-family: var(--sans);
+  font-size: var(--t-nav-size);
+  line-height: var(--t-nav-lh);
+  letter-spacing: var(--t-nav-track);
+  word-spacing: var(--t-caps-word);
+  font-weight: var(--t-nav-weight);
+  text-transform: uppercase;
+}
+.mobile-menu a,
+.mobile-menu button {
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* ---------- buttons and text links ---------- */
+.btn,
+.link-line,
+.p-nav__btn,
+.cx__cta,
+.cine-cta__btn,
+.finish__choose,
+.drawing-request__btn {
+  font-family: var(--sans);
+  font-size: var(--t-button-size);
+  letter-spacing: var(--t-button-track);
+  word-spacing: var(--t-caps-word);
+  font-weight: var(--t-button-weight);
+  text-transform: uppercase;
+}
+
+/* ---------- generic caps helper ---------- */
+.caps {
+  letter-spacing: var(--t-meta-track);
+  word-spacing: var(--t-caps-word);
+  line-height: 1.5;
+}
+
+/* No justified text anywhere: Vietnamese cannot be hyphenated on the web, so
+   justify opens rivers of space. (Checked 02/12/2026: no rule uses it.) */
+
+/* ==========================================================================
+   Forest theme (moss green): thin type on dark glows and looks thinner,
+   so every serif/sans role goes up one weight and captions stay >= 12px.
+   ========================================================================== */
+[data-page-theme='forest'],
+[data-theme='forest'] {
+  --t-body-weight: 400;
+  --t-lead-weight: 500;
+  --t-statement-weight: 400;
+  --t-title-weight: 500;
+  --t-caption-weight: 400;
+  --t-meta-weight: 500;
+  font-weight: var(--t-body-weight);
+}
+
+/* ---------- Products showcase (PR #9/#10): same scale, case left as designed ---------- */
+/* The large wordmark is a graphic, not text, and keeps its own size. */
+.sc-title__strip {
+  font-family: var(--serif);
+  font-size: var(--t-title-size);
+  line-height: var(--t-title-lh);
+  font-weight: var(--t-title-weight);
+  letter-spacing: 0;
+}
+.sc-title__collection,
+.showcase__turn,
+.showcase__index,
+.showcase__hint,
+.showcase__down,
+.showcase__jump select {
+  font-size: var(--t-meta-size);
+  line-height: var(--t-meta-lh);
+  letter-spacing: var(--t-meta-track);
+  word-spacing: var(--t-caps-word);
+}
+.hotspot__label,
+.callout__label,
+.sc-info dt,
+.sc-info__link,
+.variants button {
+  font-size: var(--t-label-size);
+  line-height: var(--t-label-lh);
+  letter-spacing: var(--t-label-track);
+  word-spacing: var(--t-caps-word);
+}
+.sc-info {
+  font-size: var(--t-caption-size);
+  line-height: var(--t-caption-lh);
+}

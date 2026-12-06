@@ -21,6 +21,8 @@ SeatHeight:
 SizeApproved: no
 Photo: silhouette.webp
 PhotoStyle: cutout
+# Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
+StudioPhoto: studio-01.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-02.jpg
 Images: all
@@ -30,9 +32,9 @@ PriceApproved: no
 # Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
 EditionMaterial: Da | Leather
 CutoutEdition: brown
-Edition: brown | Nâu | Brown | edition-brown.webp | #c7b095
-Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #d2b598
-Edition: black | Đen | Black | edition-black.webp | #cfae8b
+Edition: brown | Nâu | Brown | studio-01.webp | #b08d74
+Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #ad947b
+Edition: black | Đen | Black | edition-black.webp | #ae8b70
 
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Tinh thần ghế đạo diễn, trong hình thức đương đại. | The director's chair, in a contemporary form.
