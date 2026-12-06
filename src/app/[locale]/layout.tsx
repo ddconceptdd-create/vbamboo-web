@@ -12,6 +12,7 @@ import '@/styles/theme-forest.css';
 import '@/styles/theme-night.css';
 import '@/styles/story.css';
 import '@/styles/collections.css';
+import '@/styles/collection-story.css';
 import '@/styles/showcase.css';
 import '@/styles/typography.css';
 import { LOCALES, getDict, isLocale, type Locale } from '@/i18n';
