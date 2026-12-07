@@ -1002,3 +1002,133 @@ a.sc-title__name:focus-visible {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   Dark gallery (DD, 7 Dec 2026): the showcase as a dark room in moss-black,
+   the piece the only light in it. The list below keeps its ivory.
+   ========================================================================== */
+.showcase[data-dark] {
+  /* the showcase's own tokens, so every rule above follows */
+  --ivory: #0e140c;
+  --ivory-2: #1a2416;
+  --charcoal: #ece6d8;
+  --ink: #ece6d8;
+  --ink-muted: #a3aa96;
+  --line-strong: rgb(236 230 216 / 0.3);
+  --bronze: #f9ca7f;
+  --moss: #f9ca7f;
+  --night: #0e140c;
+  color: var(--charcoal);
+  background:
+    radial-gradient(120% 70% at 50% 118%, #1c2717 0%, transparent 62%),
+    linear-gradient(180deg, #070a06 0%, #0b100a 52%, var(--night) 100%);
+}
+/* 01 · the spotlight: a moss glow behind the piece, and a faint warm light that drifts after the cursor */
+.showcase[data-dark]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(26% 34% at var(--mx, 60%) var(--my, 34%), rgb(249 202 127 / 0.07), transparent 72%),
+    radial-gradient(42% 52% at var(--centre) 56%, rgb(66 84 52 / 0.55), transparent 72%);
+}
+.showcase[data-dark] .showcase__stage,
+.showcase[data-dark] .showcase__wordmark {
+  will-change: transform;
+}
+/* 03 · depth on scroll: the piece recedes faster than the wordmark behind it */
+.showcase[data-dark] .showcase__stage {
+  transform: translate3d(0, calc(var(--sp, 0) * -7%), 0) scale(calc(1 - var(--sp, 0) * 0.1));
+  transform-origin: 50% 100%;
+}
+/* 03 · the wordmark as brushed metal: ivory light at the top, moss in the middle, bamboo gold below */
+.showcase[data-dark] .showcase__wordmark {
+  color: transparent;
+  background: linear-gradient(180deg, #f6efdf 0%, #b9bba7 30%, #3b4a30 58%, #8f8a6c 78%, #d9c79c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  transform: translate3d(0, calc(var(--sp, 0) * 18%), 0);
+}
+/* 02 · the floor's reflection: the piece mirrored under its feet, fading out */
+.piece__mirror {
+  display: none;
+}
+.showcase[data-dark] .piece[data-kind='cutout'] .piece__mirror {
+  position: absolute;
+  left: 0;
+  top: calc(var(--base) * 100%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  /* flipped in place: its top edge now shows the feet, right on the floor line */
+  transform: scaleY(-1) !important;
+  transform-origin: 50% 50% !important;
+  opacity: 0.3;
+  filter: blur(1px);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 20%);
+  mask-image: linear-gradient(to top, #000 0%, transparent 20%);
+  pointer-events: none;
+}
+/* contact shadow: darker on the dark floor */
+.showcase[data-dark] .piece[data-kind='cutout']:not([data-grounded])::before {
+  background: radial-gradient(50% 50% at 50% 50%, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.22) 50%, transparent 78%);
+}
+.showcase[data-dark] .piece > img:first-child {
+  filter: drop-shadow(0 28px 36px rgb(0 0 0 / 0.42));
+}
+.showcase[data-dark] .piece[data-kind='white'] img,
+.showcase[data-dark] .sc-nav__item img[data-kind='white'] {
+  mix-blend-mode: normal;
+}
+.showcase[data-dark] .piece[data-kind='photo'] img {
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.45);
+}
+/* controls in light ink */
+.showcase[data-dark] .cat-select select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23ece6d8' stroke-width='1.2'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+}
+.showcase[data-dark] .cat-select select option {
+  color: #23231f;
+}
+.showcase[data-dark] .variants__chip {
+  background: #1a2416;
+  box-shadow: 0 0 0 1px rgb(236 230 216 / 0.28); /* a black edition stays visible */
+}
+.showcase[data-dark] .showcase__ring {
+  border-color: #ece6d8;
+}
+@media (max-width: 767px) {
+  .showcase[data-dark] .callout__label {
+    background: rgb(14 20 12 / 0.86);
+  }
+}
+
+/* The header follows the room while the showcase is under it. */
+:root[data-header-dark] .site-header:not([data-menu]) {
+  background: #070a06;
+  color: #ece6d8;
+  border-bottom-color: rgb(236 230 216 / 0.1);
+}
+:root[data-header-dark] .site-header:not([data-menu]) :is(.site-nav a, .lang-switch, .lang-switch a, .icon-btn, .site-header__search-m) {
+  color: #ece6d8;
+}
+:root[data-header-dark] .site-header:not([data-menu]) .menu-btn__bars,
+:root[data-header-dark] .site-header:not([data-menu]) .menu-btn__bars::before,
+:root[data-header-dark] .site-header:not([data-menu]) .menu-btn__bars::after {
+  background: #ece6d8;
+}
+
+/* 09 · from the dark room to the ivory list */
+.showcase-fade {
+  height: clamp(80px, 16svh, 180px);
+  background: linear-gradient(180deg, #0e140c 0%, #1f2a1a 30%, #56604a 58%, #c9c3b2 84%, var(--ivory) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase[data-dark] .showcase__stage,
+  .showcase[data-dark] .showcase__wordmark {
+    transform: none;
+  }
+}

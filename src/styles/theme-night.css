@@ -1,0 +1,569 @@
+/* ==========================================================================
+   "Night" product page (DD, 7 Dec 2026): the product page in the showcase's
+   dark moss-black, sections alternating dark and half-dark as on a gallery
+   at night. Builds on the forest theme (ivory text, gold labels, buttons),
+   set on the page wrapper with data-page-theme="forest" data-night.
+   - room:  the dark room of the showcase, behind both turning pieces
+   - mist:  bamboo leaves drawn for VBamboo (public/brand/bamboo-mist.webp), barely there
+   - glass: a photograph seen through frosted glass
+   ========================================================================== */
+:root:has([data-night]) {
+  --night: #0e140c;
+  --night-deep: #070a06;
+  --night-mid: #172014;
+  --night-glow: rgb(66 84 52 / 0.55);
+}
+:root:has([data-night]) body {
+  background-color: var(--night);
+}
+:root:has([data-night]) body::before {
+  display: none; /* every section paints its own ground */
+}
+[data-night] {
+  --forest: var(--night);
+  --forest-deep: var(--night-deep);
+  --ivory: var(--night);
+  --ivory-2: var(--night-mid);
+  --paper: var(--night-mid);
+  background: var(--night);
+  color: var(--ink);
+}
+
+/* The header and the section bar: dark glass */
+:root:has([data-night]) :is(.site-header:not([data-over], [data-transparent], [data-menu]), .p-nav) {
+  background: rgb(7 10 6 / 0.78);
+  backdrop-filter: saturate(1.2) blur(18px);
+  -webkit-backdrop-filter: saturate(1.2) blur(18px);
+  border-bottom-color: rgb(236 230 216 / 0.1);
+}
+
+/* --- Tones, section by section -------------------------------------------- */
+/* dark + mist */
+[data-night] :is(#intro, .p-versions) {
+  position: relative;
+  background: var(--night);
+  isolation: isolate;
+}
+[data-night] :is(#intro, .p-versions)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/brand/bamboo-mist.webp') right bottom / min(1200px, 90%) auto no-repeat;
+  opacity: 0.09;
+}
+.p-versions::before {
+  background-position: left bottom !important;
+}
+/* half-dark */
+[data-night] :is(#spaces, #materials, .ed-related) {
+  --ink-muted: #b3b9a5;
+  background: var(--night-mid);
+}
+[data-night] .ed[data-tone='dark'] {
+  --ink-muted: #b3b9a5;
+}
+/* room: the dark room of the showcase, for the two turning pieces */
+[data-night] #form,
+[data-night] #size {
+  background:
+    radial-gradient(70% 55% at 50% 58%, var(--night-glow), transparent 72%),
+    radial-gradient(120% 70% at 50% 118%, #1c2717 0%, transparent 62%),
+    linear-gradient(180deg, var(--night-deep) 0%, #0b100a 52%, var(--night) 100%);
+}
+[data-night] .story__stage,
+[data-night] .tech__viewer .viewer__stage {
+  background: radial-gradient(52% 46% at 50% 60%, rgb(78 98 62 / 0.55), transparent 74%);
+}
+[data-night] :is(.story__photo, .story__poster, .viewer__photo) {
+  filter: drop-shadow(0 26px 34px rgb(0 0 0 / 0.45));
+}
+/* line drawings were charcoal on ivory: drawn in ivory now (the drawings are single-colour lines) */
+[data-night] :is(.ortho__btn img, .drawing:not(.drawing--dark) img) {
+  filter: invert(0.92) sepia(0.12);
+}
+/* drawings on their own green ground (white lines) stay as they are, on a deep moss frame */
+[data-night] .drawing--dark .drawing__frame {
+  background-color: #1c2618;
+  border-color: rgb(236 230 216 / 0.14);
+}
+[data-night] .drawing__frame {
+  background-color: rgb(236 230 216 / 0.03);
+}
+[data-night] .viewer__controls button {
+  color: var(--ink-muted);
+}
+[data-night] .viewer__controls button:hover,
+[data-night] .viewer__controls button[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+/* --- Glass: a photograph behind frosted glass ------------------------------- */
+/* The photograph is drawn twice in the same place: sharp (::after) and frosted (::before, clipped
+   to the panel). Drawn rather than backdrop-filtered, so it looks the same in every browser. */
+[data-night] :is(.ed-statement, .ed-inquiry) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--night-mid);
+}
+[data-night] :is(.ed-statement, .ed-inquiry)::after,
+[data-night] :is(.ed-statement, .ed-inquiry)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-night] .ed-statement::after {
+  z-index: -2;
+  background: var(--glass-a) center / cover no-repeat;
+}
+[data-night] .ed-inquiry::after {
+  z-index: -2;
+  background: var(--glass-b) left center / cover no-repeat;
+}
+/* Statement: frosted all over, the line set on it */
+[data-night] .ed-statement {
+  min-height: clamp(280px, 34vw, 460px);
+}
+[data-night] .ed-statement::before {
+  inset: -40px; /* the blur would otherwise pale at the edges */
+  z-index: -1;
+  background: linear-gradient(180deg, rgb(14 20 12 / 0.38), rgb(14 20 12 / 0.58)), var(--glass-a) center / cover no-repeat;
+  filter: blur(22px) saturate(1.1);
+}
+[data-night] .ed-statement__text p {
+  color: #f6f1e7;
+  text-shadow: 0 1px 24px rgb(0 0 0 / 0.35);
+}
+/* Enquiry: the photograph sharp on the left, frosted glass on the right carrying the text */
+[data-night] .ed-inquiry {
+  padding-block: clamp(64px, 9vw, 140px);
+  --ink: #f6f1e7;
+  --ink-muted: #e2dccd;
+  --line: rgb(246 241 231 / 0.22);
+}
+[data-night] .ed-inquiry::before {
+  z-index: -1;
+  inset: -40px;
+  background: linear-gradient(160deg, rgb(150 146 122 / 0.32), rgb(40 46 33 / 0.66)), var(--glass-b) left center / cover no-repeat;
+  filter: blur(28px) saturate(1.15);
+  clip-path: inset(40px 40px 40px calc(48% + 20px));
+}
+[data-night] .ed-inquiry .ed__grid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48%;
+  border-left: 1px solid rgb(246 241 231 / 0.18);
+}
+@media (min-width: 960px) {
+  [data-night] .ed-inquiry .ed__grid > * {
+    grid-column: 8 / -1;
+  }
+  [data-night] .ed-inquiry .ed__grid {
+    row-gap: 18px;
+  }
+}
+@media (max-width: 959px) {
+  [data-night] .ed-inquiry::before {
+    clip-path: inset(calc(34% + 26px) 40px 40px 40px);
+  }
+  [data-night] .ed-inquiry .ed__grid::before {
+    display: none;
+  }
+  [data-night] .ed-inquiry {
+    padding-top: 46vw;
+  }
+}
+/* Dimension labels on the turning model: dark chips instead of ivory ones */
+[data-night] .story__model .dim-label {
+  background: rgb(14 20 12 / 0.82);
+  color: #f6f1e7;
+  border: 1px solid rgb(249 202 127 / 0.28);
+}
+/* Chất liệu: the bamboo mist spreads over the whole section, edge to edge and soft; the text
+   tile becomes a pane of frosted glass over it, so the facts stay easy to read. */
+[data-night] #materials {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+[data-night] #materials::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/brand/bamboo-mist.webp') center 70% / cover no-repeat;
+  opacity: 0.1;
+  filter: blur(2px);
+}
+[data-night] .ed-mosaic__text {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: rgb(23 32 20 / 0.42);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  box-shadow: inset 0 0 0 1px rgb(236 230 216 / 0.07);
+}
+[data-night] .ed-mosaic__text::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, rgb(150 146 122 / 0.12), transparent 60%);
+}
+/* leaves over the section, not following the screen */
+[data-night] .leaves--fill,
+[data-night] .ed .leaves--fill {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  margin: 0;
+  z-index: 0;
+}
+[data-night] .leaves--fill .leaves__leaf {
+  animation-name: leaf-fall-fill;
+}
+@keyframes leaf-fall-fill {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    opacity: 0.45;
+  }
+  85% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-3vw, 1100px, 0);
+  }
+}
+[data-night] #materials .ed-mosaic {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 1199px) {
+  [data-night] .leaves--fill {
+    display: none; /* no free margin beside the mosaic on narrower screens */
+  }
+}
+[data-night] .ed-mosaic__dark {
+  background: var(--night-deep);
+}
+
+/* Small things on the dark ground */
+[data-night] .slot--empty,
+[data-night] .ed[data-tone='dark'] .slot--empty {
+  background: #1f2a1b;
+}
+[data-night] .dim-table,
+[data-night] .tech__table {
+  --line: rgb(236 230 216 / 0.16);
+}
+
+/* --- Phom dáng: a bamboo grove on the left, each step a node of one cane --------- */
+[data-night] #form {
+  position: relative;
+  isolation: isolate;
+}
+/* The grove: three layers sliding at three speeds (--gy is how far the section has scrolled).
+   It fades out before the piece, so the right side stays still behind the turning chair. */
+.grove,
+[data-night] .story > .grove {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 22%, rgb(0 0 0 / 0.55) 38%, transparent 56%), linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, #000 0%, #000 22%, rgb(0 0 0 / 0.55) 38%, transparent 56%), linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+.grove__layer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(900px, 62vw);
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  will-change: background-position;
+}
+.grove__layer--far {
+  background-image: url('/brand/bamboo-grove-far.webp');
+  background-position: 0 calc(var(--gy, 0px) * -0.18);
+  opacity: 0.12;
+}
+.grove__layer--mid {
+  left: -4vw;
+  background-image: url('/brand/bamboo-grove-mid.webp');
+  background-position: 0 calc(var(--gy, 0px) * -0.42);
+  opacity: 0.2;
+}
+.grove__layer--near {
+  left: -10vw;
+  width: min(1100px, 76vw);
+  background-image: url('/brand/bamboo-grove-near.webp');
+  background-position: 0 calc(var(--gy, 0px) * -0.85);
+  opacity: 0.16;
+}
+@media (max-width: 959px) {
+  .grove,
+  [data-night] .story > .grove {
+    opacity: 0.6;
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
+  }
+}
+
+/* Each step is a node on one cane running down beside the text; the step being read glows. */
+@media (min-width: 960px) {
+  [data-night] .story__steps {
+    position: relative;
+  }
+  [data-night] .story__steps::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(-1 * clamp(30px, 5.6vw, 100px));
+    width: 10px;
+    border-radius: 5px;
+    /* warmer than the grove behind it: the one cane in front */
+    background: linear-gradient(90deg, #5d5537, #cdbd8f 42%, #8c7f58 70%, #4f4830);
+    opacity: 0.62;
+    box-shadow: 0 0 18px rgb(0 0 0 / 0.5);
+    -webkit-mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  }
+  [data-night] .story__step {
+    position: relative;
+  }
+  /* the node: a ring across the cane, at the step's label */
+  [data-night] .story__step .eyebrow {
+    position: relative;
+  }
+  [data-night] .story__step .eyebrow::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * clamp(30px, 5.6vw, 100px) - 6px);
+    width: 21px;
+    height: 4px;
+    border-radius: 3px;
+    translate: 0 -50%;
+    background: #d9c99c;
+    opacity: 0.7;
+    transition:
+      background-color 700ms var(--ease),
+      opacity 700ms var(--ease),
+      box-shadow 700ms var(--ease);
+  }
+  [data-night] .story__step[data-on] .eyebrow::before {
+    background: var(--gold);
+    opacity: 1;
+    box-shadow: 0 0 14px 2px rgb(249 202 127 / 0.45);
+  }
+  /* a short twig and leaf from the node being read */
+  [data-night] .story__step .eyebrow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * clamp(30px, 5.6vw, 100px) + 12px);
+    width: 30px;
+    height: 9px;
+    translate: 0 -100%;
+    rotate: -24deg;
+    transform-origin: 0 100%;
+    background: #a9b495;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Cpath d='M0 8 C15 1 42 2 60 9 C41 13 15 14 0 8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 16'%3E%3Cpath d='M0 8 C15 1 42 2 60 9 C41 13 15 14 0 8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+    opacity: 0;
+    scale: 0.4;
+    transition:
+      opacity 700ms var(--ease),
+      scale 900ms var(--ease-out);
+  }
+  [data-night] .story__step[data-on] .eyebrow::after {
+    opacity: 0.55;
+    scale: 1;
+  }
+}
+[data-night] .story__grid {
+  position: relative;
+  z-index: 1;
+}
+.leaves,
+[data-night] .story > .leaves {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.leaves__leaf {
+  position: absolute;
+  top: -40px;
+  left: var(--x);
+  width: calc(60px * var(--s));
+  opacity: 0;
+  animation: leaf-fall var(--d) linear var(--delay) infinite;
+  animation-play-state: paused;
+}
+.leaves[data-on] .leaves__leaf {
+  animation-play-state: running;
+}
+.leaves__leaf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: leaf-sway calc(var(--d) / 4) ease-in-out var(--delay) infinite alternate;
+  animation-play-state: inherit;
+}
+.leaves__leaf path:first-child {
+  fill: #b9c4a3;
+}
+.leaves__leaf path:last-child {
+  fill: none;
+  stroke: #8f9b79;
+  stroke-width: 0.8;
+}
+@keyframes leaf-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  10% {
+    opacity: 0.42;
+  }
+  85% {
+    opacity: 0.34;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-6vw, calc(100svh + 80px), 0);
+  }
+}
+@keyframes leaf-sway {
+  from {
+    transform: translateX(-18px) rotate(-28deg) rotateX(20deg);
+  }
+  to {
+    transform: translateX(22px) rotate(34deg) rotateX(-25deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaves {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  [data-night] #form::before {
+    opacity: 0.08;
+  }
+}
+
+/* --- Room sections run edge to edge, and meet their neighbours in the same tone ---- */
+[data-night] #size {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+[data-night] #size::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  pointer-events: none;
+  background:
+    radial-gradient(52% 50% at 50% 46%, var(--night-glow), transparent 74%),
+    linear-gradient(180deg, var(--night-mid) 0%, var(--night) 14%, #0b100a 60%, var(--night) 100%);
+}
+[data-night] #form {
+  background:
+    radial-gradient(70% 55% at 62% 58%, var(--night-glow), transparent 72%),
+    linear-gradient(180deg, var(--night) 0%, #0b100a 40%, #0b100a 70%, var(--night-mid) 100%);
+}
+[data-night] .tech__viewer .viewer__stage {
+  background: none;
+}
+
+/* --- Cùng bộ sưu tập: the bright studio photographs settle into the dark --------- */
+[data-night] .ed-related .product-image {
+  isolation: isolate;
+}
+/* dimmed as a whole, so a cut-out still melts into its studio wall */
+[data-night] .ed-related .product-image > span {
+  filter: brightness(0.86) saturate(0.95);
+  transition: filter 600ms ease;
+}
+[data-night] .ed-related .product-card:hover .product-image > span {
+  filter: none;
+}
+/* frosted dark glass along both sides of each picture */
+[data-night] .ed-related .product-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(14 20 12 / 0.55) 0%, rgb(14 20 12 / 0.12) 16%, transparent 30%, transparent 70%, rgb(14 20 12 / 0.12) 84%, rgb(14 20 12 / 0.55) 100%),
+    linear-gradient(180deg, rgb(14 20 12 / 0.18), transparent 22%, transparent 78%, rgb(14 20 12 / 0.3));
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 22%, transparent 78%, #000 100%);
+  mask-image: linear-gradient(90deg, #000 0%, transparent 22%, transparent 78%, #000 100%);
+  transition: opacity 600ms ease;
+}
+[data-night] .ed-related .product-card:hover .product-image::after {
+  opacity: 0.5;
+}
+[data-night] .ed-related .product-grid {
+  column-gap: 14px;
+  padding-inline: 5vw;
+}
+
+/* --- Phiên bản straight into Hỏi mua: no empty band between them (DD, 7 Dec) ------------ */
+[data-night] .finishes {
+  padding-bottom: 0;
+  background: var(--night);
+}
+/* --- The mist settles at the foot of Cùng bộ sưu tập instead ----------------------- */
+[data-night] .ed-related {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: clamp(120px, 14vw, 220px);
+}
+[data-night] .ed-related::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(220px, 26vw, 420px);
+  pointer-events: none;
+  background: url('/brand/bamboo-mist.webp') center bottom / min(1600px, 110%) auto no-repeat;
+  opacity: 0.12;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-night] .ed-mosaic__text::before {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgb(23 32 20 / 0.9);
+  }
+}

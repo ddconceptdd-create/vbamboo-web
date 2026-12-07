@@ -695,6 +695,18 @@ export const getAbout = cache(async () => {
   return {
     title: biField(doc, 'Title'),
     heroImage: fileUrl(doc, field(doc, 'Photo')),
+    /* Films (optional; drop an .mp4/.webm in content/about and name it in the header):
+       Video / VideoMobile = opening; MaterialVideo, PhilosophyVideo, SpaceVideo = chapter backgrounds. */
+    films: {
+      origin: fileUrl(doc, field(doc, 'OriginVideo')),
+      originMobile: fileUrl(doc, field(doc, 'OriginVideoMobile')),
+      hero: fileUrl(doc, field(doc, 'Video')),
+      heroMobile: fileUrl(doc, field(doc, 'VideoMobile')),
+      material: fileUrl(doc, field(doc, 'MaterialVideo')),
+      philosophy: fileUrl(doc, field(doc, 'PhilosophyVideo')),
+      craft: fileUrl(doc, field(doc, 'CraftVideo')),
+      space: fileUrl(doc, field(doc, 'SpaceVideo')),
+    },
     chapters: Array.from({ length: Math.max(vi.length, en.length) }, (_, i): AboutChapter => {
       const a = vi[i];
       const e = en[i];
