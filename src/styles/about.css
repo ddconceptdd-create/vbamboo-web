@@ -1281,3 +1281,125 @@ html.is-leaving .ab {
     transition: none;
   }
 }
+
+/* -- Bamboo leaves falling through the fog (FogLeaves) -------------------------------- */
+.fogleaves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  --fall: clamp(380px, 80svh, 760px);
+  height: var(--fall);
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fogleaves__leaf {
+  position: absolute;
+  top: -40px;
+  left: var(--x);
+  width: calc(80px * var(--s));
+  opacity: 0;
+  animation: ab-leaf-fall var(--d) linear var(--delay) infinite;
+  animation-play-state: paused;
+}
+.fogleaves[data-on] .fogleaves__leaf {
+  animation-play-state: running;
+}
+.fogleaves__leaf svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: ab-leaf-sway calc(var(--d) / 4) ease-in-out var(--delay) infinite alternate;
+  animation-play-state: inherit;
+}
+.fogleaves__leaf path:first-child {
+  fill: #7d9061;
+}
+.fogleaves__leaf path:last-child {
+  fill: none;
+  stroke: #4a5a38;
+  stroke-width: 0.9;
+}
+@keyframes ab-leaf-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-5vw, calc(var(--fall) + 50px), 0);
+  }
+}
+@keyframes ab-leaf-sway {
+  from {
+    transform: translateX(-24px) rotate(-30deg) rotateX(20deg);
+  }
+  to {
+    transform: translateX(28px) rotate(38deg) rotateX(-25deg);
+  }
+}
+.fog:not(.is-live) .fogleaves {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fogleaves {
+    display: none;
+  }
+}
+
+/* -- Ink-wash bamboo pages (misty sage on ivory) and the dark green page ------------------ */
+.ab-ch--wash::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    url('/brand/bamboo-mist.webp') 100% 78% / min(1150px, 100%) auto no-repeat,
+    url('/brand/bamboo-mist.webp') 0 6% / min(760px, 80%) auto no-repeat,
+    radial-gradient(70% 38% at 84% 96%, rgb(146 162 118 / 0.34), transparent 72%),
+    radial-gradient(60% 34% at 8% 6%, rgb(166 180 138 / 0.28), transparent 72%),
+    linear-gradient(180deg, rgb(222 228 208 / 0.6), rgb(246 241 231 / 0) 38%, rgb(246 241 231 / 0) 62%, rgb(208 218 190 / 0.55));
+  -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+}
+.ab-ch--wash-b::before {
+  background-position: 0 70%, 100% 4%, 14% 94%, 90% 8%, 0 0;
+}
+.ab-ch--vision {
+  background:
+    radial-gradient(70% 45% at 50% 38%, rgb(40 56 34 / 0.6), transparent 72%),
+    linear-gradient(180deg, #151d12, #0f160d);
+  --ink: #f3ecdd;
+  --ink-muted: #c9ccb9;
+  --story-head: #f3ecdd;
+}
+.ab-ch--vision::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    url('/brand/bamboo-mist.webp') 100% 100% / min(1300px, 110%) auto no-repeat,
+    url('/brand/bamboo-mist.webp') 0 30% / min(800px, 80%) auto no-repeat;
+  opacity: 0.16;
+}
+.ab-ch--vision .btn--ghost {
+  color: #f3ecdd;
+  border-color: rgb(243 236 221 / 0.55);
+}
+.ab-ch--vision .ab-culm__node {
+  background: #151d12;
+  border-color: rgb(249 202 127 / 0.55);
+}
+.ab-ch--vision .ab-culm__tube {
+  border-color: rgb(249 202 127 / 0.45);
+}

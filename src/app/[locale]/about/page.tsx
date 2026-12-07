@@ -129,7 +129,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
           {/* 01 — Origin: centred, a lot of air; B behind, bamboo drawn in line, one small photograph */}
           {origin && (
-            <EditorialStoryChapter index={1} cfg={C1} label={label(origin)} title={tx(origin.title)}>
+            <EditorialStoryChapter index={1} cfg={C1} label={label(origin)} title={tx(origin.title)} className="ab-ch--wash">
               <div className="ab-grid container ab-origin">
                 <div className="ab-origin__text">
                   {title("01", tx(origin.title))}
@@ -226,7 +226,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
           {/* 04 — Craft: floating collage in four ratios, C behind; pictures first, words after */}
           {craft && (
-            <EditorialStoryChapter index={4} cfg={C4} label={label(craft)} title={tx(craft.title)}>
+            <EditorialStoryChapter index={4} cfg={C4} label={label(craft)} title={tx(craft.title)} className="ab-ch--wash ab-ch--wash-b">
               <div className="container ab-craft">
                 {films?.craft && (
                   <div className="ab-craft__reel" data-depth="24" aria-hidden="true">
