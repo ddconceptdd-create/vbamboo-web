@@ -12,6 +12,9 @@
   --ab-letter: rgb(74 80 52 / 0.055); /* olive-grey on ivory, 4–8% */
   background: var(--ivory);
 }
+#main > .about.ab:last-child {
+  padding-bottom: 0; /* the closing dark page meets the footer directly */
+}
 .ab .story {
   padding-bottom: 0;
 }
