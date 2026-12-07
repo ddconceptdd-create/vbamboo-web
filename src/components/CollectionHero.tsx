@@ -33,6 +33,14 @@ export default function CollectionHero({ locale, name, tagline, eyebrow, image, 
   const box = useRef<HTMLDivElement>(null);
   const [natural, setNatural] = useState<{ w: number; h: number } | null>(null);
   const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  // "The frame opens" starts once the photograph is decoded (or after 2.5 s at the latest).
+  const [late, setLate] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const id = window.setTimeout(() => setLate(true), 2500);
+    return () => window.clearTimeout(id);
+  }, []);
+  const go = natural !== null || late;
 
   useEffect(() => {
     const el = box.current;
@@ -58,7 +66,14 @@ export default function CollectionHero({ locale, name, tagline, eyebrow, image, 
   );
 
   return (
-    <section className="c-hero" data-tone={tone} aria-label={name}>
+    <section
+      className={`c-hero c-hero--open${go || !image ? ' c-hero--go' : ''}${open ? ' is-open' : ''}`}
+      data-tone={tone}
+      aria-label={name}
+      onAnimationEnd={(e) => {
+        if (e.target === e.currentTarget && e.animationName === 'vb-open') setOpen(true);
+      }}
+    >
       <div className="c-hero__frame" data-expand="hero">
         <div className="c-hero__media" ref={box}>
           {image && (
@@ -94,6 +109,18 @@ export default function CollectionHero({ locale, name, tagline, eyebrow, image, 
               </Link>
             );
           })}
+        </div>
+
+        {/* "The frame opens": four lines and their bamboo nodes (rules.css). */}
+        <div className="c-hero__open" aria-hidden="true">
+          <i className="ln-t" />
+          <i className="ln-b" />
+          <i className="ln-l" />
+          <i className="ln-r" />
+          <i className="nd nd-tl" />
+          <i className="nd nd-tr" />
+          <i className="nd nd-bl" />
+          <i className="nd nd-br" />
         </div>
 
         <div className="c-hero__title container" data-position={position}>

@@ -126,6 +126,17 @@ export default function ProductHero(p: Props) {
         )}
       </div>
       <div className="p-hero__shade" aria-hidden="true" />
+      {/* Gold lines that step out to the edges as the photograph settles (rules.css). */}
+      <div className="p-hero__open" aria-hidden="true">
+        <i className="ln-t" />
+        <i className="ln-b" />
+        <i className="ln-l" />
+        <i className="ln-r" />
+        <i className="nd nd-tl" />
+        <i className="nd nd-tr" />
+        <i className="nd nd-bl" />
+        <i className="nd nd-br" />
+      </div>
       {p.tag && <span className="ph-tag p-hero__tag">{p.tag}</span>}
       <div className="p-hero__title">
         {p.collection && (

@@ -9,7 +9,7 @@ export default function Footer({ locale, site, categories }: { locale: Locale; s
   const year = new Date().getFullYear();
   return (
     <footer className="site-footer woven">
-      <div className="site-footer__grid">
+      <div className="site-footer__grid" data-rule>
         <div className="site-footer__brand">
           <Link href={`/${locale}`} aria-label="VBamboo">
             <span className="logo site-footer__logo" aria-hidden="true" />
