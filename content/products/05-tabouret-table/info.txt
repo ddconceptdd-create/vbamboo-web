@@ -31,6 +31,8 @@ PriceUSD:
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Phẳng lặng bên trên, chuyển động bên dưới. | Still on top, in motion beneath.
+# Mô hình 3D TA-001 (DD gửi 07/12/2026), nén Draco + WebP để tải nhanh.
+Model: model-tabouret-table.glb
 ---
 [VI]
 

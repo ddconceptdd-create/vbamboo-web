@@ -31,6 +31,8 @@ PriceUSD:
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một vòng tre ôm lấy người ngồi. | A loop of bamboo around the sitter.
+# Mô hình 3D CH-007 (DD gửi 07/12/2026), nén Draco + WebP để tải nhanh.
+Model: model-tam.glb
 ---
 [VI]
 Một vòng tre uốn ôm lấy lưng người ngồi rồi mở về phía trước thành hai tay vịn. Bên dưới, mép mây đan cuộn nhẹ quanh tấm đệm. Khoảng hở rộng giữa vòng tre và mặt ngồi để lộ những thanh thép mảnh nâng đỡ thân ghế.

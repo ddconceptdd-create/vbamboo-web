@@ -34,6 +34,8 @@ PriceUSD:
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một xương sống kim loại, một chiếc ghế biết gấp. | A metal spine, a chair that folds.
+# Mô hình 3D CH-005 (DD gửi 07/12/2026), nén Draco + WebP để tải nhanh.
+Model: model-ponti-chair-b.glb
 ---
 [VI]
 Điểm đặc biệt của chiếc ghế này nằm ở cơ chế gấp thông minh. Thanh kim loại ở trung tâm hoạt động như một "xương sống", cho phép mặt ghế chuyển động linh hoạt khi gấp. Phần chân ghế được thiết kế với đường cong mềm, giúp chúng khép lại dễ dàng mà vẫn đảm bảo độ ổn định khi mở ra.

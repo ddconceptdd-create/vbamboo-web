@@ -135,6 +135,8 @@ export type Product = {
   modelNotes: { position: string; normal: string; text: Bi }[];
   /** glTF/GLB model for the 360° viewer ("Model: chair.glb"), optional USDZ for iPhone AR. */
   model: { src: string; poster: string | null; ios: string | null } | null;
+  /** A model of its own for an edition (ModelEdition: key | file.glb); the others show Model. */
+  modelEditions: Record<string, string>;
 };
 
 export type Collection = {
@@ -420,6 +422,12 @@ function readProduct(folder: string, order: number): Product | null {
       }
       return { src, poster: fileUrl(doc, field(doc, 'ModelPoster')) ?? heroImage, ios: fileUrl(doc, field(doc, 'ModelIOS')) };
     })(),
+    modelEditions: Object.fromEntries(
+      fieldAll(doc, 'ModelEdition')
+        .map(cells)
+        .map(([key = '', file = '']) => [key.toLowerCase(), /\.(glb|gltf)$/i.test(file) ? fileUrl(doc, file) : null] as const)
+        .filter((x): x is readonly [string, string] => !!x[0] && !!x[1]),
+    ),
   };
 }
 
@@ -895,6 +903,7 @@ export const toShowcase = (p: Product, locale: Locale, collections: Collection[]
     defaultVariant: variants.some((v) => v.key === p.showcase.edition) ? p.showcase.edition : null,
     variants,
     model: p.model ? { src: p.model.src, poster: p.model.poster } : null,
+    modelEditions: p.modelEditions,
     notes: p.modelNotes.map((n) => ({ position: n.position, normal: n.normal, text: t(n.text, locale) })),
   };
 };

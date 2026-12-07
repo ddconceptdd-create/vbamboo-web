@@ -19,7 +19,7 @@ import type { SlotImage } from './Slot';
 import SpatialGallery from './SpatialGallery';
 import DrawingRequest from './DrawingRequest';
 import HorizontalDimensionsTable from './HorizontalDimensionsTable';
-import InteractiveProductViewer from './InteractiveProductViewer';
+import EditionModelViewer from './EditionModelViewer';
 import OrthographicDrawingGrid from './OrthographicDrawingGrid';
 import ProductTechnicalSection from './ProductTechnicalSection';
 
@@ -277,8 +277,10 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
           orthoDrawings.length ? <OrthographicDrawingGrid drawings={orthoDrawings} enlarge={dp.enlarge} /> : null
         }
         viewer={
-          <InteractiveProductViewer
+          <EditionModelViewer
             model={p.model ? { src: p.model.src, poster: p.model.poster } : null}
+            editions={p.modelEditions}
+            defaultEdition={fabrics[0]?.key ?? null}
             fallback={p.showcase.cutout ?? studios[0]?.src ?? p.heroImage}
             alt={name}
             labels={dp.viewer}

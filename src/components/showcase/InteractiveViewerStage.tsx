@@ -51,6 +51,8 @@ export default function InteractiveViewerStage({
   }, [mode, settled, turned]);
 
   if (!product.model || mode === 'off') return null;
+  // the chosen edition's own model, when it has one
+  const editionModel = (variant && product.modelEditions[variant]) || null;
   const on = turned && mode === 'ready';
   return (
     <div className="showcase__viewer" data-on={on || undefined}>
@@ -73,7 +75,8 @@ export default function InteractiveViewerStage({
           }}
         >
           <InteractiveProductViewer
-            model={product.model}
+            key={editionModel ?? product.model.src}
+            model={editionModel ? { ...product.model, src: editionModel } : product.model}
             fallback={null}
             alt={product.title}
             labels={d.product.viewer}
