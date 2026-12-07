@@ -24,7 +24,7 @@ export const CHAPTERS: ChapterConfig[] = [
   { key: 'craft', tone: 'light', letter: { char: 'M', size: 44, x: 'calc(100% - 30vw)', y: '6%', depth: 110 } },
   { key: 'design', tone: 'light', letter: { char: 'B', size: 34, x: '-4vw', y: '8%', depth: 80 } },
   { key: 'space', tone: 'dark', letter: { char: 'O', size: 38, x: 'calc(100% - 34vw)', y: '-1%', depth: 80 } },
-  { key: 'vision', tone: 'light', letter: { char: 'O', size: 42, x: 'calc(100% - 32vw)', y: '-4%', depth: 100 } },
+  { key: 'vision', tone: 'dark', letter: { char: 'O', size: 42, x: 'calc(100% - 32vw)', y: '-4%', depth: 100 } },
 ];
 
 /** Pictures per role. Indices follow the order of the "Ảnh:" lines in info.txt. */

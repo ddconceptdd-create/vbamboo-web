@@ -3,6 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import FogLeaves from './FogLeaves';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -78,6 +79,7 @@ export default function FogDissolveTransition({ hero, children }: { hero: ReactN
       </div>
       <div className="fog__panel">
         <div className="fog__veil" aria-hidden="true" />
+        <FogLeaves />
         {children}
       </div>
     </div>
