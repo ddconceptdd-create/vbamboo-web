@@ -42,8 +42,6 @@ Edition: ivory | Trắng ngà | Ivory | edition-ivory.webp | #ae8f75
 
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một vòng tựa để ánh sáng đi qua. | An arc that lets the light through.
-# Mô hình 3D CH-017 (DD gửi 07/12/2026), nén Draco + WebP để tải nhanh. Mô hình là bản da xanh ô liu, hiện cho mọi phiên bản.
-Model: model-baron-olive.glb
 ---
 [VI]
 Lưng tựa bọc da đen uốn thành vòng cung, nối liền hai tay vịn. Khoảng hở giữa vòng tựa và mặt ngồi cho ánh sáng đi qua, làm nhẹ dáng ghế. Ở bốn chân tre sẫm màu, sắc vàng trầm của đồng thau gợi một nét cổ điển.
