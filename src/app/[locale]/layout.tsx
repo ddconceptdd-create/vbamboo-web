@@ -13,6 +13,7 @@ import '@/styles/theme-night.css';
 import '@/styles/story.css';
 import '@/styles/collections.css';
 import '@/styles/showcase.css';
+import '@/styles/about.css';
 import '@/styles/typography.css';
 import { LOCALES, getDict, isLocale, type Locale } from '@/i18n';
 import { getCategoriesInUse, getSearchIndex, getSite, IS_PRODUCTION } from '@/lib/content';

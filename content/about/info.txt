@@ -1,6 +1,9 @@
 # GIỚI THIỆU. Hướng dẫn đầy đủ: HUONG-DAN.txt
-# Trang kể chuyện theo 6 chương, theo đúng thứ tự dưới đây (cuộn từ rừng tre vào không gian sống):
-#   01 Khởi nguồn · 02 Vật liệu · 03 Triết lý · 04 Chế tác · 05 Thiết kế · 06 Tầm nhìn
+# Trang kể chuyện theo 7 chương, theo đúng thứ tự dưới đây (cuộn từ rừng tre vào không gian sống):
+#   01 Khởi nguồn · 02 Vật liệu · 03 Triết lý · 04 Chế tác · 05 Thiết kế · 06 Không gian · 07 Tầm nhìn
+# Video (tuỳ chọn, thả file .mp4/.webm vào thư mục này rồi ghi tên ở đầu file, chỉ dùng video VBAMBOO có quyền khai thác):
+#   Video: (mở đầu, bỏ trống = ảnh tĩnh) · OriginVideo: · OriginVideoMobile: (video dọc) · MaterialVideo: · PhilosophyVideo: · CraftVideo: · SpaceVideo:
+#   Không có video thì trang dùng ảnh tĩnh.
 # Mỗi chương bắt đầu bằng:  ## Tên chương | Tiêu đề
 #   Ảnh: ten-file.jpg | Chú thích tiếng Việt | English caption   (mỗi ảnh một dòng, chú thích có thể bỏ trống)
 #   Tuyên ngôn: một câu ngắn (chương Triết lý), bản tiếng Anh ghi là  Statement:
@@ -9,13 +12,18 @@
 # ## Giá trị cốt lõi (mỗi dòng: - Tên: nội dung) hiện ở cuối chương Tầm nhìn.
 Title: Cây tre Việt – chất xám người Việt | Vietnamese bamboo, Vietnamese ingenuity
 Photo: hero.jpg
+OriginVideo: hero-canopy.mp4
+OriginVideoMobile: hero-canopy-mobile.mp4
+MaterialVideo: material-stems.mp4
+PhilosophyVideo: philosophy-sunrise.mp4
+CraftVideo: craft-angklung.mp4
 ---
 [VI]
-## Khởi nguồn | Một biểu tượng của làng quê Việt Nam
+## Khởi nguồn | Bắt đầu từ một vật liệu quen thuộc
 Ảnh: chapter-1.jpg | Măng tre |
 Tre – một biểu tượng của làng quê Việt Nam – từng hiện diện trong mọi ngóc ngách đời sống: từ vật dụng gia đình đến mái nhà, hàng rào, chiếc võng trưa hè... Nhưng rồi, theo thời gian, tre dần biến mất khỏi đời sống hiện đại. Ở một đất nước với trữ lượng tre dồi dào, với những đôi bàn tay khéo léo, tỉ mỉ, thật đáng tiếc khi cây tre vẫn chỉ dừng lại ở vai trò nguyên liệu thô, Việt Nam chỉ dừng lại ở mức gia công cho các thương hiệu nước ngoài. Việt Nam có tre – có kỹ thuật – có tâm huyết, nhưng lại chưa thực sự tạo nên sản phẩm của người Việt, bằng tre Việt, mang tinh thần thiết kế Việt. Tre vẫn thường bị gắn với những khuôn mẫu truyền thống, bị cho rằng không phù hợp với thiết kế hiện đại. Nhưng chúng tôi tin điều ngược lại.
 
-## Vật liệu | Vẻ đẹp song hành cùng tính bền vững
+## Vật liệu | Một vật liệu. Vô vàn khả năng.
 Ảnh: chapter-4.jpg | Rừng tre |
 Ảnh: material-node.jpg | Đốt tre |
 Ảnh: material-culms.jpg | Thân tre |
@@ -35,6 +43,13 @@ Không chỉ đơn thuần là sản phẩm, mỗi thiết kế là một tuyên
 Ảnh: craft-poles.jpg | Tre nguyên cây |
 Ảnh: chapter-3.jpg | Hoàn thiện |
 Ảnh: quote.jpg | |
+Ảnh: life-fishtrap-village.jpg | Làng nghề đan đó |
+Ảnh: life-elder-traps.jpg | Người thợ già và những chiếc đó |
+Ảnh: life-hoian-bridge.jpg | Cầu tre lúc hoàng hôn |
+Ảnh: life-elder-weaving.jpg | Đôi tay bà |
+Ảnh: life-hanoi-workshop.jpg | Xưởng đan Hà Nội |
+Ảnh: life-bridge-bicycle.jpg | Chiều bên sông |
+Ảnh: life-traps-hanging.jpg | Đó tre phơi nắng |
 Trong nghề mộc thủ công, có những kinh nghiệm chỉ được trao truyền qua năm tháng làm việc bên nhau. VBamboo trân trọng những người thợ đã dành cả đời để hiểu tre, rồi kiên nhẫn truyền lại điều mình biết cho người đến sau.
 
 ## Thiết kế | Từ nguyên liệu thô đến thiết kế Việt
@@ -45,9 +60,12 @@ Trong nghề mộc thủ công, có những kinh nghiệm chỉ được trao tr
 Ảnh: design-light.jpg | The Light |
 Chúng tôi thành lập thương hiệu này để phá vỡ những giới hạn cũ, để chứng minh rằng tre hoàn toàn có thể bước vào không gian sống đương đại – không chỉ như một chất liệu xanh, mà còn như một biểu tượng văn hóa có chiều sâu, một phần của triết lý thẩm mỹ hiện đại. Bằng tư duy thiết kế mới, với sự tôn trọng tuyệt đối tính tự nhiên và độc bản của tre, chúng tôi tạo ra những sản phẩm nội thất tinh tế, tiện dụng, có hồn đủ gần gũi để hiện diện trong đời sống hàng ngày, và đủ khác biệt để khẳng định vị thế trên thị trường quốc tế. Đây không chỉ là câu chuyện của một vật liệu, mà là hành trình khẳng định giá trị của tre Việt và trí tuệ thiết kế Việt đến với thế giới.
 
-## Tầm nhìn | Đưa tre Việt ra thế giới
+## Không gian | Tre trong kiến trúc đương đại
 Ảnh: vision-space.jpg | The Nobility |
-Chúng tôi mong muốn trở thành thương hiệu nội thất tiên phong trong việc đưa cây tre Việt Nam ra thế giới – bằng những thiết kế hiện đại, tiện dụng và bền vững, mang đậm bản sắc văn hóa. Mỗi sản phẩm là sự kết nối giữa con người, thiên nhiên và truyền thống – nơi vẻ đẹp mộc mạc và độc bản của tre được tôn vinh bằng tư duy thiết kế đương đại.
+Mỗi sản phẩm là sự kết nối giữa con người, thiên nhiên và truyền thống – nơi vẻ đẹp mộc mạc và độc bản của tre được tôn vinh bằng tư duy thiết kế đương đại.
+
+## Tầm nhìn | Tre Việt Nam. Vươn ra thế giới.
+Chúng tôi mong muốn trở thành thương hiệu nội thất tiên phong trong việc đưa cây tre Việt Nam ra thế giới – bằng những thiết kế hiện đại, tiện dụng và bền vững, mang đậm bản sắc văn hóa.
 
 Chúng tôi tạo ra những thiết kế nội thất độc đáo, tinh tế và mang tính thẩm mỹ cao – nơi tre Việt không chỉ giữ được vẻ đẹp mộc mạc, mà còn được tái hiện bằng ngôn ngữ thiết kế hiện đại, tiện dụng và đầy cảm hứng. Thương hiệu không chỉ tôn vinh vật liệu tre truyền thống, mà còn góp phần thay đổi vị thế của Việt Nam trên bản đồ thiết kế toàn cầu – để thế giới biết đến Việt Nam không chỉ là quốc gia gia công, mà là nơi hội tụ của vật liệu bản địa quý giá và trí tuệ sáng tạo sâu sắc. Cây tre Việt – chất xám người Việt – mang bản sắc và khát vọng Việt vươn xa.
 
@@ -59,11 +77,11 @@ Chúng tôi tạo ra những thiết kế nội thất độc đáo, tinh tế v
 - Phát triển bền vững: Cam kết sử dụng vật liệu xanh, thân thiện với môi trường, với quy trình sản xuất có trách nhiệm và hướng đến tương lai bền vững.
 
 [EN]
-## The Origin | A symbol of the Vietnamese countryside
+## The Origin | It begins with a familiar material
 Photo: chapter-1.jpg | | Bamboo shoot
 Bamboo – a symbol of the Vietnamese countryside – was once present in every corner of life: from household objects to roofs, fences and the hammock of a summer afternoon. Over time, it slowly disappeared from modern life. In a country with abundant bamboo and skilled, meticulous hands, it is a pity that bamboo has remained a raw material, and that Vietnam has remained a manufacturer for foreign brands. Vietnam has the bamboo, the skills and the dedication, yet has not truly created products made by Vietnamese people, from Vietnamese bamboo, with a Vietnamese design spirit. Bamboo is still tied to traditional stereotypes and thought unsuited to modern design. We believe the opposite.
 
-## The Material | Beauty alongside sustainability
+## The Material | One material. Endless possibilities.
 Photo: chapter-4.jpg | | Bamboo grove
 Photo: material-node.jpg | | Bamboo node
 Photo: material-culms.jpg | | Bamboo culms
@@ -83,6 +101,13 @@ Photo: chapter-2.jpg | | A craftsman's hands
 Photo: craft-poles.jpg | | Whole bamboo poles
 Photo: chapter-3.jpg | | Finishing
 Photo: quote.jpg | |
+Photo: life-fishtrap-village.jpg | | A weaving village
+Photo: life-elder-traps.jpg | | An elder among fish traps
+Photo: life-hoian-bridge.jpg | | A bamboo bridge at dusk
+Photo: life-elder-weaving.jpg | | Her hands at work
+Photo: life-hanoi-workshop.jpg | | A Hanoi workshop
+Photo: life-bridge-bicycle.jpg | | An evening by the river
+Photo: life-traps-hanging.jpg | | Fish traps in the sun
 In handcrafted woodwork, some knowledge is only passed on through years of working side by side. VBamboo honours the craftsmen who have spent their lives understanding bamboo, and who patiently hand down what they know to those who come after.
 
 ## The Design | From raw material to Vietnamese design
@@ -93,9 +118,12 @@ Photo: design-sketch-light.webp | | Sketch
 Photo: design-light.jpg | | The Light
 We founded this brand to break those old limits, and to show that bamboo can enter contemporary living spaces – not only as a green material, but as a cultural symbol with depth, part of a modern aesthetic. With new design thinking and complete respect for bamboo’s natural, one-of-a-kind character, we create refined, practical furniture with soul: close enough to belong in everyday life, and distinctive enough to hold its own in international markets. This is not only the story of a material, but a journey to bring the value of Vietnamese bamboo and Vietnamese design to the world.
 
-## The Vision | Bringing Vietnamese bamboo to the world
+## The Space | Bamboo in contemporary architecture
 Photo: vision-space.jpg | | The Nobility
-We aim to be the pioneering furniture brand that brings Vietnamese bamboo to the world, through modern, practical and sustainable designs with a strong cultural identity. Each piece connects people, nature and tradition, celebrating the simple, unique beauty of bamboo through contemporary design thinking.
+Each piece connects people, nature and tradition, celebrating the simple, unique beauty of bamboo through contemporary design thinking.
+
+## The Vision | Vietnamese bamboo. Reaching the world.
+We aim to be the pioneering furniture brand that brings Vietnamese bamboo to the world, through modern, practical and sustainable designs with a strong cultural identity.
 
 We create distinctive, refined furniture of high aesthetic value, where Vietnamese bamboo keeps its rustic beauty while being reinterpreted in a modern, practical and inspiring design language. The brand celebrates traditional bamboo and helps change Vietnam’s place on the global design map, so the world knows Vietnam not only as a place of manufacture, but as a meeting point of precious native materials and deep creative intelligence. Vietnamese bamboo, Vietnamese ingenuity: carrying Vietnamese identity and ambition further.
 
