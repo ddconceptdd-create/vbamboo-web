@@ -12,6 +12,7 @@ import '@/styles/theme-forest.css';
 import '@/styles/theme-night.css';
 import '@/styles/story.css';
 import '@/styles/collections.css';
+import '@/styles/collection-story.css';
 import '@/styles/showcase.css';
 import '@/styles/about.css';
 import '@/styles/typography.css';
