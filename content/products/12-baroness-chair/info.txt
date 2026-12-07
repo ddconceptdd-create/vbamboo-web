@@ -40,6 +40,9 @@ Edition: natural | Tre tự nhiên, đệm đen | Natural bamboo, black seat | e
 
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một vòng cung nối liền tựa lưng và tay vịn. | One arc joining back and arms.
+# Mô hình 3D CH-018 (đen) và CH-018.2 (đỏ nâu) (DD gửi 07/12/2026), nén Draco + WebP để tải nhanh. Đổi mô hình theo phiên bản: ModelEdition: mã | file.
+Model: model-baroness-black.glb
+ModelEdition: oxblood | model-baroness-oxblood.glb
 ---
 [VI]
 ## Đặc điểm thiết kế
