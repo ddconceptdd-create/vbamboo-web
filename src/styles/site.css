@@ -3130,15 +3130,39 @@ blockquote.textures__story::before {
   position: relative;
 }
 
-/* The line that used to sit on the film opens the section after it. */
-.home-lede {
-  max-width: 24ch;
-  margin: 0 auto clamp(56px, 8vw, 112px);
-  text-align: center;
-  font-size: var(--fs-xl);
-  font-weight: 300;
-  line-height: 1.25;
-  color: var(--ink);
+/* Anchor for the arrow on the film: the collections slider follows right after it. */
+.home-anchor {
+  display: block;
+  height: 0;
+}
+
+/* The curated block sits close under the green introduction (no extra ivory band). */
+.curated {
+  padding-top: clamp(32px, 4vw, 56px);
+}
+
+/* "Trải nghiệm tận nơi": misty ink-wash bamboo on sage paper, same wash as the About chapters. */
+.visit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 0;
+  background:
+    radial-gradient(70% 90% at 82% 100%, rgb(146 162 118 / 0.3), transparent 72%),
+    radial-gradient(60% 80% at 8% 0%, rgb(166 180 138 / 0.26), transparent 72%),
+    linear-gradient(180deg, #e7eadb, #dde3cf);
+}
+.visit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url('/brand/bamboo-mist.webp') 100% 60% / min(1100px, 110%) auto no-repeat,
+    url('/brand/bamboo-mist.webp') 0 40% / min(760px, 90%) auto no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
 }
 
 /* Collection opening frames now start below the solid header. */
