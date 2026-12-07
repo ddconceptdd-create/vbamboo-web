@@ -40,12 +40,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </a>
       </section>
 
-      {/* 2 — Collections, straight after the film: the line, then the looping slider of sketches */}
-      <section className="home-intro" id="collections">
-        <div className="container">
-          <p className="home-lede" data-reveal>{d.home.heroLine}</p>
-        </div>
-      </section>
+      {/* 2 — Collections, straight after the film: the looping slider of sketches (the arrow above lands here) */}
+      <span id="collections" className="home-anchor" aria-hidden="true" />
       <CollectionShowcase
         eyebrow={d.home.collectionsEyebrow}
         title={d.home.collectionsTitle}
