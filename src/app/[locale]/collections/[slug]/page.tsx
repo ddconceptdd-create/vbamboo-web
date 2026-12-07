@@ -6,8 +6,9 @@ import { Dots, Reveal } from '@/components/collection-story/parts';
 import StoryFilm from '@/components/collection-story/StoryFilm';
 import StoryFloat from '@/components/collection-story/StoryFloat';
 import StoryHero from '@/components/collection-story/StoryHero';
+import StoryPortrait from '@/components/collection-story/StoryPortrait';
 import { LOCALES, categoryLabel, getDict, t, type Locale } from '@/i18n';
-import { dimensionsState, getCollection, getCollections, getProducts, IS_PRODUCTION, productName } from '@/lib/content';
+import { dimensionsState, getCollection, getCollections, getHome, getProducts, getSite, IS_PRODUCTION, productName } from '@/lib/content';
 
 export async function generateStaticParams() {
   const cs = await getCollections();
@@ -31,7 +32,7 @@ const two = (n: number) => String(n).padStart(2, '0');
  */
 export default async function CollectionPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
   const { locale, slug } = await params;
-  const [c, collections, allProducts] = await Promise.all([getCollection(slug), getCollections(), getProducts()]);
+  const [c, collections, allProducts, site, home] = await Promise.all([getCollection(slug), getCollections(), getProducts(), getSite(), getHome()]);
   if (!c) notFound();
   const d = getDict(locale);
   const s = d.collections.story;
@@ -51,6 +52,15 @@ export default async function CollectionPage({ params }: { params: Promise<{ loc
   const intro = t(c.intro, locale);
   const tagline = t(c.tagline, locale);
   const href = (p: { slug: string }) => `/${locale}/products/${p.slug}`;
+  // The featured piece as a portrait: its transparent cut-out.
+  const portrait = featured ? (featured.cardCutout ?? (featured.heroStyle === 'cutout' && /\.(webp|png)$/i.test(featured.heroImage ?? '') ? featured.heroImage : null)) : null;
+  const links = [
+    site?.instagram && { label: 'Instagram', href: site.instagram },
+    site?.facebook && { label: 'Facebook', href: site.facebook },
+    site?.linkedin && { label: 'LinkedIn', href: site.linkedin },
+    site?.phone && { label: site.phone, href: `tel:${site.phone.replace(/\s/g, '')}` },
+    { label: d.nav.contact, href: `/${locale}/contact` },
+  ].filter((x): x is { label: string; href: string } => Boolean(x));
 
   return (
     <div className="cs page-enter">
@@ -164,7 +174,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ loc
             </div>
             <div className="cs-sheet__bottom">
               <Reveal as="p" className="cs-lead">
-                {story || t(featured.summary, locale) || intro}
+                {t(featured.summary, locale) || intro}
               </Reveal>
               <Reveal delay={120}>
                 <Link href={href(featured)} className="cs-link">
@@ -176,7 +186,57 @@ export default async function CollectionPage({ params }: { params: Promise<{ loc
         </section>
       )}
 
-      {/* 04 — The film, full width, with one small tag */}
+      {/* 04 — The featured piece as a portrait in a dark room; a request card rises over it */}
+      {featured && (
+        <StoryPortrait
+          locale={locale}
+          piece={{ name: name(featured), slug: featured.slug, image: portrait }}
+          statement={story || tagline}
+          signature={{ name: 'VBamboo', role: s.signature }}
+          aside={t(home?.introText, locale)}
+          card={{ image: c.textures[0]?.image ?? c.settingImage, title: s.cardTitle }}
+          links={links}
+          collection={c.name}
+          labels={{
+            name: d.contact.name,
+            email: d.contact.email,
+            phone: d.contact.phone,
+            send: s.send,
+            sending: d.contact.sending,
+            sent: s.sent,
+            error: d.contact.error,
+            consent: d.contact.consent,
+            required: d.contact.required,
+          }}
+        />
+      )}
+
+      {/* 05 — A balance, in two halves */}
+      <section className="cs-row cs-split cs-balance" aria-labelledby="cs-balance">
+        <Dots />
+        <div className="cs-cell cs-cell--text">
+          <Reveal as="h2" id="cs-balance" className="cs-display">
+            {s.balance[0]} <em>{s.balance[1]}</em>
+            <br />
+            {s.balance[2]}
+          </Reveal>
+        </div>
+        <div className="cs-cell cs-cell--text">
+          <Reveal as="p" className="cs-eyebrow">
+            {s.servicesTitle}
+          </Reveal>
+          <Reveal as="p" className="cs-small cs-measure" delay={100}>
+            {s.servicesText}
+          </Reveal>
+          <Reveal delay={180}>
+            <Link href={`/${locale}/projects`} className="cs-link">
+              {s.servicesLink}
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 06 — The film, full width, with one small tag */}
       {(film || c.settingImage) && (
         <section className="cs-row cs-film" aria-label={s.film}>
           <StoryFilm
@@ -271,7 +331,10 @@ export default async function CollectionPage({ params }: { params: Promise<{ loc
         <StoryFloat
           title={[s.othersTitle[0], s.othersTitle[1]]}
           cta={{ label: s.allCollections, href: `/${locale}/collections` }}
-          images={others.flatMap((o) => [o.cinema.image, o.settingImage, o.textures[0]?.image ?? null]).filter((x): x is string => Boolean(x)).slice(0, 8)}
+          images={[0, 1, 2, 3]
+            .flatMap((k) => others.map((o) => [o.cinema.image, o.settingImage, o.opening, o.textures[0]?.image ?? null][k]))
+            .filter((x): x is string => Boolean(x))
+            .slice(0, 14)}
         />
       )}
 

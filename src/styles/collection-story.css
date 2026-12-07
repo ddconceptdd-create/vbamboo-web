@@ -631,13 +631,253 @@ main:has(> .cs) {
   }
 }
 
-/* -- 07 Dark room -------------------------------------------------------------------------- */
+/* -- 04 Portrait room, request card --------------------------------------------------------
+   The room (stage) stays on screen while the card rises over its lower half. */
+.cs-portrait {
+  --p: 0;
+  position: relative;
+  background: var(--cs-dark);
+  color: #fff;
+}
+.cs-portrait__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 55% 70% at 50% 62%, #2a2f2a 0%, #1a1d1a 45%, #101210 100%);
+}
+.cs-portrait__glow {
+  position: absolute;
+  left: 50%;
+  bottom: -10%;
+  width: 60vw;
+  height: 40vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgb(232 214 180 / 0.12), rgb(232 214 180 / 0) 70%);
+  pointer-events: none;
+}
+.cs-portrait__piece {
+  position: absolute;
+  left: 50%;
+  bottom: 9svh;
+  width: min(44vw, 70svh);
+  height: 74svh;
+  transform: translateX(-50%) scale(calc(1 + var(--p) * 0.06));
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.45));
+}
+.cs-portrait__piece img {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.cs-portrait__words {
+  position: absolute;
+  left: var(--cs-side);
+  top: calc(var(--header-h) + clamp(24px, 6svh, 64px));
+  width: min(36vw, 560px);
+  opacity: calc(1 - var(--p) * 1.4);
+}
+.cs-portrait__statement {
+  margin: 0 0 22px;
+  font-family: var(--sans);
+  font-size: clamp(18px, 0.9vw + 10px, 26px);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+.cs-portrait__name {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 400;
+}
+.cs-portrait__role,
+.cs-portrait__aside {
+  margin: 4px 0 0;
+  font-family: var(--sans);
+  font-size: 10px;
+  line-height: 1.75;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.6);
+}
+.cs-portrait__aside {
+  position: absolute;
+  right: var(--cs-side);
+  top: calc(var(--header-h) + clamp(80px, 18svh, 180px));
+  width: min(24vw, 340px);
+  margin: 0;
+  opacity: calc(1 - var(--p) * 1.4);
+}
+.cs-portrait__rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9svh;
+  height: 1px;
+  background: rgb(255 255 255 / 0.16);
+}
+.cs-portrait__rule i {
+  position: absolute;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+}
+.cs-portrait__rule i:nth-child(1) {
+  left: calc(var(--cs-side) - 2px);
+}
+.cs-portrait__rule i:nth-child(2) {
+  left: calc(50% - 2.5px);
+}
+.cs-portrait__rule i:nth-child(3) {
+  right: calc(var(--cs-side) - 2px);
+}
+.cs-portrait__over {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  /* starts below the screen, so the room is seen whole first; then rises over it */
+  margin-top: -9svh;
+  padding: 24svh var(--cs-side) clamp(28px, 4svh, 48px);
+  pointer-events: none;
+}
+.cs-portrait__over > * {
+  pointer-events: auto;
+}
+.cs-portrait__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.cs-portrait__links a {
+  display: inline-block;
+  padding-block: 8px;
+  color: #fff;
+  background: linear-gradient(currentColor, currentColor) left 80% / 100% 1px no-repeat;
+}
+.cs-card {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(14px, 1.4vw, 24px);
+  padding: clamp(10px, 0.8vw, 14px);
+  background: var(--cs-paper);
+  color: var(--cs-ink);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.35);
+}
+.cs-card__img {
+  position: relative;
+  min-height: clamp(260px, 28vw, 420px);
+  overflow: hidden;
+}
+.cs-card__img img {
+  object-fit: cover;
+}
+.cs-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 4px 6px 4px 0;
+}
+.cs-card__title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(16px, 0.5vw + 11px, 20px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.cs-card__done {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cs-form {
+  display: grid;
+  gap: 4px;
+}
+.cs-form input:not([type='checkbox']) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--cs-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--cs-ink);
+  font-family: var(--sans);
+  font-size: 13px;
+}
+.cs-form input::placeholder {
+  color: var(--cs-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cs-form input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--cs-ink);
+}
+.cs-form button {
+  min-height: 48px;
+  margin-top: 8px;
+  border: 0;
+  border-bottom: 1px solid var(--cs-ink);
+  background: none;
+  color: var(--cs-ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 400;
+}
+.cs-form button:hover {
+  background: rgb(29 29 26 / 0.04);
+}
+.cs-form__consent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 8px;
+  font-family: var(--sans);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+}
+.cs-form__consent input {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 1px 0 0;
+}
+.cs-form__error {
+  margin: 4px 0 0;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--danger);
+}
+.cs-balance {
+  min-height: min(80svh, 46vw);
+}
+
+/* -- 08 Dark room: the other collections at three depths --------------------------------- */
 .cs-float {
   position: relative;
-  height: min(110svh, 72vw);
-  min-height: 520px;
+  height: min(100svh, 58vw);
+  min-height: 560px;
   overflow: hidden;
-  background: var(--cs-dark);
+  background: radial-gradient(ellipse 40% 45% at 50% 50%, #161915, var(--cs-dark) 70%);
   color: #fff;
 }
 .cs-float::before {
@@ -647,18 +887,29 @@ main:has(> .cs) {
   bottom: 0;
   left: 50%;
   width: 1px;
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.08);
 }
 .cs-float__item {
   position: absolute;
   aspect-ratio: 4 / 5;
   will-change: transform;
 }
+.cs-float__item[data-depth='far'] {
+  z-index: 0;
+  filter: brightness(0.38) saturate(0.7) blur(1.5px);
+}
+.cs-float__item[data-depth='mid'] {
+  z-index: 1;
+  filter: brightness(0.62) saturate(0.85);
+}
+.cs-float__item[data-depth='near'] {
+  z-index: 3;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.5);
+}
 .cs-float__img {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  opacity: 0.85;
 }
 .cs-float__img img {
   object-fit: cover;
@@ -666,21 +917,24 @@ main:has(> .cs) {
 .cs-float__text {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: grid;
   place-content: center;
   justify-items: center;
   gap: 20px;
   padding: 0 var(--cs-side);
   pointer-events: none;
+  background: radial-gradient(ellipse 26% 22% at 50% 50%, rgb(11 12 10 / 0.75), rgb(11 12 10 / 0) 100%);
 }
 .cs-float__text > * {
   pointer-events: auto;
 }
 .cs-float .cs-display {
   max-width: 14ch;
+  font-size: clamp(36px, 3.2vw + 12px, 72px);
 }
 
-/* -- 08 Next collection ---------------------------------------------------------------------- */
+/* -- 09 Next collection ---------------------------------------------------------------------- */
 #main .cs > section.cs-next {
   padding: 0;
   margin: 0;
@@ -841,8 +1095,51 @@ main:has(> .cs) {
   .cs-grid__cell[data-shape='wide'] {
     grid-row: span 1;
   }
-  .cs-float__item {
-    width: 22vw !important;
+  .cs-float {
+    height: 130vw;
+    min-height: 0;
+  }
+  .cs-float__item[data-depth='near'] {
+    width: 27vw !important;
+  }
+  .cs-float__text {
+    background: radial-gradient(ellipse 60% 26% at 50% 50%, rgb(11 12 10 / 0.85), rgb(11 12 10 / 0) 100%);
+  }
+  .cs-float__item[data-depth='mid'] {
+    width: 20vw !important;
+  }
+  .cs-float__item[data-depth='far'] {
+    width: 13vw !important;
+  }
+  .cs-portrait__stage {
+    min-height: 600px;
+  }
+  .cs-portrait__words {
+    width: auto;
+    right: var(--cs-side);
+  }
+  .cs-portrait__aside {
+    display: none;
+  }
+  .cs-portrait__piece {
+    width: 88vw;
+    height: 52svh;
+  }
+  .cs-portrait__over {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: -6svh;
+    padding-top: 30svh;
+  }
+  .cs-portrait__links {
+    order: 2;
+  }
+  .cs-card {
+    grid-template-columns: 1fr;
+  }
+  .cs-card__img {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
   }
   .cs-tag {
     left: 12px;
@@ -852,6 +1149,13 @@ main:has(> .cs) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cs-portrait__words,
+  .cs-portrait__aside {
+    opacity: 1 !important;
+  }
+  .cs-portrait__piece {
+    transform: translateX(-50%) !important;
+  }
   .js .cs [data-reveal],
   .js .cs [data-reveal] img,
   .js .cs-float [data-reveal],
