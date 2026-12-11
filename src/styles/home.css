@@ -1,0 +1,298 @@
+/* Home (design phase 2, 2026-12-11): film, collections, product groups, brand.
+   The scroll snaps to each screen. Only motion: photo crossfade, caption rise, slow hover zoom. */
+html:has(.home-snap) {
+  scroll-snap-type: y mandatory;
+  scroll-padding-block: 0;
+}
+
+.home-snap {
+  font-family: var(--sans);
+}
+
+.home-snap > .hero--home,
+.hc,
+.hbrand {
+  scroll-snap-align: start;
+}
+
+.home-snap > .hero--home {
+  height: 100svh;
+  min-height: 100svh;
+}
+
+.home-snap > .home-anchor {
+  display: block;
+  height: 0;
+  scroll-margin: 0;
+}
+
+html:has(.home-snap) .site-footer {
+  scroll-snap-align: end;
+}
+
+/* -- 2. Collections ------------------------------------------------------- */
+.hc {
+  --hc-side: clamp(20px, 3vw, 48px);
+  --hc-bottom: clamp(24px, 4vh, 48px);
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  overflow: hidden;
+  color: #f3ecdd;
+  background: #242b20;
+}
+
+.hc__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  touch-action: pan-y pinch-zoom;
+  transition: opacity 900ms ease-in-out;
+}
+
+.hc__slide[aria-hidden='false'] {
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hc::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(32deg, rgb(12 16 11 / 0.32), transparent 48%);
+  pointer-events: none;
+}
+
+.hc__caption,
+.hc__controls {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--hc-bottom);
+}
+
+.hc__caption {
+  left: var(--hc-side);
+  right: calc(var(--hc-side) + 100px);
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
+
+.hc__clip {
+  overflow: hidden;
+}
+
+.hc__clip + .hc__clip {
+  margin-top: 6px;
+}
+
+.hc__line {
+  display: block;
+  line-height: 1.5;
+}
+
+.hc__eyebrow {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+}
+
+.hc__name {
+  font-size: clamp(18px, 1.2vw + 10px, 26px);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+}
+
+.hc__caption--enter .hc__line {
+  animation: hc-rise 700ms ease-out both;
+}
+
+.hc__caption--enter .hc__name {
+  animation-delay: 80ms;
+}
+
+@keyframes hc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hc__controls {
+  right: var(--hc-side);
+  display: flex;
+  gap: 4px;
+}
+
+.hc__controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.hc__slide:focus-visible,
+.hcat__tile:focus-visible {
+  outline: 2px solid #f9ca7f;
+  outline-offset: -4px;
+}
+
+.hc__controls button:focus-visible,
+.hbrand a:focus-visible {
+  outline: 2px solid #f9ca7f;
+  outline-offset: 2px;
+}
+
+/* -- 3. Product groups ---------------------------------------------------- */
+.hcat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.hcat__tile {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  flex: 1 1 100%;
+  min-width: 0;
+  height: 70svh;
+  overflow: hidden;
+  background: #242b20;
+  color: #fff;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+/* A faint veil so the white label reads on light rooms. */
+.hcat__tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(20 18 14 / 0.16);
+  pointer-events: none;
+}
+
+.hcat__name {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.25);
+  padding-inline: 16px;
+  text-align: center;
+  font: 400 15px/1.5 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 700px) {
+  .hcat__tile {
+    flex: 1 1 33.333%;
+    height: 100svh;
+    scroll-snap-align: none;
+  }
+
+  .hcat__tile:nth-child(3n + 1) {
+    scroll-snap-align: start;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hcat__tile img {
+    transition: transform 1.2s ease;
+  }
+
+  .hcat__tile:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* -- 4. Brand and visit --------------------------------------------------- */
+.hbrand {
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: max(64px, var(--header-h, 0px)) clamp(20px, 6vw, 88px) 64px;
+  background: #242b20 url('/brand/green-ground.webp') center / cover no-repeat;
+  color: #f3ecdd;
+}
+
+.hbrand__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.hbrand .intro__logo {
+  justify-self: center;
+  max-width: 100%;
+  color: #f9ca7f;
+}
+
+.hbrand__copy h2 {
+  margin: 0;
+  color: #f3ecdd;
+  font: 400 clamp(32px, 4vw, 60px) / 1.1 var(--serif);
+}
+
+.hbrand__copy p {
+  margin: 16px 0;
+  color: #c2c6b4;
+  font: 400 16px/1.7 var(--sans);
+}
+
+.hbrand__copy a {
+  color: #f9ca7f;
+  font-family: var(--sans);
+}
+
+.hbrand__visit {
+  margin-top: clamp(28px, 4vw, 52px);
+  padding-top: clamp(20px, 3vw, 36px);
+  border-top: 1px solid rgb(249 202 127 / 0.25);
+}
+
+.hbrand__visit h3 {
+  margin: 0;
+  color: #f3ecdd;
+  font: 500 16px/1.4 var(--sans);
+}
+
+@media (min-width: 960px) {
+  .hbrand__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.home-snap) {
+    scroll-snap-type: y proximity;
+  }
+
+  .hc__slide,
+  .hc__caption--enter .hc__line,
+  .hcat__tile img {
+    animation: none;
+    transition: none;
+  }
+
+  .hcat__tile:hover img {
+    transform: none;
+  }
+}

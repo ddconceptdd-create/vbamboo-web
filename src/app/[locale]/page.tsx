@@ -1,26 +1,49 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import Media from '@/components/Media';
-import CollectionShowcase from '@/components/CollectionShowcase';
+import { notFound } from 'next/navigation';
 import HeroImage from '@/components/HeroImage';
 import HeroVideo from '@/components/HeroVideo';
-import ProductGrid from '@/components/ProductGrid';
-import { getDict, t, type Locale } from '@/i18n';
-import { getCollections, getHome, getProducts, getProjects, toCard, toProjectCard } from '@/lib/content';
-import ProjectCard from '@/components/ProjectCard';
+import HomeCollections from '@/components/home/HomeCollections';
+import { getCollections, getHome, getProducts, getStores } from '@/lib/content';
+import { CATEGORIES, getDict, isLocale, t, type Locale } from '@/i18n';
 
-export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params;
+/**
+ * Home (design phase 2, 2026-12-11): four screens that the scroll snaps to.
+ * 1 film · 2 collections, one full-screen photo each · 3 product groups, edge-to-edge tiles · 4 brand + visit on green.
+ */
+export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale: raw } = await params;
+  if (!isLocale(raw)) notFound();
+  const locale: Locale = raw;
   const d = getDict(locale);
-  const [home, products, collections, projects] = await Promise.all([getHome(), getProducts(), getCollections(), getProjects()]);
-  const featuredProjects = projects.slice(0, 2).map((p) => toProjectCard(p, locale, d.projects));
+  const [collections, home, products, stores] = await Promise.all([getCollections(), getHome(), getProducts(), getStores()]);
   const heroCollection = collections.find((c) => c.slug === home?.heroCollection) ?? collections[0];
-  const featured = products.filter((p) => p.featured).slice(0, 6);
-  const curated = (featured.length ? featured : products.slice(0, 6)).map((p) => toCard(p, locale, collections));
-  const count = (slug: string) => products.filter((p) => p.collection === slug).length;
+  const slides = collections.map((c) => ({
+    slug: c.slug,
+    href: `/${locale}/collections/${encodeURIComponent(c.slug)}`,
+    name: c.name,
+    image: c.opening ?? c.heroImage,
+    focus: c.opening ? c.openingFocus : '50% 50%',
+    alt: t(c.heroAlt, locale) || c.name,
+  }));
+  // One room photograph per product group: the first architectural gallery shot in that group, else a product photo.
+  const categories = CATEGORIES.flatMap((c) => {
+    const group = products.filter((product) => product.category === c.slug);
+    let image = group[0]?.heroImage;
+    for (const product of group) {
+      const shot = product.gallery.find((item) => item.kind === 'architectural' && item.image);
+      if (shot?.image) {
+        image = shot.image;
+        break;
+      }
+    }
+    return image ? [{ slug: c.slug, name: c[locale], image }] : [];
+  });
+  const mapsUrl = stores[0]?.mapsUrl?.trim();
 
   return (
-    <div className="page-enter">
-      {/* 1 — Film: muted, with a pause button; the poster photo is the first frame and the reduced-motion view */}
+    <div className="home-snap">
+      {/* 1 — Film */}
       <section className="hero hero--home" aria-label="VBamboo">
         <div className="hero__media">
           <HeroImage src={home?.heroImage ?? heroCollection?.heroImage} mobileSrc={home?.heroImageMobile} alt={t(home?.heroAlt, locale)} />
@@ -40,109 +63,46 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
         </a>
       </section>
 
-      {/* 2 — Collections, straight after the film: the looping slider of sketches (the arrow above lands here) */}
+      {/* 2 — Collections */}
       <span id="collections" className="home-anchor" aria-hidden="true" />
-      <CollectionShowcase
-        eyebrow={d.home.collectionsEyebrow}
-        title={d.home.collectionsTitle}
-        labels={{ discover: d.home.discover, pause: d.home.slidesPause, play: d.home.slidesPlay, prev: d.home.slidesPrev, next: d.home.slidesNext, show: d.home.slidesShow }}
-        slides={collections.map((c) => ({
-          slug: c.slug,
-          href: `/${locale}/collections/${c.slug}`,
-          name: c.name,
-          tagline: t(c.tagline, locale),
-          count: d.common.pieces(count(c.slug)),
-          pieces: products.filter((p) => p.collection === c.slug).map((p) => p.name).slice(0, 5),
-          image: c.opening ?? c.heroImage,
-          focus: c.opening ? c.openingFocus : '50% 50%',
-        }))}
-      />
+      <HomeCollections slides={slides} eyebrow={d.home.collectionsEyebrow} labels={{ prev: d.home.slidesPrev, next: d.home.slidesNext, show: d.home.slidesShow }} />
 
-      {/* 3 — Brand introduction: gold emblem on woven green */}
-      <section className="intro woven">
-        <div className="container intro__grid">
-          <span className="logo intro__logo" data-reveal="fade" aria-hidden="true" />
-          <div>
-            <h2 className="intro__title" data-reveal>
-              {t(home?.introTitle, locale)}
-            </h2>
-            <p className="intro__text" data-reveal style={{ '--d': '120ms' } as React.CSSProperties}>
-              {t(home?.introText, locale)}
-            </p>
-            <Link href={`/${locale}/about`} className="link-line" data-reveal style={{ '--d': '220ms', color: 'var(--gold)' } as React.CSSProperties}>
-              {d.common.readMore} <span className="arrow" aria-hidden="true">→</span>
+      {/* 3 — Product groups */}
+      {categories.length > 0 && (
+        <section className="hcat" aria-label={locale === 'vi' ? 'Nhóm sản phẩm' : 'Product categories'}>
+          {categories.map((category) => (
+            <Link key={category.slug} className="hcat__tile" href={`/${locale}/products?category=${encodeURIComponent(category.slug)}#catalog`}>
+              <Image src={category.image} alt="" fill sizes="(min-width: 700px) 34vw, 100vw" quality={85} style={{ objectFit: 'cover' }} />
+              <span className="hcat__name">{category.name}</span>
             </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 4 — Curated selection */}
-      <section className="section curated">
-        <div className="container">
-          <header className="section-head">
-            <div>
-              <span className="eyebrow" data-reveal>{d.home.curatedEyebrow}</span>
-              <h2 className="section-head__title" data-reveal>{t(home?.curatedTitle, locale)}</h2>
-            </div>
-            <Link href={`/${locale}/products`} className="link-line" data-reveal>
-              {d.common.viewAll} <span className="arrow" aria-hidden="true">→</span>
-            </Link>
-          </header>
-        </div>
-        <ProductGrid cards={curated} locale={locale} />
-      </section>
-
-      {/* 4b — Projects: the pieces at work in real spaces */}
-      {featuredProjects.length > 0 && (
-        <section className="section home-projects">
-          <div className="container">
-            <header className="section-head">
-              <div>
-                <span className="eyebrow" data-reveal>{d.projects.teaserEyebrow}</span>
-                <h2 className="section-head__title" data-reveal>{d.projects.teaserTitle}</h2>
-              </div>
-              <Link href={`/${locale}/projects`} className="link-line" data-reveal>
-                {d.projects.viewAll} <span className="arrow" aria-hidden="true">→</span>
-              </Link>
-            </header>
-          </div>
-          <div className="project-grid">
-            {featuredProjects.map((p, i) => (
-              <ProjectCard key={p.slug} p={p} locale={locale} delay={i * 80} />
-            ))}
-          </div>
+          ))}
         </section>
       )}
 
-      {/* 5 — The workshop and the people */}
-      <section className="section workshop" data-theme="forest">
-        <div className="container workshop__grid">
-          <div className="workshop__text">
-            <span className="eyebrow" data-reveal>{d.home.workshopEyebrow}</span>
-            <h2 className="section-head__title" data-reveal>{t(home?.workshopTitle, locale)}</h2>
-            <p className="prose" data-reveal style={{ '--d': '120ms' } as React.CSSProperties}>
-              {t(home?.workshopText, locale)}
-            </p>
+      {/* 4 — Brand and visit, on the green ground */}
+      <section className="hbrand" aria-labelledby="home-brand-title">
+        <div className="hbrand__inner">
+          <span className="logo intro__logo" aria-hidden="true" />
+          <div className="hbrand__copy">
+            <h2 id="home-brand-title">{t(home?.introTitle, locale)}</h2>
+            <p>{t(home?.introText, locale)}</p>
+            <Link href={`/${locale}/about`}>
+              {d.common.readMore} <span aria-hidden="true">→</span>
+            </Link>
+            <div className="hbrand__visit">
+              <h3>{d.home.visitTitle}</h3>
+              <p>{d.home.visitText}</p>
+              {mapsUrl ? (
+                <a href={mapsUrl} target="_blank" rel="noopener">
+                  {d.home.visitCta} <span aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <Link href={`/${locale}/stores`}>
+                  {d.home.visitCta} <span aria-hidden="true">→</span>
+                </Link>
+              )}
+            </div>
           </div>
-          <div className="workshop__images">
-            {(home?.workshopImages ?? []).slice(0, 3).map((w, i) => (
-              <figure key={i} className={`workshop__fig workshop__fig--${i + 1}`}>
-                <Media src={w.image} alt={t(w.caption, locale)} ratio={i === 0 ? '4 / 5' : '1 / 1'} sizes="(min-width: 960px) 30vw, 50vw" reveal delay={i * 150} />
-                <figcaption>{t(w.caption, locale)}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6 — Visit */}
-      <section className="visit">
-        <div className="container visit__inner" data-reveal>
-          <h2 className="section-head__title">{d.home.visitTitle}</h2>
-          <p className="prose">{d.home.visitText}</p>
-          <Link href={`/${locale}/stores`} className="btn btn--ghost">
-            {d.home.visitCta}
-          </Link>
         </div>
       </section>
     </div>

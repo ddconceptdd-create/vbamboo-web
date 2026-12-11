@@ -16,10 +16,10 @@ html.js [data-reveal] img:not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .p
   animation: none;
 }
 
-/* C. Replace the woven texture with solid moss. */
+/* C. Replace the woven texture with the new green ground (phase 2). */
 .woven {
-  background-color: var(--moss);
-  background-image: none;
+  background: #242b20 url('/brand/green-ground.webp') center / cover no-repeat;
+  background-blend-mode: normal;
 }
 
 /* D. Give the visit section a solid ivory background. */
@@ -38,4 +38,12 @@ html.js [data-reveal] img:not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .p
 
 :is(.woven, .on-moss, [data-theme='forest']) .eyebrow:not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme])):not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme]) *) {
   color: var(--on-moss-muted);
+}
+
+/* F. Use the same green ground on forest surfaces and the philosophy chapter. */
+[data-theme='forest'],
+:root:has([data-page-theme='forest']) body::before,
+.ab-ch--philosophy {
+  background: #242b20 url('/brand/green-ground.webp') center / cover no-repeat;
+  background-blend-mode: normal;
 }
