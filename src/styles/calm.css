@@ -1,0 +1,41 @@
+/* Calm layer (design phase 1, 2026-12-11): fewer effects, plainer grounds.
+   Loaded last. Protected regions keep their own motion and colours:
+   .cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme] */
+
+/* A. Show reveal elements and their images immediately. */
+html.js [data-reveal]:not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme])):not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme]) *),
+html.js [data-reveal] img:not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme])):not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme]) *) {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  transition: none;
+}
+
+/* B. Remove the page entrance animation. */
+.page-enter:not(.cs) {
+  animation: none;
+}
+
+/* C. Replace the woven texture with solid moss. */
+.woven {
+  background-color: var(--moss);
+  background-image: none;
+}
+
+/* D. Give the visit section a solid ivory background. */
+.visit {
+  background: var(--ivory-2);
+}
+
+.visit::before {
+  display: none;
+}
+
+/* E. Use muted label colors on light and moss backgrounds. */
+.eyebrow:not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme])):not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme]) *) {
+  color: var(--ink-muted);
+}
+
+:is(.woven, .on-moss, [data-theme='forest']) .eyebrow:not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme])):not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .product, [data-page-theme]) *) {
+  color: var(--on-moss-muted);
+}

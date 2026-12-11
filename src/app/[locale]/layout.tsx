@@ -17,13 +17,13 @@ import '@/styles/showcase.css';
 import '@/styles/about.css';
 import '@/styles/typography.css';
 import '@/styles/rules.css';
+import '@/styles/calm.css';
 import { LOCALES, getDict, isLocale, type Locale } from '@/i18n';
 import { getCategoriesInUse, getSearchIndex, getSite, IS_PRODUCTION } from '@/lib/content';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import RevealObserver from '@/components/RevealObserver';
 import ScrollMotion from '@/components/ScrollMotion';
-import Splash from '@/components/Splash';
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
@@ -67,16 +67,14 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
-        {/* Marks the page as JS-enabled before paint, and shows the opening logo screen once per visit. */}
+        {/* Marks the page as JS-enabled before paint. */}
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              "var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('vb-splash'))d.setAttribute('data-splash','')}catch(e){d.setAttribute('data-splash','')}",
+            __html: "document.documentElement.classList.add('js')",
           }}
         />
       </head>
       <body>
-        <Splash />
         <a className="skip-link" href="#main">
           {dict.nav.skip}
         </a>
