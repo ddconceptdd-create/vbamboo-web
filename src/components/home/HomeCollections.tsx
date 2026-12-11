@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useLayoutEffect, useRef, useState, type PointerEvent } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
 
 type Slide = {
   slug: string;
@@ -19,19 +19,77 @@ type Props = {
   labels: { prev: string; next: string; show: string };
 };
 
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+const AUTOPLAY_MS = 5000;
+const VISIBLE_RATIO = 0.6;
+
+function documentAllowsPlayback() {
+  return !document.hidden && !window.matchMedia(REDUCED_MOTION).matches;
+}
+
+function subscribeToPlaybackChanges(notify: () => void) {
+  const motion = window.matchMedia(REDUCED_MOTION);
+  motion.addEventListener('change', notify);
+  document.addEventListener('visibilitychange', notify);
+  return () => {
+    motion.removeEventListener('change', notify);
+    document.removeEventListener('visibilitychange', notify);
+  };
+}
+
+const serverAllowsPlayback = () => false;
+
 /**
- * Home, screen 2: one full-screen photograph per collection (Karimoku Case style).
- * Caption bottom left rises in on change, thin arrows bottom right; the photo links to the collection.
- * Only a crossfade and the caption rise; no autoplay.
+ * Home, screen 2: one full-screen photograph per collection (Karimoku Case pace).
+ * Autoplay every 5 s with a 1.8 s crossfade; pauses on hover, keyboard focus, hidden tab, off-screen
+ * and reduced motion. While it fills the screen the header slides away (html[data-hc-active]).
  */
-export default function HomeCollections({ slides, eyebrow, labels }: Props) {
+export default function HomeCollections(props: Props) {
+  return props.slides.length > 0 ? <CollectionCarousel {...props} /> : null;
+}
+
+function CollectionCarousel({ slides, eyebrow, labels }: Props) {
   const [{ index, changed }, setSlide] = useState({ index: 0, changed: false });
-  const active = index < slides.length ? index : 0;
+  const count = slides.length;
+  const active = index < count ? index : 0;
   const slide = slides[active];
   const region = useRef<HTMLElement>(null);
   const restoreLinkFocus = useRef(false);
   const start = useRef<{ id: number; x: number; y: number } | null>(null);
   const suppressTap = useRef(false);
+
+  const [inView, setInView] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const allowed = useSyncExternalStore(subscribeToPlaybackChanges, documentAllowsPlayback, serverAllowsPlayback);
+  const autoplay = count > 1 && inView && allowed && !hovered && !focused;
+
+  useEffect(() => {
+    const section = region.current;
+    if (!section) return;
+    const root = document.documentElement;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (!entry) return;
+        const visible = entry.isIntersecting && entry.intersectionRatio >= VISIBLE_RATIO;
+        setInView(visible);
+        if (visible) {
+          root.dataset.hcActive = '';
+          setHovered(window.matchMedia('(any-hover: hover)').matches && section.matches(':hover'));
+          setFocused(!!section.querySelector(':focus-visible'));
+        } else {
+          delete root.dataset.hcActive;
+        }
+      },
+      { threshold: VISIBLE_RATIO },
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      delete root.dataset.hcActive;
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (restoreLinkFocus.current) {
@@ -40,15 +98,26 @@ export default function HomeCollections({ slides, eyebrow, labels }: Props) {
     }
   }, [active]);
 
-  function move(step: number) {
-    const count = slides.length;
-    if (count < 2) return;
-    restoreLinkFocus.current = !!region.current?.querySelector('.hc__slide:focus');
-    setSlide((previous) => ({
-      index: ((previous.index < count ? previous.index : 0) + step + count) % count,
-      changed: true,
-    }));
-  }
+  const move = useCallback(
+    (step: number) => {
+      if (count < 2) return;
+      restoreLinkFocus.current = !!region.current?.querySelector('.hc__slide:focus');
+      setSlide((previous) => ({
+        index: ((previous.index < count ? previous.index : 0) + step + count) % count,
+        changed: true,
+      }));
+    },
+    [count],
+  );
+
+  // A new timer for every slide, so an arrow click or a swipe restarts the 5 s.
+  useEffect(() => {
+    if (!autoplay) return;
+    const timer = window.setTimeout(() => {
+      if (documentAllowsPlayback()) move(1);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [active, autoplay, move]);
 
   function beginSwipe(event: PointerEvent<HTMLAnchorElement>) {
     if (!event.isPrimary) return;
@@ -78,6 +147,16 @@ export default function HomeCollections({ slides, eyebrow, labels }: Props) {
       aria-roledescription="carousel"
       aria-label={eyebrow}
       tabIndex={-1}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') setHovered(true);
+      }}
+      onPointerLeave={() => setHovered(false)}
+      // Only keyboard focus pauses; a mouse click on an arrow must not stop the slideshow.
+      onFocusCapture={(event) => setFocused(event.target.matches(':focus-visible'))}
+      onBlurCapture={(event) => {
+        const next = event.relatedTarget;
+        setFocused(next instanceof Element && event.currentTarget.contains(next) && next.matches(':focus-visible'));
+      }}
       onKeyDown={(event) => {
         if (slides.length < 2 || event.altKey || event.ctrlKey || event.metaKey) return;
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -110,8 +189,7 @@ export default function HomeCollections({ slides, eyebrow, labels }: Props) {
               fill
               sizes="100vw"
               quality={90}
-              priority={false}
-              loading="lazy"
+              loading={i === 0 ? 'eager' : 'lazy'}
               draggable={false}
               style={{ objectFit: 'cover', objectPosition: item.focus }}
             />
@@ -119,7 +197,7 @@ export default function HomeCollections({ slides, eyebrow, labels }: Props) {
         </Link>
       ))}
 
-      <div className="hc__caption" aria-live="polite" aria-atomic="true">
+      <div className="hc__caption" aria-live={autoplay ? 'off' : 'polite'} aria-atomic="true">
         <div key={active} className={changed ? 'hc__caption--enter' : undefined}>
           <div className="hc__clip">
             <span className="hc__line hc__eyebrow">{`${eyebrow.toUpperCase()} ${String(active + 1).padStart(2, '0')}`}</span>

@@ -22,16 +22,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     slug: c.slug,
     href: `/${locale}/collections/${encodeURIComponent(c.slug)}`,
     name: c.name,
-    image: c.opening ?? c.heroImage,
-    focus: c.opening ? c.openingFocus : '50% 50%',
+    image: c.heroImage ?? c.opening,
+    focus: '50% 50%',
     alt: t(c.heroAlt, locale) || c.name,
   }));
-  // One room photograph per product group: the first architectural gallery shot in that group, else a product photo.
+  // One whole-product photo per group: the first studio shot in that group, else the first product's card or hero.
   const categories = CATEGORIES.flatMap((c) => {
     const group = products.filter((product) => product.category === c.slug);
-    let image = group[0]?.heroImage;
+    const first = group[0];
+    let image = first?.galleryCard.image || first?.heroImage;
     for (const product of group) {
-      const shot = product.gallery.find((item) => item.kind === 'architectural' && item.image);
+      const shot = product.gallery.find((item) => item.kind === 'studio' && item.image);
       if (shot?.image) {
         image = shot.image;
         break;
@@ -72,7 +73,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <section className="hcat" aria-label={locale === 'vi' ? 'Nhóm sản phẩm' : 'Product categories'}>
           {categories.map((category) => (
             <Link key={category.slug} className="hcat__tile" href={`/${locale}/products?category=${encodeURIComponent(category.slug)}#catalog`}>
-              <Image src={category.image} alt="" fill sizes="(min-width: 700px) 34vw, 100vw" quality={85} style={{ objectFit: 'cover' }} />
+              <span className="hcat__media">
+                <Image src={category.image} alt="" fill sizes="(min-width: 700px) 34vw, 50vw" quality={85} />
+              </span>
               <span className="hcat__name">{category.name}</span>
             </Link>
           ))}

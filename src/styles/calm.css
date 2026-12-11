@@ -47,3 +47,10 @@ html.js [data-reveal] img:not(:is(.cine, .cs, .cs-float, .showcase, .catalog, .p
   background: #242b20 url('/brand/green-ground.webp') center / cover no-repeat;
   background-blend-mode: normal;
 }
+
+/* G. Give the site footer a deeper, solid green so it parts from the textured brand block (phase 3). */
+.site-footer.woven {
+  background: #171b15;
+  background-image: none;
+  border-top: 1px solid rgb(249 202 127 / 0.18);
+}

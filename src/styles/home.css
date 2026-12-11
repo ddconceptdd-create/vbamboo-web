@@ -1,4 +1,4 @@
-/* Home (design phase 2, 2026-12-11): film, collections, product groups, brand.
+/* Home (design phases 2–3, 2026-12-11): film, collections, product groups, brand.
    The scroll snaps to each screen. Only motion: photo crossfade, caption rise, slow hover zoom. */
 html:has(.home-snap) {
   scroll-snap-type: y mandatory;
@@ -31,12 +31,31 @@ html:has(.home-snap) .site-footer {
 }
 
 /* -- 2. Collections ------------------------------------------------------- */
+/* The header slides away while the collection photos fill the screen. */
+html:has(.home-snap) .site-header {
+  transition:
+    background-color 500ms var(--ease),
+    color 500ms var(--ease),
+    border-color 500ms var(--ease),
+    transform 0.6s ease,
+    opacity 0.6s ease;
+}
+
+html[data-hc-active] .site-header:not([data-menu]) {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
 .hc {
   --hc-side: clamp(20px, 3vw, 48px);
   --hc-bottom: clamp(24px, 4vh, 48px);
   position: relative;
   isolation: isolate;
   height: 100svh;
+  margin: 0;
+  padding: 0;
+  border: 0;
   overflow: hidden;
   color: #f3ecdd;
   background: #242b20;
@@ -48,7 +67,7 @@ html:has(.home-snap) .site-footer {
   opacity: 0;
   pointer-events: none;
   touch-action: pan-y pinch-zoom;
-  transition: opacity 900ms ease-in-out;
+  transition: opacity 1800ms ease;
 }
 
 .hc__slide[aria-hidden='false'] {
@@ -105,21 +124,31 @@ html:has(.home-snap) .site-footer {
   letter-spacing: 0.3em;
 }
 
+/* Karimoku timing: fade 1 s from 0.2 s, rise 1 s (eyebrow from 0.2 s, name from 0.6 s). */
 .hc__caption--enter .hc__line {
-  animation: hc-rise 700ms ease-out both;
+  animation:
+    hc-fade 1s ease 0.2s both,
+    hc-rise 1s ease 0.2s both;
 }
 
 .hc__caption--enter .hc__name {
-  animation-delay: 80ms;
+  animation-delay: 0.2s, 0.6s;
+}
+
+@keyframes hc-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes hc-rise {
   from {
-    opacity: 0;
     transform: translateY(100%);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -154,53 +183,58 @@ html:has(.home-snap) .site-footer {
   outline-offset: 2px;
 }
 
-/* -- 3. Product groups ---------------------------------------------------- */
+/* -- 3. Product groups: the whole product on a sand ground ---------------- */
 .hcat {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 0;
 }
 
 .hcat__tile {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
-  flex: 1 1 100%;
+  flex: 1 1 50%;
   min-width: 0;
-  height: 70svh;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: #242b20;
-  color: #fff;
+  background: #e9e2d6;
+  color: #2a2a26;
   text-decoration: none;
-  scroll-snap-align: start;
+  scroll-snap-align: none;
 }
 
-/* A faint veil so the white label reads on light rooms. */
-.hcat__tile::after {
-  content: '';
+.hcat__media {
   position: absolute;
-  inset: 0;
-  background: rgb(20 18 14 / 0.16);
-  pointer-events: none;
+  inset: 6%;
+}
+
+.hcat__media img {
+  object-fit: contain;
+  object-position: 50% 50%;
 }
 
 .hcat__name {
-  position: relative;
-  z-index: 1;
-  text-shadow: 0 1px 12px rgb(0 0 0 / 0.25);
-  padding-inline: 16px;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 28px;
+  padding-inline: 12px;
+  color: #2a2a26;
   text-align: center;
-  font: 400 15px/1.5 var(--sans);
-  letter-spacing: 0.12em;
+  font: 400 13px/1.5 var(--sans);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+@media (max-width: 699px) {
+  .hcat__tile:nth-child(2n + 1) {
+    scroll-snap-align: start;
+  }
 }
 
 @media (min-width: 700px) {
   .hcat__tile {
-    flex: 1 1 33.333%;
-    height: 100svh;
-    scroll-snap-align: none;
+    flex-basis: 33.333%;
   }
 
   .hcat__tile:nth-child(3n + 1) {
@@ -214,7 +248,7 @@ html:has(.home-snap) .site-footer {
   }
 
   .hcat__tile:hover img {
-    transform: scale(1.03);
+    transform: scale(1.02);
   }
 }
 
@@ -285,6 +319,7 @@ html:has(.home-snap) .site-footer {
     scroll-snap-type: y proximity;
   }
 
+  html:has(.home-snap) .site-header,
   .hc__slide,
   .hc__caption--enter .hc__line,
   .hcat__tile img {
