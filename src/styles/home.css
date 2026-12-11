@@ -223,15 +223,15 @@ html:has(.home-snap) .site-header[data-over]:not([data-menu]) {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(20 20 18 / 0.08);
+  background: linear-gradient(to top, rgb(20 20 18) 0%, rgb(20 20 18 / 0) 35%);
+  opacity: 0.28;
   pointer-events: none;
-  transition: background-color 0.6s ease;
 }
 
 .hcat__name {
   position: absolute;
   z-index: 1;
-  inset: 0;
+  inset: auto 0 28px;
   display: grid;
   place-items: center;
   padding-inline: 12px;
@@ -268,12 +268,22 @@ html:has(.home-snap) .site-header[data-over]:not([data-menu]) {
     transform: scale(1.02);
   }
 
+  .hcat__tile::after {
+    transition: opacity 1.2s ease;
+  }
+
   .hcat__tile:hover::after {
-    background: rgb(20 20 18 / 0.16);
+    opacity: 0.38;
   }
 }
 
 /* -- 4. Brand and visit: bamboo forest left, words on the green ground right -- */
+/* site.css pads the last section of every page (#main > :last-child > section:last-of-type);
+   here the block is exactly one screen, so that padding would show as a green strip. */
+#main > .home-snap > section.hbrand:last-of-type {
+  padding: 0;
+}
+
 .hbrand {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -338,6 +348,7 @@ html:has(.home-snap) .site-header[data-over]:not([data-menu]) {
 
 @media (min-width: 960px) {
   .hcat__name {
+    bottom: 36px;
     font-size: 17px;
   }
 
@@ -359,7 +370,8 @@ html:has(.home-snap) .site-header[data-over]:not([data-menu]) {
   html:has(.home-snap) .site-header,
   .hc__slide,
   .hc__caption--enter .hc__line,
-  .hcat__tile img {
+  .hcat__tile img,
+  .hcat__tile::after {
     animation: none;
     transition: none;
   }
