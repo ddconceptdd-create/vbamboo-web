@@ -38,14 +38,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         break;
       }
     }
-    return image ? [{ slug: c.slug, name: c[locale], image }] : [];
+    // A cut-out (silhouette) has no ground of its own: show it whole on sand instead of filling the tile.
+    return image ? [{ slug: c.slug, name: c[locale], image, cutout: /silhouette|\.png$/i.test(image.split(/[?#]/)[0] ?? '') }] : [];
   });
   const mapsUrl = stores[0]?.mapsUrl?.trim();
 
   return (
     <div className="home-snap">
       {/* 1 — Film */}
-      <section className="hero hero--home" aria-label="VBamboo">
+      <section className="hero hero--home" data-header-over="" aria-label="VBamboo">
         <div className="hero__media">
           <HeroImage src={home?.heroImage ?? heroCollection?.heroImage} mobileSrc={home?.heroImageMobile} alt={t(home?.heroAlt, locale)} />
           {home?.video && (
@@ -72,7 +73,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {categories.length > 0 && (
         <section className="hcat" aria-label={locale === 'vi' ? 'Nhóm sản phẩm' : 'Product categories'}>
           {categories.map((category) => (
-            <Link key={category.slug} className="hcat__tile" href={`/${locale}/products?category=${encodeURIComponent(category.slug)}#catalog`}>
+            <Link key={category.slug} className="hcat__tile" data-fit={category.cutout ? 'contain' : undefined} href={`/${locale}/products?category=${encodeURIComponent(category.slug)}#catalog`}>
               <span className="hcat__media">
                 <Image src={category.image} alt="" fill sizes="(min-width: 700px) 34vw, 50vw" quality={85} />
               </span>
@@ -84,27 +85,27 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       {/* 4 — Brand and visit, on the green ground */}
       <section className="hbrand" aria-labelledby="home-brand-title">
-        <div className="hbrand__inner">
-          <span className="logo intro__logo" aria-hidden="true" />
-          <div className="hbrand__copy">
-            <h2 id="home-brand-title">{t(home?.introTitle, locale)}</h2>
-            <p>{t(home?.introText, locale)}</p>
-            <Link href={`/${locale}/about`}>
-              {d.common.readMore} <span aria-hidden="true">→</span>
-            </Link>
-            <div className="hbrand__visit">
-              <h3>{d.home.visitTitle}</h3>
-              <p>{d.home.visitText}</p>
-              {mapsUrl ? (
-                <a href={mapsUrl} target="_blank" rel="noopener">
-                  {d.home.visitCta} <span aria-hidden="true">→</span>
-                </a>
-              ) : (
-                <Link href={`/${locale}/stores`}>
-                  {d.home.visitCta} <span aria-hidden="true">→</span>
-                </Link>
-              )}
-            </div>
+        <div className="hbrand__media">
+          <Image src="/brand/bamboo-forest.webp" alt="" fill sizes="(min-width: 960px) 50vw, 100vw" quality={85} />
+        </div>
+        <div className="hbrand__copy">
+          <h2 id="home-brand-title">{t(home?.introTitle, locale)}</h2>
+          <p>{t(home?.introText, locale)}</p>
+          <Link href={`/${locale}/about`}>
+            {d.common.readMore} <span aria-hidden="true">→</span>
+          </Link>
+          <div className="hbrand__visit">
+            <h3>{d.home.visitTitle}</h3>
+            <p>{d.home.visitText}</p>
+            {mapsUrl ? (
+              <a href={mapsUrl} target="_blank" rel="noopener">
+                {d.home.visitCta} <span aria-hidden="true">→</span>
+              </a>
+            ) : (
+              <Link href={`/${locale}/stores`}>
+                {d.home.visitCta} <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
         </div>
       </section>

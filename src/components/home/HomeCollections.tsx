@@ -42,7 +42,7 @@ const serverAllowsPlayback = () => false;
 /**
  * Home, screen 2: one full-screen photograph per collection (Karimoku Case pace).
  * Autoplay every 5 s with a 1.8 s crossfade; pauses on hover, keyboard focus, hidden tab, off-screen
- * and reduced motion. While it fills the screen the header slides away (html[data-hc-active]).
+ * and reduced motion. The header stays on top of it with no ground (data-header-over).
  */
 export default function HomeCollections(props: Props) {
   return props.slides.length > 0 ? <CollectionCarousel {...props} /> : null;
@@ -67,7 +67,6 @@ function CollectionCarousel({ slides, eyebrow, labels }: Props) {
   useEffect(() => {
     const section = region.current;
     if (!section) return;
-    const root = document.documentElement;
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[entries.length - 1];
@@ -75,20 +74,14 @@ function CollectionCarousel({ slides, eyebrow, labels }: Props) {
         const visible = entry.isIntersecting && entry.intersectionRatio >= VISIBLE_RATIO;
         setInView(visible);
         if (visible) {
-          root.dataset.hcActive = '';
           setHovered(window.matchMedia('(any-hover: hover)').matches && section.matches(':hover'));
           setFocused(!!section.querySelector(':focus-visible'));
-        } else {
-          delete root.dataset.hcActive;
         }
       },
       { threshold: VISIBLE_RATIO },
     );
     observer.observe(section);
-    return () => {
-      observer.disconnect();
-      delete root.dataset.hcActive;
-    };
+    return () => observer.disconnect();
   }, []);
 
   useLayoutEffect(() => {
@@ -144,6 +137,7 @@ function CollectionCarousel({ slides, eyebrow, labels }: Props) {
     <section
       ref={region}
       className="hc"
+      data-header-over=""
       aria-roledescription="carousel"
       aria-label={eyebrow}
       tabIndex={-1}

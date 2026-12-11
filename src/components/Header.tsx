@@ -11,7 +11,7 @@ import SearchDialog from './SearchDialog';
 type Props = { locale: Locale; dict: Dict['nav']; searchDict: Dict['search']; index: SearchItem[] };
 
 /**
- * Solid ivory header on every page (DD, 28 Nov): logo left, the five sections,
+ * Ivory header (DD, 28 Nov), transparent over full-bleed film and photos (DD, 11 Dec): logo left, the five sections,
  * language and search on the right. The logo is the way home, so there is no
  * separate Home item.
  */
@@ -26,21 +26,27 @@ export default function Header({ locale, dict, searchDict, index }: Props) {
   const [overImage, setOverImage] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
+    const update = () => {
       setScrolled(window.scrollY > 40);
-      const h = 64;
       setOverImage(
         [...document.querySelectorAll<HTMLElement>('[data-header-over]')].some((el) => {
           // "top": transparent only at the very top (product opening); it fills in ivory on the first scroll.
           if (el.dataset.headerOver === 'top') return window.scrollY <= 40;
+          // Otherwise: the element covers the middle of the 64px bar (tolerates a few px of snap offset).
           const r = el.getBoundingClientRect();
-          return r.top <= 1 && r.bottom > h;
+          return r.top <= 32 && r.bottom > 32;
         }),
       );
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update, { once: true });
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+      window.removeEventListener('load', update);
+    };
   }, [pathname]);
 
   // Close the mobile menu on navigation.

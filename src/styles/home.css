@@ -1,4 +1,4 @@
-/* Home (design phases 2–3, 2026-12-11): film, collections, product groups, brand.
+/* Home (design phases 2–4, 2026-12-11): film, collections, product groups, brand.
    The scroll snaps to each screen. Only motion: photo crossfade, caption rise, slow hover zoom. */
 html:has(.home-snap) {
   scroll-snap-type: y mandatory;
@@ -31,20 +31,17 @@ html:has(.home-snap) .site-footer {
 }
 
 /* -- 2. Collections ------------------------------------------------------- */
-/* The header slides away while the collection photos fill the screen. */
+/* Over the film and the collection photos the header stays, with no ground: ivory text on the image. */
 html:has(.home-snap) .site-header {
   transition:
     background-color 500ms var(--ease),
     color 500ms var(--ease),
-    border-color 500ms var(--ease),
-    transform 0.6s ease,
-    opacity 0.6s ease;
+    border-color 500ms var(--ease);
 }
 
-html[data-hc-active] .site-header:not([data-menu]) {
-  transform: translateY(-100%);
-  opacity: 0;
-  pointer-events: none;
+html:has(.home-snap) .site-header[data-over]:not([data-menu]) {
+  background-color: transparent;
+  border-bottom-color: transparent;
 }
 
 .hc {
@@ -183,47 +180,67 @@ html[data-hc-active] .site-header:not([data-menu]) {
   outline-offset: 2px;
 }
 
-/* -- 3. Product groups: the whole product on a sand ground ---------------- */
+/* -- 3. Product groups: photo tiles with a 6px seam (Decowood), name centred -- */
 .hcat {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  background: #f6f3ee;
 }
 
 .hcat__tile {
   position: relative;
   isolation: isolate;
-  flex: 1 1 50%;
   min-width: 0;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #e9e2d6;
-  color: #2a2a26;
   text-decoration: none;
   scroll-snap-align: none;
 }
 
 .hcat__media {
   position: absolute;
-  inset: 6%;
+  inset: 0;
 }
 
 .hcat__media img {
-  object-fit: contain;
+  object-fit: cover;
   object-position: 50% 50%;
+}
+
+/* Cut-out fallback (no studio shot yet): whole object on sand. */
+.hcat__tile[data-fit='contain'] .hcat__media {
+  inset: 8%;
+}
+
+.hcat__tile[data-fit='contain'] img {
+  object-fit: contain;
+}
+
+.hcat__tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(20 20 18 / 0.08);
+  pointer-events: none;
+  transition: background-color 0.6s ease;
 }
 
 .hcat__name {
   position: absolute;
-  inset-inline: 0;
-  bottom: 28px;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
   padding-inline: 12px;
-  color: #2a2a26;
+  color: #fffaf0;
   text-align: center;
-  font: 400 13px/1.5 var(--sans);
-  letter-spacing: 0.16em;
+  font: 400 15px/1.5 var(--sans);
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.35);
 }
 
 @media (max-width: 699px) {
@@ -233,8 +250,8 @@ html[data-hc-active] .site-header:not([data-menu]) {
 }
 
 @media (min-width: 700px) {
-  .hcat__tile {
-    flex-basis: 33.333%;
+  .hcat {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hcat__tile:nth-child(3n + 1) {
@@ -250,33 +267,44 @@ html[data-hc-active] .site-header:not([data-menu]) {
   .hcat__tile:hover img {
     transform: scale(1.02);
   }
+
+  .hcat__tile:hover::after {
+    background: rgb(20 20 18 / 0.16);
+  }
 }
 
-/* -- 4. Brand and visit --------------------------------------------------- */
+/* -- 4. Brand and visit: bamboo forest left, words on the green ground right -- */
 .hbrand {
   display: grid;
-  align-items: center;
-  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 60svh auto;
   min-height: 100svh;
-  padding: max(64px, var(--header-h, 0px)) clamp(20px, 6vw, 88px) 64px;
-  background: #242b20 url('/brand/green-ground.webp') center / cover no-repeat;
+  padding: 0;
+  background-color: #242b20;
   color: #f3ecdd;
 }
 
-.hbrand__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(32px, 6vw, 96px);
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
+.hbrand__media {
+  position: relative;
+  overflow: hidden;
 }
 
-.hbrand .intro__logo {
-  justify-self: center;
-  max-width: 100%;
-  color: #f9ca7f;
+.hbrand__media img {
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.hbrand__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(40px, 6vw, 96px);
+  background: #242b20 url('/brand/green-ground.webp') center / cover no-repeat;
+}
+
+.hbrand__copy > a {
+  align-self: flex-start;
 }
 
 .hbrand__copy h2 {
@@ -309,8 +337,17 @@ html[data-hc-active] .site-header:not([data-menu]) {
 }
 
 @media (min-width: 960px) {
-  .hbrand__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .hcat__name {
+    font-size: 17px;
+  }
+
+  .hbrand {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .hbrand__copy {
+    padding-top: max(64px, var(--header-h, 0px));
   }
 }
 
