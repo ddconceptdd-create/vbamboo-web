@@ -33,6 +33,9 @@ PriceUSD:
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Ánh sáng giữ trong một ống tre. | Light held in a bamboo cylinder.
+# Mô hình 3D từ file LI-001.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
+Model: model.glb
+ModelPoster: card.webp
 ---
 [VI]
 A-LINE kết hợp đầu đèn bằng tre với khung kim loại đen thanh mảnh trong một hình dáng gọn, rõ nét. Đường cong ở đỉnh khung làm mềm các nét thẳng, đồng thời tạo dấu hiệu nhận diện riêng. Bề mặt vân tre và sắc đen mờ mang đến chiều sâu cho thiết kế, tạo điểm nhấn thanh lịch trên bàn phụ, bàn đầu giường hay góc làm việc.

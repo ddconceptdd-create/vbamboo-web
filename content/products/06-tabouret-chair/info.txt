@@ -33,6 +33,9 @@ PriceUSD:
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một dải nan, từ lưng tựa chảy xuống mặt ngồi. | One run of strips, flowing from back to seat.
+# Mô hình 3D từ file CH-002.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
+Model: model.glb
+ModelPoster: card.webp
 ---
 [VI]
 TABOURET chair tạo dấu ấn bằng hệ nan song song, chuyển cong từ lưng tựa xuống mặt ngồi. Sắc nâu ấm kết hợp với khung chân kim loại thanh mảnh, tạo nên tổng thể gọn và thoáng. Đường nét mềm mại giúp chiếc ghế hòa vào không gian bàn ăn đương đại.

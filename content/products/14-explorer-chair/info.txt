@@ -33,6 +33,9 @@ PriceUSD:
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Da và tre, siết lại ở từng mối nối. | Leather and bamboo, bound at every joint.
+# Mô hình 3D từ file CH-029.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
+Model: model.glb
+ModelPoster: card.webp
 ---
 [VI]
 

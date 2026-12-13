@@ -31,6 +31,9 @@ PriceUSD:
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một tấm vải liền mạch, từ lưng tựa đến mặt ngồi. | One seamless sling, from back to seat.
+# Mô hình 3D từ file CH-009.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
+Model: model.glb
+ModelPoster: card.webp
 ---
 [VI]
 ## Đặc điểm thiết kế

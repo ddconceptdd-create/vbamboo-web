@@ -29,6 +29,9 @@ PriceUSD:
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một mái che bằng tre giữa nắng. | A bamboo canopy against the sun.
+# Mô hình 3D từ file PA-001.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
+Model: model.glb
+ModelPoster: hero.jpg
 ---
 [VI]
 
