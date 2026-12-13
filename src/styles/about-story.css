@@ -201,6 +201,7 @@
   --st-block-bg: var(--st-light);
   --st-block-ink: var(--st-light-ink);
   --st-block-muted: rgb(28 27 25 / 0.65);
+  --st-block-soft: rgb(28 27 25 / 0.8);
 
   background: var(--st-block-bg);
   color: var(--st-block-ink);
@@ -210,6 +211,7 @@
   --st-block-bg: var(--st-dark);
   --st-block-ink: var(--st-dark-ink);
   --st-block-muted: rgb(236 231 223 / 0.68);
+  --st-block-soft: rgb(236 231 223 / 0.82);
 
   background: var(--st-block-bg);
   color: var(--st-block-ink);
@@ -277,10 +279,10 @@
 .st-block__body {
   max-width: 34em;
   margin-top: clamp(24px, 2.5vw, 38px);
-  color: var(--st-block-ink);
+  color: var(--st-block-soft);
   font-family: var(--sans, sans-serif);
   font-size: clamp(15px, 1.1vw, 16px);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.7;
 }
 
@@ -454,19 +456,6 @@
 }
 
 /* A slightly taller centre image */
-
-.st-gallery[data-count="3"]
-  .st-gallery__item:nth-child(2)
-  .st-gallery__frame {
-  aspect-ratio: 4 / 5.6;
-}
-
-.st-gallery[data-count="3"]
-  .st-gallery__item:first-child,
-.st-gallery[data-count="3"]
-  .st-gallery__item:last-child {
-  padding-top: 7.5%;
-}
 
 /* Motion follows the progress of the whole chapter */
 
@@ -916,35 +905,97 @@
 }
 
 /* ==========================================================
-   F. VALUES AND THE WAY TO THE COLLECTIONS (page.tsx)
+   F. CLOSING: VALUES AND THE WAY TO THE COLLECTIONS (page.tsx)
+   Light words over a slow, blurred bamboo film.
    ========================================================== */
 
-.st-values {
-  padding-top: var(--section, clamp(72px, 10vw, 160px));
+.st-closing {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #1a1f17;
+  color: #f1ece2;
+}
+
+.st-closing__film {
+  position: absolute;
+  z-index: -2;
+  inset: -40px;
+  filter: blur(10px) saturate(0.85);
+  transform: scale(1.04);
+}
+
+.st-closing__film .lbv {
+  position: absolute;
+  inset: 0;
+}
+
+.st-closing__shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(rgb(20 24 18 / 0.62), rgb(20 24 18 / 0.72));
+}
+
+.st-closing__inner {
+  position: relative;
+  padding-block: clamp(72px, 10vw, 160px);
+}
+
+.st-values .ab-culm {
+  margin-top: 0;
+}
+
+.st-closing .ab-values__title,
+.st-closing .ab-culm__item h4 {
+  color: #f3ecdd;
+}
+
+.st-closing .ab-culm__item p {
+  color: rgb(243 236 221 / 0.78);
+  font-weight: 300;
+}
+
+.st-closing .ab-culm__num {
+  color: rgb(249 202 127 / 0.85);
+}
+
+.st-closing .ab-culm__node {
+  background: #1a1f17;
+  border-color: rgb(249 202 127 / 0.55);
+}
+
+.st-closing .ab-culm__tube {
+  border-color: rgb(249 202 127 / 0.45);
 }
 
 .st-cta {
   display: flex;
   justify-content: center;
-  padding: var(--section, clamp(72px, 10vw, 160px)) 24px;
+  padding-top: clamp(56px, 7vw, 112px);
+}
+
+.st-closing .btn--ghost {
+  color: #f3ecdd;
+  border-color: rgb(243 236 221 / 0.55);
 }
 
 /* ==========================================================
    G. OPENING FILM (AboutCinematicHero, kept from the earlier About page)
    ========================================================== */
 
-.st-page > .ab-hero {
+.st-page .ab-hero {
   position: relative;
   height: 100svh;
   min-height: 520px;
   overflow: hidden;
 }
 
-.st-page > .ab-hero .ab-hero__media {
+.st-page .ab-hero .ab-hero__media {
   inset: 0;
   will-change: auto;
 }
 
-.st-page > .ab-hero .ab-hero__media .lbv__ctl {
+.st-page .ab-hero .ab-hero__media .lbv__ctl {
   bottom: 32px;
 }

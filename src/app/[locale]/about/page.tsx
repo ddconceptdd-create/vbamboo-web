@@ -3,6 +3,7 @@ import Link from 'next/link';
 import AboutCinematicHero from '@/components/about/AboutCinematicHero';
 import AboutScrollStory from '@/components/about/AboutScrollStory';
 import BambooValues from '@/components/about/BambooValues';
+import LivingBambooVideo from '@/components/about/LivingBambooVideo';
 import { getDict, t, type Locale } from '@/i18n';
 import { getAbout, type AboutChapter } from '@/lib/content';
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
  *   opening the living-forest film with the name and slogan, one screen (kept from the earlier page)
  *   split   left half holds a still picture, right half scrolls the chapters on light and dark grounds
  *   finale  two halves of one picture meet in a full-screen frame (the Space chapter)
- *   after   core values and the way to the collections
+ *   closing core values and the way to the collections over a blurred bamboo film
  * Words and pictures come from content/about/info.txt; the numbers below pick which listed picture goes where.
  */
 const STORY = [
@@ -93,16 +94,25 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           text: spaceText[0] ?? '',
         }}
       >
-        {a && a.principles.length > 0 && (
-          <div className="st-values">
-            <BambooValues heading={d.common.values} items={a.principles.map((p) => ({ title: tx(p.title), text: tx(p.text) }))} />
+        {/* Closing: core values and the way to the collections over a blurred bamboo film */}
+        <section className="st-closing" data-dark="">
+          <div className="st-closing__film" aria-hidden="true">
+            <LivingBambooVideo src={films?.material ?? films?.philosophy ?? null} poster={pic(material, 0)?.src ?? a?.heroImage ?? null} sizes="100vw" />
           </div>
-        )}
-        <div className="st-cta">
-          <Link href={`/${locale}/collections`} className="btn btn--ghost">
-            {d.home.exploreCollections}
-          </Link>
-        </div>
+          <div className="st-closing__shade" aria-hidden="true" />
+          <div className="container st-closing__inner">
+            {a && a.principles.length > 0 && (
+              <div className="st-values">
+                <BambooValues heading={d.common.values} items={a.principles.map((p) => ({ title: tx(p.title), text: tx(p.text) }))} />
+              </div>
+            )}
+            <div className="st-cta">
+              <Link href={`/${locale}/collections`} className="btn btn--ghost">
+                {d.home.exploreCollections}
+              </Link>
+            </div>
+          </div>
+        </section>
       </AboutScrollStory>
     </div>
   );

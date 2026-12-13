@@ -31,7 +31,7 @@ export default function AboutCinematicHero({
   pauseLabel: string;
 }) {
   return (
-    <section className="p-hero ab-hero" aria-labelledby="ab-hero-name">
+    <section className="p-hero ab-hero" aria-labelledby="ab-hero-name" data-header-over="">
       <div className="ab-hero__media" data-hero-media>
         <LivingBambooVideo src={film} mobileSrc={filmMobile} poster={poster} eager coverEvent="vb:hero-covered" control={{ play: playLabel, pause: pauseLabel }} />
       </div>
