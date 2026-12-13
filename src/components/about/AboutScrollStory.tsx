@@ -22,13 +22,6 @@ export type Block = {
 };
 
 export type Props = {
-  intro: {
-    src: string | null;
-    alt: string;
-    title: string;
-    eyebrow: string;
-    scrollLabel: string;
-  };
   blocks: Block[];
   finale: {
     src: string | null;
@@ -62,16 +55,10 @@ type MeasuredText = {
 const STILL_SIZES = '(min-width: 960px) 50vw, 100vw';
 const GALLERY_SIZES = '(min-width: 960px) 16vw, 50vw';
 
-/** Share of the sticky travel used by the intro and finale motion; the rest holds the full frame. */
+/** Share of the finale's sticky travel used by the motion; the rest holds the full frame. */
 const HOLD = 0.78;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
-
-function easeInOutCubic(value: number) {
-  return value < 0.5
-    ? 4 * value * value * value
-    : 1 - Math.pow(-2 * value + 2, 3) / 2;
-}
 
 function writeProgress(
   element: HTMLElement,
@@ -264,14 +251,11 @@ function restoreLines(container: HTMLElement) {
 }
 
 export default function AboutScrollStory({
-  intro,
   blocks,
   finale,
   children,
 }: Props) {
   const root = useRef<HTMLDivElement>(null);
-  const introRef = useRef<HTMLElement>(null);
-  const introStageRef = useRef<HTMLDivElement>(null);
   const finaleRef = useRef<HTMLElement>(null);
   const finaleStageRef = useRef<HTMLDivElement>(null);
 
@@ -279,7 +263,6 @@ export default function AboutScrollStory({
 
   const uid = useId();
 
-  const introTitleId = `${uid}-intro`;
   const finaleTitleId = `${uid}-finale`;
 
   const activeIndex = Math.min(
@@ -303,15 +286,11 @@ export default function AboutScrollStory({
 
   useEffect(() => {
     const story = root.current;
-    const introElement = introRef.current;
-    const introStage = introStageRef.current;
     const finaleElement = finaleRef.current;
     const finaleStage = finaleStageRef.current;
 
     if (
       !story ||
-      !introElement ||
-      !introStage ||
       !finaleElement ||
       !finaleStage
     ) {
@@ -351,18 +330,11 @@ export default function AboutScrollStory({
 
       const viewportHeight = window.innerHeight;
 
-      const introRect = introElement.getBoundingClientRect();
       const finaleRect = finaleElement.getBoundingClientRect();
 
-      const introHeight = introStage.getBoundingClientRect().height;
       const finaleHeight = finaleStage.getBoundingClientRect().height;
 
-      // Both frames finish a little before their stage is released, so the full picture holds for a moment.
-      const introProgress = clamp(
-        -introRect.top /
-          Math.max(1, (introRect.height - introHeight) * HOLD),
-      );
-
+      // The two halves meet a little before the stage is released, so the full picture holds for a moment.
       const finaleProgress = clamp(
         -finaleRect.top /
           Math.max(1, (finaleRect.height - finaleHeight) * HOLD),
@@ -381,18 +353,6 @@ export default function AboutScrollStory({
           progress,
         };
       });
-
-      writeProgress(
-        introElement,
-        '--p',
-        introProgress,
-      );
-
-      writeProgress(
-        introElement,
-        '--st-open',
-        easeInOutCubic(introProgress),
-      );
 
       writeProgress(
         finaleElement,
@@ -506,8 +466,6 @@ export default function AboutScrollStory({
       frame = 0;
 
       if (reducedMotion.matches) {
-        writeProgress(introElement, '--p', 1);
-        writeProgress(introElement, '--st-open', 1);
         writeProgress(finaleElement, '--p', 1);
 
         for (const article of galleryBlocks) {
@@ -570,9 +528,6 @@ export default function AboutScrollStory({
 
       revealed.clear();
 
-      introElement.style.removeProperty('--p');
-      introElement.style.removeProperty('--st-open');
-
       finaleElement.style.removeProperty('--p');
 
       for (const article of galleryBlocks) {
@@ -584,69 +539,6 @@ export default function AboutScrollStory({
   return (
     <div className="st-story">
       <div className="st-story__track" ref={root}>
-        {/* A. Opening image */}
-
-        <section
-          ref={introRef}
-          className="st-intro"
-          data-header-over=""
-          aria-labelledby={introTitleId}
-        >
-          <div
-            ref={introStageRef}
-            className="st-intro__stage"
-          >
-            <div className="st-intro__mask">
-              <div className="st-intro__media">
-                <StoryImage
-                  src={intro.src}
-                  alt={intro.alt}
-                  sizes="100vw"
-                  priority
-                />
-              </div>
-
-              <div
-                className="st-intro__shade"
-                aria-hidden="true"
-              />
-            </div>
-
-            <div className="st-intro__opening">
-              {intro.eyebrow && (
-                <p className="st-intro__eyebrow">
-                  {intro.eyebrow}
-                </p>
-              )}
-
-              <p
-                className="st-intro__small"
-                aria-hidden="true"
-              >
-                {intro.title}
-              </p>
-            </div>
-
-            <h1
-              id={introTitleId}
-              className="st-intro__title"
-            >
-              {intro.title}
-            </h1>
-
-            {intro.scrollLabel && (
-              <div className="st-intro__scroll">
-                <span>{intro.scrollLabel}</span>
-
-                <span
-                  className="st-intro__scroll-line"
-                  aria-hidden="true"
-                />
-              </div>
-            )}
-          </div>
-        </section>
-
         {/* B. Split-screen chapters */}
 
         {blocks.length > 0 && (

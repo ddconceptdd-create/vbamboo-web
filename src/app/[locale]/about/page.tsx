@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import AboutCinematicHero from '@/components/about/AboutCinematicHero';
 import AboutScrollStory from '@/components/about/AboutScrollStory';
 import BambooValues from '@/components/about/BambooValues';
 import { getDict, t, type Locale } from '@/i18n';
@@ -12,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 /*
  * About as one scroll story (AboutScrollStory, styles in src/styles/about-story.css):
- *   intro   a small picture in the middle grows until it fills the screen
+ *   opening the living-forest film with the name and slogan, one screen (kept from the earlier page)
  *   split   left half holds a still picture, right half scrolls the chapters on light and dark grounds
  *   finale  two halves of one picture meet in a full-screen frame (the Space chapter)
  *   after   core values and the way to the collections
@@ -66,17 +67,24 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   });
 
   const spaceText = paras(space);
+  const films = a?.films;
+  const vi = locale === 'vi';
 
   return (
     <div className="st-page">
+      <AboutCinematicHero
+        poster={a?.heroImage ?? null}
+        film={films?.hero ?? null}
+        filmMobile={films?.heroMobile ?? null}
+        name="VBAMBOO"
+        slogan={tx(a?.title)}
+        target={blocks[0]?.id ?? 'origin'}
+        scrollLabel={d.product.scrollDown}
+        playLabel={vi ? 'Phát video nền' : 'Play background film'}
+        pauseLabel={vi ? 'Tạm dừng video nền' : 'Pause background film'}
+      />
+
       <AboutScrollStory
-        intro={{
-          src: a?.heroImage ?? null,
-          alt: tx(a?.title) || 'VBAMBOO',
-          title: tx(a?.title) || 'VBAMBOO',
-          eyebrow: 'VBAMBOO',
-          scrollLabel: d.product.scrollDown,
-        }}
         blocks={blocks}
         finale={{
           src: pic(space, 0)?.src ?? a?.heroImage ?? null,
