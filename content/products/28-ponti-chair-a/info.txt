@@ -25,6 +25,8 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 CardPhoto: hero.jpg
+# Ảnh thẻ dựng bằng AI (ChatGPT) theo ảnh thật, DD duyệt 13/12/2026.
+StudioPhoto: card.webp
 GalleryPhoto: room-01.jpg
 Images: all
 PriceVND: 

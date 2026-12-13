@@ -22,6 +22,8 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 CardPhoto: hero.jpg
+# Ảnh thẻ dựng bằng AI (ChatGPT) theo ảnh thật, DD duyệt 13/12/2026.
+StudioPhoto: card.webp
 GalleryPhoto: room-01.jpg
 Images: all
 PriceVND: 
@@ -31,7 +33,7 @@ PriceApproved: no
 StatementDraft: Một mái che bằng tre giữa nắng. | A bamboo canopy against the sun.
 # Mô hình 3D từ file PA-001.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: hero.jpg
+ModelPoster: card.webp
 ---
 [VI]
 
