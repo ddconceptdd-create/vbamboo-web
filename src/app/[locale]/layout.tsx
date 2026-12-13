@@ -18,7 +18,7 @@ import '@/styles/about.css';
 import '@/styles/typography.css';
 import '@/styles/rules.css';
 import '@/styles/calm.css';
-import '@/styles/about-calm.css';
+import '@/styles/about-story.css';
 import '@/styles/home.css';
 import { LOCALES, getDict, isLocale, type Locale } from '@/i18n';
 import { getCategoriesInUse, getSearchIndex, getSite, IS_PRODUCTION } from '@/lib/content';
