@@ -5602,27 +5602,120 @@ html[data-splash] .a-hero__line {
   letter-spacing: 0.04em;
 }
 
-/* Design story — 45 : 55 */
-.ed-story__head,
-.ed-story__body {
+/* Product intro — design story and quick information */
+.pq-intro,
+.pq-intro > .ed__grid {
+  overflow: visible;
+}
+.pq-intro > .ed__grid {
   display: grid;
-  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 40px;
+}
+.pq-copy,
+.pq-copy .ed-story__head,
+.pq-copy .ed-story__body {
+  display: grid;
+  min-width: 0;
+  gap: 20px;
   align-content: start;
 }
-.ed-story__body {
-  gap: 20px;
+.pq-copy {
+  gap: clamp(24px, 3vw, 48px);
 }
-.ed-story .ed-facts {
+.pq-copy .ed-story__head {
+  gap: 18px;
+}
+.pq-aside {
+  min-width: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.pq-name.ed-title {
+  margin: 0 0 24px;
+  font-size: clamp(26px, 2.4vw, 40px);
+  line-height: 1.15;
+}
+.pq-list,
+.pq-list dd {
+  margin: 0;
+}
+.pq-list > div {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding-block: 15px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.pq-list > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.pq-list dt {
+  color: var(--ink-muted);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pq-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pq-swatch {
+  box-sizing: border-box;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background-position: center;
+  background-size: cover;
+}
+/* an edition photo instead of a colour: a small upright thumbnail of the piece */
+.pq-swatch--photo {
+  flex-basis: 40px;
+  width: 40px;
+  height: 50px;
+  border-radius: 2px;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.pq-swatch:hover,
+.pq-swatch:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+.pq-caption {
+  display: block;
   margin-top: 8px;
-  max-width: 62ch;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+.pq-actions {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-top: 28px;
 }
 @media (min-width: 960px) {
-  .ed-story__head {
-    grid-column: 1 / span 5;
+  .pq-intro > .ed__grid {
+    grid-template-columns: 58% 34%;
+    column-gap: 8%;
   }
-  .ed-story__body {
-    grid-column: 7 / span 6;
-    padding-top: 30px;
+  .pq-intro > .ed__grid > .pq-copy {
+    grid-column: 1;
+  }
+  .pq-intro > .ed__grid > .pq-aside {
+    grid-column: 2;
+  }
+  .pq-aside {
+    position: sticky;
+    top: calc(var(--header-h, 72px) + 56px);
+    align-self: start;
   }
 }
 

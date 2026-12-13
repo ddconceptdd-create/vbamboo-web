@@ -21,7 +21,11 @@ import DrawingRequest from './DrawingRequest';
 import HorizontalDimensionsTable from './HorizontalDimensionsTable';
 import InteractiveProductViewer from './InteractiveProductViewer';
 import OrthographicDrawingGrid from './OrthographicDrawingGrid';
+import ProductQuickInfo from './ProductQuickInfo';
 import ProductTechnicalSection from './ProductTechnicalSection';
+
+// DD 13/12 chuyển trang sản phẩm sang nền kem sáng, đặt true để quay lại bản đêm ngày 7/12
+const NIGHT = false;
 
 const fmt = (n: number) => n.toLocaleString('en-US').replace(/,/g, ' ');
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -89,18 +93,17 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
   const typeText = t(p.typeLabel, locale) || categoryLabel(p.category, locale, true);
   const enquire = (cls: string) => <EnquireButton locale={locale} slug={p.slug} defaults={defaults} label={dp.enquire} className={cls} />;
 
-  // Scroll story: the design features one by one beside the turning piece, ending on the drawing.
-  const storySteps = (features.length ? features : [typeText || dp.formTitle]).map((f, i) => ({
-    eyebrow: `${dp.nav.form} · ${pad(i + 1)}`,
-    title: f,
-  }));
-  // the piece on its own first (the clean cut-out where there is one), so it stands in the dark room
+  // Keep the form story short. The interactive model lives in the size section.
+  const storySteps = (features.length ? features : [typeText || dp.formTitle])
+    .slice(0, 2)
+    .map((f, i) => ({
+      eyebrow: `${dp.nav.form} · ${pad(i + 1)}`,
+      title: f,
+    }));
   const storyPhotos = [p.showcase.cutout ?? p.heroImage, ...studios.map((g) => g.src)].filter((x, i, a): x is string => !!x && a.indexOf(x) === i);
   const storyVisual: StoryVisual = p.turntable
     ? { kind: 'video', src: p.turntable, poster: p.heroImage }
-    : p.model
-      ? { kind: 'model', src: p.model.src, poster: p.model.poster, alt: name }
-      : { kind: 'photos', images: storyPhotos.map((src) => ({ src, alt: name })), contain: cutout };
+    : { kind: 'photos', images: storyPhotos.map((src) => ({ src, alt: name })), contain: cutout };
 
   // Spaces slider: the room views after the opening one, then every studio photo (DD, 30 Nov).
   // Fewer than three photos in all: blurred stand-ins keep the row full.
@@ -166,8 +169,8 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
     <article
       className="product page-enter"
       data-zoom-scope
-      data-page-theme="forest"
-      data-night=""
+      data-page-theme={NIGHT ? 'forest' : undefined}
+      data-night={NIGHT ? '' : undefined}
       style={
         {
           // photographs seen through the glass panels (statement, enquiry)
@@ -208,7 +211,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
       </ProductSubnav>
 
       <Seam />
-      {/* 2 — Design story, 45 : 55 */}
+      {/* 2 — Design story and quick information */}
       <DesignStory
         id="intro"
         eyebrow={collection?.name ?? dp.designStory}
@@ -217,10 +220,21 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         paragraphs={story}
         missing={missingText('[VI] / [EN]')}
         badge={preview && p.sample ? <span className="badge-sample">{d.common.sample}</span> : null}
-        facts={[
-          { label: dp.typeLabel, value: typeText },
-          ...(designer ? [{ label: dp.designerLabel, value: designer }] : []),
-        ].filter((f) => f.label && f.value)}
+        aside={
+          <ProductQuickInfo
+            locale={locale}
+            slug={p.slug}
+            name={name}
+            typeText={typeText}
+            designer={designer}
+            dims={dims}
+            editions={hasEditions ? p.editions.map((e) => ({ name: t(e.name, locale), image: e.image, bg: e.bg })) : []}
+            versionsHref={hasEditions || hasConfigurator ? '#versions' : null}
+            finishes={finishes}
+            fabrics={fabrics}
+            button={enquire('btn')}
+          />
+        }
       />
 
       <Seam />
@@ -304,6 +318,8 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
         note={dimState === 'sample' ? <p className="badge-sample">{dp.dimsSample}</p> : null}
         facts={[
           { label: dp.typeLabel, value: typeText },
+          // materials as one line, Karimoku-style (some have no label of their own)
+          ...(materials.length ? [{ label: dp.nav.materials, value: materials.map((m) => (m.label ? `${m.label}: ${m.value}` : m.value)).join(' · ') }] : []),
           ...(versionNames.length ? [{ label: dp.nav.versions, value: versionNames.join(' · ') }] : []),
           ...(t(p.usage, locale) ? [{ label: dp.usage, value: t(p.usage, locale) }] : []),
         ]}
