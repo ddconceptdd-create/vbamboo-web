@@ -7,10 +7,11 @@
   --se: cubic-bezier(0.65, 0, 0.35, 1);
   --pad: max(16px, 4.5vw); /* the header's own side padding */
   --side: clamp(212px, 17vw, 264px);
-  --wm: min(12.5vw, 21svh, 188px); /* wordmark size */
-  --wmh: calc(var(--wm) * 0.8); /* its row, and the thumbnails' */
+  --wm: min(12.5vw, 21svh, 188px); /* sizes the thumbnail row (the old wordmark's) */
+  --wmh: calc(var(--wm) * 0.8); /* the thumbnails' row */
+  --filter-h: 0px; /* room taken above the title by the group row (narrow screens) */
   --foot: 40px;
-  --centre: 46%; /* the piece stands a little left of centre */
+  --centre: 50%; /* the piece stands in the middle of the page (DD, 13 Dec) */
   position: relative;
   display: grid;
   grid-template: minmax(0, 1fr) var(--wmh) var(--foot) / minmax(0, 1fr);
@@ -352,32 +353,56 @@
   }
 }
 
-/* Wordmark ------------------------------------------------------------------ */
-.showcase__wordmark {
-  grid-area: 2 / 1;
-  align-self: end;
-  justify-self: center;
-  font-family: var(--font-serif);
-  font-size: var(--wm);
-  font-weight: 300;
-  line-height: 0.76;
-  letter-spacing: -0.01em;
-  color: var(--charcoal);
-  pointer-events: none;
-  transition:
-    translate 700ms var(--se),
-    filter 700ms var(--se),
-    opacity 700ms var(--se);
+/* Groups: All · Sofas · Chairs … narrow the showcase to one group (DD, 13 Dec) ---- */
+.showcase__filter {
+  position: absolute;
+  z-index: 3;
+  top: clamp(18px, 4svh, 40px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: clamp(14px, 1.6vw, 28px);
+  max-width: calc(100% - 2 * var(--pad) - 480px); /* clear of the title and the contact sign */
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 4px 10px;
 }
-/* While the piece is held or its model is turned: the wordmark sinks, blurred, below the edge. */
-.showcase:is([data-turned], [data-explore]) .showcase__wordmark {
-  translate: 0 calc(var(--wm) * 0.42);
-  filter: blur(14px);
-  opacity: 0.6;
+.showcase__filter::-webkit-scrollbar {
+  display: none;
 }
-.showcase :is(.showcase__nav, .sc-arrows, .showcase__foot, .showcase__variants, .showcase__turn) {
+.showcase__filter button {
+  position: relative;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(243 236 221 / 0.55);
+  font: 400 11px/1 var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 300ms ease;
+}
+.showcase__filter button:hover,
+.showcase__filter button[aria-pressed='true'] {
+  color: #f3ecdd;
+}
+.showcase__filter button[aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.2em -6px 0;
+  height: 1px;
+  background: #f9ca7f;
+}
+.showcase__filter button:focus-visible {
+  outline: 1px solid #f9ca7f;
+  outline-offset: 4px;
+}
+.showcase :is(.showcase__filter, .showcase__nav, .sc-arrows, .showcase__foot, .showcase__variants, .showcase__turn) {
   transition: opacity 350ms ease;
 }
+.showcase:is([data-explore], [data-turned]) .showcase__filter,
 .showcase[data-explore] :is(.showcase__nav, .sc-arrows, .showcase__foot, .showcase__variants, .showcase__turn) {
   opacity: 0;
   pointer-events: none;
@@ -669,7 +694,7 @@ a.sc-title__name:focus-visible {
   opacity: 1;
 }
 
-/* Thumbnails: either side of the wordmark -------------------------------------- */
+/* Thumbnails: one centred strip ----------------------------------------------- */
 .showcase__nav {
   grid-area: 2 / 1;
   position: relative;
@@ -679,9 +704,8 @@ a.sc-title__name:focus-visible {
   pointer-events: none;
 }
 .sc-nav {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: calc(var(--wm) * 3.95);
+  display: flex;
+  justify-content: center;
   padding: 0 var(--pad) 6px;
 }
 .sc-nav__track {
@@ -692,8 +716,16 @@ a.sc-title__name:focus-visible {
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   padding: 4px 18px;
+  max-width: 100%;
   mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 26px), transparent);
   pointer-events: auto;
+}
+/* centred while it fits, scrollable from the first piece when it does not */
+.sc-nav__item:first-child {
+  margin-left: auto;
+}
+.sc-nav__item:last-child {
+  margin-right: auto;
 }
 .sc-nav__track::-webkit-scrollbar,
 .sc-nav::-webkit-scrollbar {
@@ -744,7 +776,7 @@ a.sc-title__name:focus-visible {
   outline-offset: 2px;
 }
 
-/* Foot: group, scroll sign, index ------------------------------------------------- */
+/* Foot: scroll sign, index (the groups moved to the top row) ---------------------- */
 .showcase__foot {
   grid-area: 3 / 1;
   position: relative;
@@ -754,9 +786,8 @@ a.sc-title__name:focus-visible {
   align-items: center;
   padding: 0 var(--pad);
 }
-.showcase__jump select {
-  min-height: 40px;
-  font-size: 11px;
+.showcase__foot::before {
+  content: '';
 }
 .showcase__down {
   display: inline-flex;
@@ -800,6 +831,21 @@ a.sc-title__name:focus-visible {
 @media (max-width: 1023px) {
   .showcase {
     --side: 212px;
+    --filter-h: 40px;
+  }
+  .showcase__filter {
+    top: 0;
+    left: 0;
+    right: 0;
+    translate: none;
+    max-width: none;
+    padding: 14px 20px 10px;
+  }
+  .sc-title {
+    top: calc(var(--filter-h) + 12px);
+  }
+  .showcase__contact {
+    top: calc(var(--filter-h) + 4px);
   }
 }
 
@@ -815,7 +861,7 @@ a.sc-title__name:focus-visible {
     width: 44vw;
   }
   .sc-info {
-    top: 76px;
+    top: calc(var(--filter-h) + 76px);
     bottom: auto;
   }
   .sc-info__layers {
@@ -832,7 +878,7 @@ a.sc-title__name:focus-visible {
     text-align: right;
   }
   .showcase__variants {
-    top: 190px;
+    top: calc(var(--filter-h) + 190px);
   }
 }
 
@@ -853,7 +899,7 @@ a.sc-title__name:focus-visible {
     top: auto;
     left: auto;
     width: auto;
-    padding: 14px 56px 0 var(--pad);
+    padding: calc(var(--filter-h) + 10px) 56px 0 var(--pad);
   }
   .sc-title__frame {
     margin-top: 2px;
@@ -862,7 +908,7 @@ a.sc-title__name:focus-visible {
     font-size: 28px;
   }
   .showcase__contact {
-    top: 8px;
+    top: calc(var(--filter-h) + 4px);
     right: 4px;
   }
   .showcase__stage {
@@ -872,12 +918,9 @@ a.sc-title__name:focus-visible {
   .piece {
     --h: min(calc(var(--hk) * 100cqh), calc(72cqw / var(--ar)), var(--nh));
   }
-  .showcase__wordmark {
-    grid-area: 3 / 1;
-  }
   .showcase__variants {
     left: 4px;
-    top: 96px;
+    top: calc(var(--filter-h) + 96px);
     translate: none;
   }
   .variants__name {
@@ -892,7 +935,7 @@ a.sc-title__name:focus-visible {
     padding: 12px var(--pad) 0;
   }
   .sc-info__layers {
-    height: 38px; /* the two lines at rest; the description grows upwards over the sinking wordmark */
+    height: 38px; /* the two lines at rest; the description grows upwards over the thumbnails */
     align-items: end;
   }
   .sc-info__facts,
@@ -944,19 +987,13 @@ a.sc-title__name:focus-visible {
     pointer-events: auto;
   }
   .sc-nav {
-    display: flex;
-    gap: 12px;
     height: 100%;
-    padding: 2px var(--pad);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
+    padding: 2px 0;
   }
   .sc-nav__track {
-    flex: none;
+    flex: 1 1 auto;
     gap: 12px;
-    overflow: visible;
-    padding: 0;
+    padding: 0 var(--pad);
     mask-image: none;
   }
   .showcase__foot {
@@ -993,11 +1030,6 @@ a.sc-title__name:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .showcase:is([data-turned], [data-explore]) .showcase__wordmark {
-    translate: none;
-    filter: none;
-    opacity: 0.2;
-  }
   .showcase .piece > img {
     transform: none !important;
   }
@@ -1033,22 +1065,13 @@ a.sc-title__name:focus-visible {
     radial-gradient(26% 34% at var(--mx, 60%) var(--my, 34%), rgb(249 202 127 / 0.07), transparent 72%),
     radial-gradient(42% 52% at var(--centre) 56%, rgb(66 84 52 / 0.55), transparent 72%);
 }
-.showcase[data-dark] .showcase__stage,
-.showcase[data-dark] .showcase__wordmark {
+.showcase[data-dark] .showcase__stage {
   will-change: transform;
 }
-/* 03 · depth on scroll: the piece recedes faster than the wordmark behind it */
+/* 03 · depth on scroll: the piece recedes as the page scrolls */
 .showcase[data-dark] .showcase__stage {
   transform: translate3d(0, calc(var(--sp, 0) * -7%), 0) scale(calc(1 - var(--sp, 0) * 0.1));
   transform-origin: 50% 100%;
-}
-/* 03 · the wordmark as brushed metal: ivory light at the top, moss in the middle, bamboo gold below */
-.showcase[data-dark] .showcase__wordmark {
-  color: transparent;
-  background: linear-gradient(180deg, #f6efdf 0%, #b9bba7 30%, #3b4a30 58%, #8f8a6c 78%, #d9c79c 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  transform: translate3d(0, calc(var(--sp, 0) * 18%), 0);
 }
 /* 02 · the floor's reflection: the piece mirrored under its feet, fading out */
 .piece__mirror {
@@ -1086,12 +1109,6 @@ a.sc-title__name:focus-visible {
   box-shadow: 0 30px 60px rgb(0 0 0 / 0.45);
 }
 /* controls in light ink */
-.showcase[data-dark] .cat-select select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23ece6d8' stroke-width='1.2'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
-}
-.showcase[data-dark] .cat-select select option {
-  color: #23231f;
-}
 .showcase[data-dark] .variants__chip {
   background: #1a2416;
   box-shadow: 0 0 0 1px rgb(236 230 216 / 0.28); /* a black edition stays visible */
@@ -1127,8 +1144,7 @@ a.sc-title__name:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .showcase[data-dark] .showcase__stage,
-  .showcase[data-dark] .showcase__wordmark {
+  .showcase[data-dark] .showcase__stage {
     transform: none;
   }
 }
