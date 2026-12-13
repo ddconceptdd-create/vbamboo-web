@@ -27,6 +27,79 @@ import {
   type Doc,
 } from './folders';
 
+/** Width / height of a product photo, read from its file header (JPEG, PNG, WebP); null when unknown. */
+function galleryRatio(image: string | null): number | null {
+  if (!image) return null;
+  try {
+    // fileUrl ends in /<product directory>/<filename>, possibly URL-encoded.
+    const parts = image.split(/[?#]/, 1)[0].split('/').slice(-2).map(decodeURIComponent);
+    if (parts.length !== 2 || parts.some((p) => !p || p === '.' || p === '..' || /[/\\:\0]/.test(p))) return null;
+    const fd = fs.openSync(path.join(process.cwd(), 'content', 'products', ...parts), 'r');
+    try {
+      return readPhotoHeader(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
+  } catch {
+    return null;
+  }
+}
+
+function readPhotoHeader(fd: number): number | null {
+  const buf = Buffer.alloc(12);
+  const read = (at: number, size: number) => fs.readSync(fd, buf, 0, size, at) === size;
+  const ratio = (w: number, h: number) => (w > 0 && h > 0 ? w / h : null);
+  if (!read(0, 12)) return null;
+
+  if (buf.toString('hex', 0, 8) === '89504e470d0a1a0a' && buf.readUInt32BE(8) === 13) {
+    if (!read(12, 12) || buf.toString('latin1', 0, 4) !== 'IHDR') return null;
+    return ratio(buf.readUInt32BE(4), buf.readUInt32BE(8));
+  }
+
+  if (buf.toString('latin1', 0, 4) === 'RIFF' && buf.toString('latin1', 8, 12) === 'WEBP') {
+    if (!read(12, 8)) return null;
+    const size = buf.readUInt32LE(4);
+    switch (buf.toString('latin1', 0, 4)) {
+      case 'VP8 ':
+        if (size < 10 || !read(20, 10) || buf.readUIntLE(3, 3) !== 0x2a019d) return null;
+        return ratio(buf.readUInt16LE(6) & 0x3fff, buf.readUInt16LE(8) & 0x3fff);
+      case 'VP8L': {
+        if (size < 5 || !read(20, 5) || buf[0] !== 0x2f) return null;
+        const bits = buf.readUInt32LE(1);
+        return ratio((bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1);
+      }
+      case 'VP8X':
+        if (size !== 10 || !read(20, 10)) return null;
+        return ratio(buf.readUIntLE(4, 3) + 1, buf.readUIntLE(7, 3) + 1);
+      default:
+        return null;
+    }
+  }
+
+  // JPEG: walk the segments by length up to the frame header.
+  if (buf.readUInt16BE(0) !== 0xffd8) return null;
+  let pos = 2;
+  while (read(pos, 2) && buf[0] === 0xff) {
+    const marker = buf[1];
+    if (marker === 0xff) {
+      pos++;
+      continue;
+    }
+    pos += 2;
+    if (marker === 0x00 || marker === 0xda || marker === 0xd9) return null;
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) continue;
+    if (!read(pos, 2)) return null;
+    const length = buf.readUInt16BE(0);
+    if (length < 2) return null;
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      if (length < 8 || !read(pos + 3, 4)) return null;
+      return ratio(buf.readUInt16BE(2), buf.readUInt16BE(0));
+    }
+    pos += length;
+  }
+  return null;
+}
+
 /**
  * Site content, read at build time from the content/ folder (see HUONG-DAN.txt).
  *
@@ -95,7 +168,7 @@ export type Product = {
   /** Transparent version of a white-background studio shot (CardCutout), for the card's studio background. */
   cardCutout: string | null;
   heroAlt: Bi;
-  gallery: { image: string | null; kind: GalleryKind; alt: Bi }[];
+  gallery: { image: string | null; kind: GalleryKind; alt: Bi; ratio: number | null }[];
   dimensions: { width: number | null; depth: number | null; height: number | null; seatHeight: number | null; approved: boolean };
   features: Bi[];
   materials: { label: Bi; value: Bi }[];
@@ -302,7 +375,8 @@ function readProduct(folder: string, order: number): Product | null {
   const gallery = files
     .map((f) => {
       const kind = roleKind.get(f) ?? kindOf(f);
-      return { image: fileUrl(doc, f), kind, alt: altFor[kind] };
+      const image = fileUrl(doc, f);
+      return { image, kind, alt: altFor[kind], ratio: galleryRatio(image) };
     })
     .filter((g) => g.image);
 

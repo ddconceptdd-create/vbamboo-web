@@ -5654,6 +5654,24 @@ html[data-splash] .a-hero__line {
 .hslider__track > li {
   scroll-snap-align: start;
 }
+/* Spaces slider: equal-height tiles, each as wide as its photo (room views are never cropped). */
+.ed-spaces .hslider__track {
+  grid-auto-columns: max-content;
+}
+.ed-spaces .hslider__track > li {
+  /* phones: one photo at a time, each as large as fits the screen */
+  --space-height: min(62vh, 88vw / var(--space-ratio));
+  width: calc(var(--space-height) * var(--space-ratio));
+}
+@media (min-width: 960px) {
+  .ed-spaces .hslider__track > li {
+    --space-height: min(68vh, 640px, 80vw / var(--space-widest));
+  }
+}
+.ed-spaces .hslider__track .slot,
+.ed-spaces .hslider__track .slot:not(.slot--empty) > .media {
+  height: var(--space-height);
+}
 .hslider__track figure {
   margin: 0;
 }

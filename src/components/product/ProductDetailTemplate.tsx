@@ -53,7 +53,7 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
   const hint = (file: string) => (preview ? `${dp.addPhoto} · ${file}` : null);
   const missingText = (field: string) => (preview ? `${dp.addText} (${field})` : null);
 
-  const shots = p.gallery.filter((g) => g.image).map((g) => ({ src: g.image as string, alt: t(g.alt, locale) || name, kind: g.kind }));
+  const shots = p.gallery.filter((g) => g.image).map((g) => ({ src: g.image as string, alt: t(g.alt, locale) || name, kind: g.kind, ratio: g.ratio }));
   const rooms = shots.filter((g) => g.kind === 'architectural');
   const studios = shots.filter((g) => g.kind === 'studio');
   const details = shots.filter((g) => g.kind === 'detail');
@@ -107,11 +107,12 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
   const roomShots = rooms.filter((r) => r.src !== heroSrc);
   const roomBlur = p.cardImage ?? heroSrc ?? null;
   const spaces = [
-    ...roomShots.map((r, i) => ({ image: r as SlotImage, caption: `${dp.space} · ${pad(i + 1)}`, blur: roomBlur, hint: null as string | null })),
-    ...studios.map((s, i) => ({ image: s as SlotImage, caption: `${dp.shot.studio} · ${pad(i + 1)}`, blur: roomBlur, hint: null as string | null })),
+    // room views keep their own shape so the piece is never cropped (DD, 13 Dec); studio photos stay 4:5
+    ...roomShots.map((r, i) => ({ image: r as SlotImage, ratio: r.ratio, contain: true, caption: `${dp.space} · ${pad(i + 1)}`, blur: roomBlur, hint: null as string | null })),
+    ...studios.map((s, i) => ({ image: s as SlotImage, ratio: 4 / 5 as number | null, contain: false, caption: `${dp.shot.studio} · ${pad(i + 1)}`, blur: roomBlur, hint: null as string | null })),
   ];
   for (let k = roomShots.length; spaces.length < 3; k++) {
-    spaces.push({ image: null, caption: `${dp.space} · ${pad(k + 1)}`, blur: roomBlur, hint: hint(`room-${pad(k + 1)}.jpg`) });
+    spaces.push({ image: null, ratio: null, contain: false, caption: `${dp.space} · ${pad(k + 1)}`, blur: roomBlur, hint: hint(`room-${pad(k + 1)}.jpg`) });
   }
 
   // Materials mosaic: close-ups first, then the material swatches (studio views live in the spaces slider).
