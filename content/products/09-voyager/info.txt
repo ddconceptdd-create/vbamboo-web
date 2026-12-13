@@ -22,7 +22,7 @@ SizeApproved: yes
 Photo: silhouette.jpg
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung, dùng cho thẻ sản phẩm.
-StudioPhoto: studio-01.webp
+StudioPhoto: card.webp
 # Bản tách nền tự động (tạm), vẫn dùng cho khu trưng bày đầu trang.
 CardCutout: silhouette-cut.webp
 CardPhoto: hero.jpg

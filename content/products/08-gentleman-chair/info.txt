@@ -21,7 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
-StudioPhoto: studio-01.webp
+StudioPhoto: card.webp
 CardPhoto: hero.jpg
 GalleryPhoto: hero.jpg | 32 | 50
 HeroFocus: 40 | 55

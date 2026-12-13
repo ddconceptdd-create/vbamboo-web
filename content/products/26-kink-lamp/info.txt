@@ -21,7 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.jpg
 PhotoStyle: cutout
-StudioPhoto: studio-01.webp
+StudioPhoto: card.webp
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
 CardPhoto: hero.jpg
