@@ -22,7 +22,7 @@ SizeApproved: yes
 Photo: silhouette.jpg
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung, dùng cho thẻ sản phẩm.
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 # Bản tách nền tự động (tạm), vẫn dùng cho khu trưng bày đầu trang.
 CardCutout: silhouette-cut.webp
 CardPhoto: hero.jpg
@@ -42,7 +42,7 @@ Edition: black | Đen | Black | edition-black.webp | #ae9279
 StatementDraft: Chân chữ X, tinh thần của những chuyến đi. | Crossed legs, the spirit of the journey.
 # Mô hình 3D từ file CH-015.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 

@@ -22,7 +22,7 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: hero.jpg
 GalleryPhoto: studio-01.webp
 Images: all
@@ -44,7 +44,7 @@ Edition: ivory | Trắng ngà | Ivory | edition-ivory.webp | #ae8f75
 StatementDraft: Một vòng tựa để ánh sáng đi qua. | An arc that lets the light through.
 # Mô hình 3D từ file CH-017.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 Lưng tựa bọc da đen uốn thành vòng cung, nối liền hai tay vịn. Khoảng hở giữa vòng tựa và mặt ngồi cho ánh sáng đi qua, làm nhẹ dáng ghế. Ở bốn chân tre sẫm màu, sắc vàng trầm của đồng thau gợi một nét cổ điển.

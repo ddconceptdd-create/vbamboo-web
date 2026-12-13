@@ -22,7 +22,7 @@ SizeApproved: yes
 Photo: hero.jpg
 PhotoStyle: photo
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: room-01.jpg
 Images: all
@@ -33,7 +33,7 @@ PriceApproved: no
 StatementDraft: Một vòng tre ôm lấy người ngồi. | A loop of bamboo around the sitter.
 # Mô hình 3D từ file CH-007.2.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 Một vòng tre uốn ôm lấy lưng người ngồi rồi mở về phía trước thành hai tay vịn. Bên dưới, mép mây đan cuộn nhẹ quanh tấm đệm. Khoảng hở rộng giữa vòng tre và mặt ngồi để lộ những thanh thép mảnh nâng đỡ thân ghế.

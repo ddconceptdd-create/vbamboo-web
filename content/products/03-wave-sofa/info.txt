@@ -24,7 +24,7 @@ PhotoStyle: cutout
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-04.jpg
 Images: all
@@ -38,7 +38,7 @@ PriceApproved: no
 StatementDraft: Tre uốn như một con sóng dừng lại. | Bamboo bent like a wave held still.
 # Mô hình 3D từ file SO-003.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 Các nan tre của WAVE uốn từ lưng tựa xuống mặt ngồi rồi cuộn lại ở mép trước. Dọc mép ghế, dây mây đan chéo thành một hàng chữ X trên nền tre màu mật ong. Nhìn nghiêng, khoảng rỗng trong nếp uốn hiện rõ phía trên những chân thép mảnh.

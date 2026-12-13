@@ -25,7 +25,7 @@ SizeApproved: no
 Photo: silhouette.webp
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-02.jpg
 Images: all
@@ -36,7 +36,7 @@ PriceApproved: no
 StatementDraft: Một xương sống kim loại, một chiếc ghế biết gấp. | A metal spine, a chair that folds.
 # Mô hình 3D từ file CH-005.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 Điểm đặc biệt của chiếc ghế này nằm ở cơ chế gấp thông minh. Thanh kim loại ở trung tâm hoạt động như một "xương sống", cho phép mặt ghế chuyển động linh hoạt khi gấp. Phần chân ghế được thiết kế với đường cong mềm, giúp chúng khép lại dễ dàng mà vẫn đảm bảo độ ổn định khi mở ra.

@@ -21,7 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: hero.jpg
 GalleryPhoto: hero.jpg | 32 | 50
 HeroFocus: 40 | 55
@@ -54,7 +54,7 @@ Edition: black | Đen | Black | edition-black.webp | #c1966c
 StatementDraft: Lịch lãm nằm ở sự tiết chế. | Refinement lies in restraint.
 # Mô hình 3D từ file CH-014.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 GENTLEMAN kết hợp khung tre thanh gọn với mặt ngồi và tựa lưng tông nâu cognac. Các thanh giằng chữ X tạo điểm nhấn cho cấu trúc mở, trong khi tay vịn dạng đai và khóa kim loại bổ sung sắc thái lịch lãm. Nhịp đốt tre cùng chi tiết đầu nối đem đến vẻ trầm ấm cho không gian tiếp khách riêng.

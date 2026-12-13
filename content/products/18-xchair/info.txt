@@ -21,7 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-01.jpg
 Images: all
@@ -33,7 +33,7 @@ PriceApproved: no
 StatementDraft: Một tấm vải liền mạch, từ lưng tựa đến mặt ngồi. | One seamless sling, from back to seat.
 # Mô hình 3D từ file CH-009.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 ## Đặc điểm thiết kế

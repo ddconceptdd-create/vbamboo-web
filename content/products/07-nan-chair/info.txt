@@ -21,7 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-01.jpg | 55 | 60
 Images: all
@@ -32,7 +32,7 @@ PriceApproved: no
 StatementDraft: Từng nan một, nên một chiếc ghế thoáng. | Strip by strip, an open chair.
 # Mô hình 3D từ file CH-001.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 ## Đặc điểm thiết kế

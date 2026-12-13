@@ -21,7 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.jpg
 PhotoStyle: cutout
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
 CardPhoto: hero.jpg
@@ -37,7 +37,7 @@ PriceApproved: no
 StatementDraft: Hai dải da, một đường chéo. | Two leather straps, one diagonal.
 # Mô hình 3D từ file CH-012.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 Hai dải da nâu nối lưng tựa với thanh tre phía trước, tạo thành đường chéo đặc trưng của BEACH HAMMOCK (B). Giữa hai dải da, tấm vải màu cát võng nhẹ theo dáng ngồi. Khung tre vàng mật gợi nét cổ điển của những chiếc ghế bãi biển.

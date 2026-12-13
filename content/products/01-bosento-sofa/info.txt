@@ -22,7 +22,7 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-04.jpg
 Images: all
@@ -43,7 +43,7 @@ Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #af937b
 StatementDraft: Một đường cong tre, ôm trọn dáng ngồi. | One bamboo curve, holding the whole seat.
 # Mô hình 3D từ file SO-001.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 Đường khung tre vòng cung ôm lấy phần đệm đen chần ô, tạo nên dáng ngồi thấp đặc trưng của BOSENTO SOFA. Nhịp thanh tre ở lưng ghế và dải đai chéo bên hông bổ sung chiều sâu cho thiết kế, kết nối sắc tre ấm với vẻ trầm tĩnh của không gian đương đại.

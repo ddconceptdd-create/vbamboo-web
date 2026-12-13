@@ -21,7 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: hero.jpg
 PhotoStyle: photo
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: room-01.jpg
 Images: all
@@ -32,7 +32,7 @@ PriceApproved: no
 StatementDraft: Tay vịn nằm ngang, mảnh như một nét kẻ. | Level armrests, fine as a drawn line.
 # Mô hình 3D từ file CH-030.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 Hai tay vịn bằng tre sẫm màu chạy ngang rồi uốn xuống ở đầu ghế. Giữa khung tre, mặt ngồi và lưng tựa bọc vải xanh ô liu, tách nhau bằng một khoảng hở. Một thanh nối ánh vàng mảnh như nét kẻ kéo dài tay vịn về phía sau.

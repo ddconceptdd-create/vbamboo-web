@@ -21,7 +21,7 @@ SeatHeight:
 SizeApproved: no
 Photo: silhouette.webp
 PhotoStyle: cutout
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-01.jpg
 Images: all
@@ -32,7 +32,7 @@ PriceApproved: no
 StatementDraft: Vải màu cát, võng theo dáng nghỉ. | Sand-coloured fabric, dipping to the shape of rest.
 # Mô hình 3D từ file CH-010.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 Giữa hai tay vịn tre tròn, tấm vải màu cát võng nhẹ từ lưng tựa cao xuống mặt ngồi. Nhìn nghiêng, đường cong của vải nổi bật trên đôi chân chữ X thanh mảnh. Ở đỉnh tựa, hai quai nhỏ giữ chiếc gối da nâu cognac.

@@ -22,7 +22,7 @@ SizeApproved: no
 Photo: silhouette.webp
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 CardPhoto: hero.jpg
 GalleryPhoto: room-02.jpg
 Images: all
@@ -40,7 +40,7 @@ Edition: black | Đen | Black | edition-black.webp | #ae8b70
 StatementDraft: Tinh thần ghế đạo diễn, trong hình thức đương đại. | The director's chair, in a contemporary form.
 # Mô hình 3D từ file CH-016.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 CAPTAIN gợi tinh thần của chiếc ghế đạo diễn trong một hình thức đương đại. Khung tre nâu trầm tạo nên dáng chân chữ X rõ nét, kết hợp mặt ngồi, lưng tựa và tay vịn bằng da nâu. Những chi tiết kim loại tông đồng nhấn vào các điểm giao của vật liệu, tạo vẻ thanh lịch có phần cổ điển. Đặt riêng hoặc phối cùng đôn gác chân, CAPTAIN mang đến một góc nghỉ ngơi giàu cá tính.

@@ -21,7 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.jpg
 PhotoStyle: cutout
-StudioPhoto: card.webp
+StudioPhoto: card-34.webp
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
 CardPhoto: room-01.jpg
@@ -35,7 +35,7 @@ PriceApproved: no
 StatementDraft: Ánh sáng giữ trong một ống tre. | Light held in a bamboo cylinder.
 # Mô hình 3D từ file LI-001.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card.webp
+ModelPoster: card-34.webp
 ---
 [VI]
 A-LINE kết hợp đầu đèn bằng tre với khung kim loại đen thanh mảnh trong một hình dáng gọn, rõ nét. Đường cong ở đỉnh khung làm mềm các nét thẳng, đồng thời tạo dấu hiệu nhận diện riêng. Bề mặt vân tre và sắc đen mờ mang đến chiều sâu cho thiết kế, tạo điểm nhấn thanh lịch trên bàn phụ, bàn đầu giường hay góc làm việc.
