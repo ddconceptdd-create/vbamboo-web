@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, getDict, type Locale } from '@/i18n';
+import { announceCategory, CATEGORY_EVENT } from '@/lib/category-sync';
 import type { ShowcaseProduct } from '@/lib/content';
 import InteractiveViewerStage from './InteractiveViewerStage';
 import MaterialVariantSelector from './MaterialVariantSelector';
@@ -136,6 +137,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
   const changeGroup = (category: string | null) => {
     scrollOnArrival.current = false;
     replaceCategory(category);
+    announceCategory(category, 'showcase');
     setFilter(category);
     setStartThumbs([]);
     setTurned(false);
@@ -143,6 +145,28 @@ export default function ProductShowcase({ products, locale, gridId }: { products
     setView((v) => ({ active: 0, leaving: [], dir: 1, run: v.run + 1 }));
     setStageKey((k) => k + 1); // drop any slide or drag left from the previous group
   };
+
+  // The list below the showcase picked a group: follow it (no scroll, no echo back).
+  const filterNow = useRef(filter);
+  useEffect(() => {
+    filterNow.current = filter;
+  }, [filter]);
+  useEffect(() => {
+    const onPick = (e: CustomEvent<{ slug: string | null; from: 'showcase' | 'catalog' }>) => {
+      const { slug, from } = e.detail;
+      if (from !== 'catalog' || slug === filterNow.current) return;
+      if (slug && !products.some((p) => p.category === slug)) return;
+      scrollOnArrival.current = false;
+      setFilter(slug);
+      setStartThumbs([]);
+      setTurned(false);
+      setExploring(false);
+      setView((v) => ({ active: 0, leaving: [], dir: 1, run: v.run + 1 }));
+      setStageKey((k) => k + 1);
+    };
+    window.addEventListener(CATEGORY_EVENT, onPick);
+    return () => window.removeEventListener(CATEGORY_EVENT, onPick);
+  }, [products]);
 
   useEffect(() => {
     const onHash = () => {
@@ -153,6 +177,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
         if (all < 0) return;
         // a piece outside the group: back to every piece, on that one
         replaceCategory(null);
+        announceCategory(null, 'showcase');
         setFilter(null);
         setStartThumbs([]);
         setTurned(false);

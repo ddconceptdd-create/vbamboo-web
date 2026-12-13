@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ProductGrid from './ProductGrid';
 import type { CardProduct } from './ProductCard';
 import { CATEGORIES, getDict, type Locale } from '@/i18n';
+import { announceCategory, CATEGORY_EVENT } from '@/lib/category-sync';
 
 type Card = CardProduct & { collection: string | null };
 type Mode = 'category' | 'collection';
@@ -105,7 +106,21 @@ export default function ProductCatalog({
   }, [mode, products, usedCategories, usedCollections, dict, locale]);
 
   const active = mode === 'category' ? category : collection;
-  const choose = (key: string | null) => update(mode === 'category' ? { category: key } : { collection: key });
+  const choose = (key: string | null) => {
+    if (mode === 'category') {
+      update({ category: key });
+      announceCategory(key, 'catalog');
+    } else update({ collection: key });
+  };
+
+  // The showcase above picked a group: show the same one here (no scroll, no echo back).
+  useEffect(() => {
+    const onPick = (e: CustomEvent<{ slug: string | null; from: 'showcase' | 'catalog' }>) => {
+      if (e.detail.from === 'showcase') setCategory(e.detail.slug);
+    };
+    window.addEventListener(CATEGORY_EVENT, onPick);
+    return () => window.removeEventListener(CATEGORY_EVENT, onPick);
+  }, []);
 
   let list = products.filter((p) => (!category || p.category === category) && (!collection || p.collection === collection));
   if (sort !== 'featured') {

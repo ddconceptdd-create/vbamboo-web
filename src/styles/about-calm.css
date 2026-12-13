@@ -1,0 +1,403 @@
+/* ==========================================================================
+   About, still editorial layout (abt-*). Loaded after calm.css.
+   No drifting, no fog, no falling leaves: pictures, words and air.
+   ========================================================================== */
+
+.abt-page {
+  --abt-gap: clamp(32px, 5vw, 88px);
+  --abt-space: clamp(32px, 4vw, 64px);
+  --abt-grid-gap: 6px;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  background: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--sans);
+}
+.abt-page figure {
+  min-width: 0;
+  margin: 0;
+}
+.abt-page > section[id] {
+  scroll-margin-top: var(--header-h);
+}
+.abt-page > section:not(.p-hero) *,
+.abt-page > section:not(.p-hero) *::before,
+.abt-page > section:not(.p-hero) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.abt-page a[href] {
+  transition: color 180ms ease !important;
+}
+
+/* -- Opening: one screen, no drift ---------------------------------------- */
+.abt-page > .ab-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+}
+.abt-page > .ab-hero .ab-hero__media {
+  inset: 0;
+  will-change: auto;
+}
+.abt-page > .ab-hero .ab-hero__media .lbv__ctl {
+  bottom: 32px;
+}
+
+/* -- Type ------------------------------------------------------------------- */
+.abt-label {
+  margin: 0 0 24px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.abt-title {
+  margin: 0;
+  color: var(--charcoal);
+  font-family: var(--serif);
+  font-size: clamp(30px, 3.2vw, 48px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.abt-body {
+  max-width: 62ch;
+  margin-top: 24px;
+  font-size: clamp(16px, 1.15vw, 17px);
+  line-height: 1.75;
+}
+.abt-body p {
+  margin: 0;
+}
+.abt-body p + p {
+  margin-top: 1em;
+}
+.abt-caption {
+  display: block;
+  margin-top: 10px;
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: 0.015em;
+}
+.abt-philosophy .abt-label,
+.abt-space .abt-label {
+  color: rgb(243 236 221 / 0.7);
+}
+.abt-philosophy .abt-body,
+.abt-space .abt-body,
+.abt-space .abt-title {
+  color: var(--ivory);
+}
+
+/* -- Pictures --------------------------------------------------------------- */
+.abt-page .media {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ivory-2);
+}
+.abt-page .media img {
+  object-fit: cover;
+  transform: none !important;
+}
+.abt-page .media--contain img {
+  object-fit: contain;
+}
+.abt-missing {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ivory-2);
+}
+.abt-page .abt-missing__blur {
+  position: absolute;
+  inset: -24px;
+  width: auto;
+  opacity: 0.32;
+  filter: blur(20px);
+}
+.abt-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ivory-2);
+}
+.abt-frame--portrait {
+  aspect-ratio: 4 / 5;
+}
+.abt-frame--wide {
+  aspect-ratio: 21 / 9;
+}
+.abt-frame--landscape {
+  aspect-ratio: 16 / 9;
+}
+.abt-frame .lbv,
+.abt-philosophy__film .lbv,
+.abt-space__media .lbv {
+  position: absolute;
+  inset: 0;
+}
+.abt-page > section:not(.p-hero) .lbv__ctl {
+  opacity: 1;
+}
+
+/* -- Two columns ----------------------------------------------------------- */
+.abt-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--abt-gap);
+}
+.abt-split > * {
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .abt-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* -- 01 Origin -------------------------------------------------------------- */
+.abt-origin {
+  padding-block: var(--section);
+}
+
+/* -- 02 Material ------------------------------------------------------------ */
+.abt-material__strip > .abt-caption {
+  margin-top: 12px;
+}
+.abt-material__content {
+  padding-block: var(--section);
+}
+.abt-material__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--abt-grid-gap);
+}
+
+/* -- 03 Philosophy ---------------------------------------------------------- */
+.abt-philosophy {
+  position: relative;
+  display: grid;
+  min-height: 80svh;
+  padding-block: var(--section);
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #242b20 url('/brand/green-ground.webp') center / cover no-repeat;
+  color: var(--ivory);
+  text-align: center;
+}
+.abt-philosophy__film {
+  position: absolute;
+  inset: 0;
+}
+.abt-philosophy__film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+.abt-philosophy__inner {
+  position: relative;
+  z-index: 2;
+}
+.abt-philosophy__content {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.abt-philosophy .abt-label {
+  margin-bottom: 32px;
+}
+.abt-statement {
+  margin: 0;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.abt-philosophy__subtitle {
+  margin: 32px 0 0;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.35;
+}
+.abt-philosophy .abt-body {
+  margin-inline: auto;
+}
+
+/* -- 04 Craft --------------------------------------------------------------- */
+.abt-craft {
+  padding-block: var(--section);
+}
+.abt-craft .abt-intro {
+  margin-bottom: var(--abt-space);
+}
+.abt-craft .abt-body {
+  font-family: var(--serif);
+  font-size: clamp(21px, 2vw, 28px);
+  font-style: italic;
+  line-height: 1.5;
+}
+.abt-craft__film {
+  margin-bottom: var(--abt-grid-gap);
+}
+.abt-craft__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--abt-grid-gap);
+}
+.abt-craft__grid .abt-caption {
+  margin-bottom: 12px;
+}
+@media (min-width: 960px) {
+  .abt-craft__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* -- 05 Design -------------------------------------------------------------- */
+.abt-design {
+  padding-block: var(--section);
+}
+.abt-craft + .abt-design {
+  padding-top: 0;
+}
+.abt-design .abt-intro {
+  margin-bottom: var(--abt-space);
+}
+.abt-design__pair,
+.abt-design__more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+}
+.abt-design__more {
+  margin-top: var(--abt-space);
+}
+.abt-design__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 14px;
+}
+.abt-design__tag {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.abt-design__caption .abt-caption {
+  margin-top: 0;
+}
+@media (min-width: 960px) {
+  .abt-design__pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--abt-grid-gap);
+  }
+  .abt-design__more {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--abt-grid-gap);
+  }
+}
+
+/* -- 06 Space --------------------------------------------------------------- */
+.abt-space {
+  position: relative;
+  display: flex;
+  height: 100svh;
+  min-height: 520px;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--moss-deep);
+  color: var(--ivory);
+}
+.abt-space__media {
+  position: absolute;
+  inset: 0;
+}
+.abt-space__media > .media,
+.abt-space__media > .abt-missing {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.abt-space__shade {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(20 20 18 / 0.55), rgb(20 20 18 / 0.15) 45%, rgb(20 20 18 / 0) 75%);
+  pointer-events: none;
+}
+.abt-space__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-bottom: clamp(64px, 9svh, 124px);
+}
+.abt-space .abt-intro {
+  max-width: 520px;
+}
+
+/* -- 07 Vision -------------------------------------------------------------- */
+.abt-vision {
+  padding-block: var(--section);
+  text-align: center;
+}
+#main > .abt-page > section.abt-vision:last-of-type {
+  padding-bottom: var(--section);
+}
+.abt-vision .abt-intro {
+  max-width: 680px;
+  margin-inline: auto;
+}
+.abt-vision .abt-title {
+  font-size: clamp(36px, 4vw, 56px);
+}
+.abt-vision .abt-body {
+  margin-inline: auto;
+}
+
+/* BambooValues keeps its markup; here it simply stays still and visible. */
+.abt-values {
+  margin-top: var(--section);
+}
+.abt-values [data-reveal] {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  clip-path: none !important;
+}
+
+.abt-cta {
+  display: flex;
+  margin-top: var(--section);
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abt-page .lbv__film {
+    display: none;
+  }
+}
+.abt-values .ab-culm__tube {
+  transform: none !important;
+}
