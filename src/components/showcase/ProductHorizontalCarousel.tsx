@@ -7,28 +7,36 @@ import ProductCallouts from './ProductCallouts';
 import type { ShowcaseView } from './ProductShowcase';
 import { useSpin } from './useSpin';
 
-const EASE = 'cubic-bezier(0.76, 0, 0.24, 1)';
-export const MOVE = 1000;
-const FADE = 250; // reduced motion: a short cross-fade instead of the slide
+export const MOVE = 900;
+// Slug keys. Offsets are in CSS pixels before motion.
+const TUNE: Record<string, { scale?: number; ox?: number; oy?: number }> = {};
 const HOLD = 180; // ms of holding before the piece can be turned (mouse)
 const HOLD_TOUCH = 250;
 const CLICK = 5; // px: less than this is a click
 const DRAG = 8; // px before a press beside the piece counts as a swipe
 const SWIPE = 48;
 
-const shiftOf = (el: HTMLElement) => new DOMMatrix(getComputedStyle(el).transform).m41;
+const timing = (el: Element, token: string, fallback: number) => {
+  const style = getComputedStyle(el);
+  return {
+    easing: style.getPropertyValue('--ease-luxury').trim() || 'ease-out',
+    duration: parseFloat(style.getPropertyValue(token)) || fallback,
+  };
+};
 const still = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Wide pieces are limited by width, upright ones by height; small ones stay a little smaller. */
 function sizing(p: ShowcaseProduct, pic: ShowcasePicture) {
   const tallest = p.size ? Math.max(p.size[0], p.size[2]) : 800;
   const k = pic.kind === 'photo' ? 1 : Math.min(1, Math.max(0.72, Math.pow(tallest / 900, 0.3)));
-  const wide = /^(sofas|tables|coffee-tables|shelving|umbrellas)$/.test(p.category);
+  const { scale = 1, ox = 0, oy = 0 } = TUNE[p.slug] ?? {};
   return {
-    '--ar': (pic.w / pic.h).toFixed(4),
-    '--hk': k.toFixed(3),
-    '--wk': wide ? 0.42 : 0.4,
-    '--nh': `${Math.round(pic.h * 1.3)}px`, // never blown up past what the file can carry
+    '--ar': pic.w / pic.h,
+    '--hk': k,
+    '--nh': `${Math.round(pic.h * 1.3)}px`,
+    '--scale': scale,
+    '--ox': `${ox}px`,
+    '--oy': `${oy}px`,
     '--base': pic.base,
     '--sl': pic.left,
     '--sr': pic.right,
@@ -40,10 +48,6 @@ function Piece({ product, pic, shown, alt, children }: { product: ShowcaseProduc
     <span className="piece" data-kind={pic.kind} data-grounded={pic.shadow || undefined} data-shown={shown || undefined} style={sizing(product, pic)}>
       {/* eslint-disable-next-line @next/next/no-img-element -- already sized and converted by scripts/showcase-assets.mjs */}
       <img src={pic.src} alt={shown ? alt : ''} draggable={false} decoding="async" fetchPriority={shown ? 'high' : undefined} style={pic.kind === 'photo' ? { objectPosition: pic.focus } : undefined} />
-      {pic.kind === 'cutout' && (
-        // eslint-disable-next-line @next/next/no-img-element -- the same file again, mirrored as the floor's reflection
-        <img className="piece__mirror" src={pic.src} alt="" aria-hidden="true" draggable={false} decoding="async" loading="lazy" />
-      )}
       {children}
     </span>
   );
@@ -51,12 +55,6 @@ function Piece({ product, pic, shown, alt, children }: { product: ShowcaseProduc
 
 type Press = { id: number; x: number; y: number; lastX: number; onPiece: boolean; touch: boolean; mode: 'idle' | 'swipe' | 'explore'; timer: number };
 
-/**
- * The stage. On a change the old piece slides out while the new one slides in from the other edge,
- * a little faster (parallax). On the piece itself: a quick click opens its page; holding, then
- * dragging, turns it (useSpin) until it is let go; on touch a quick sideways swipe changes the piece.
- * Beside the piece a sideways drag changes it too. Vertical scrolling always stays the page's.
- */
 export default function ProductHorizontalCarousel({
   products,
   view,
@@ -92,46 +90,63 @@ export default function ProductHorizontalCarousel({
   const product = products[view.active];
   const ownPicture = product.variants.find((v) => v.key === variantOf(product))?.picture ?? null;
   const spin = useSpin(stage, product, !ownPicture);
-  const slide = (i: number) => stage.current?.querySelector<HTMLElement>(`[data-slide="${i}"]`) ?? null;
-  const moving = view.leaving.length > 0;
+  const left = view.leaving[0];
+  const moving = left !== undefined;
 
   useLayoutEffect(() => {
-    if (!view.run) return;
-    const entering = slide(view.active);
-    const left = view.leaving[0];
-    if (left === undefined) return;
-    const leaving = slide(left);
-    const width = stage.current?.clientWidth ?? window.innerWidth;
-    const plain = still();
+    const el = stage.current;
+    if (!el || left === undefined) return;
+    const incoming = el.querySelector<HTMLElement>(`[data-slide="${view.active}"]`);
+    const outgoing = el.querySelector<HTMLElement>(`[data-slide="${left}"]`);
+    if (!incoming || !outgoing) return;
 
-    if (entering) {
-      if (plain) entering.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FADE });
-      else entering.animate([{ transform: `translate3d(${view.dir * width * 1.2}px,0,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: MOVE, easing: EASE });
+    let cancelled = false;
+    let timer = 0;
+    const animations: Animation[] = [];
+    const play = () => {
+      if (cancelled) return;
+      window.clearTimeout(timer);
+      const options = timing(el, '--duration-product', MOVE);
+      if (still()) {
+        timer = window.setTimeout(() => onGone(left), 0);
+        return;
+      }
+      const x = view.dir * (parseFloat(getComputedStyle(el).getPropertyValue('--travel')) || 24);
+      const from = getComputedStyle(outgoing).transform;
+      outgoing.getAnimations().forEach((a) => a.cancel());
+      animations.push(
+        outgoing.animate([
+          { opacity: 1, transform: from },
+          { opacity: 0, transform: 'scale(0.97)' },
+        ], { ...options, fill: 'both' }),
+        incoming.animate([
+          { opacity: 0, transform: `translateX(${x}px) scale(1.03)` },
+          { opacity: 1, transform: 'none' },
+        ], { ...options, fill: 'both' }),
+      );
+      timer = window.setTimeout(() => onGone(left), options.duration + 30);
+    };
+    const image = incoming.querySelector<HTMLImageElement>('.piece[data-shown] > img');
+    if (image) {
+      const timeout = new Promise<void>((resolve) => { timer = window.setTimeout(resolve, 3000); });
+      void Promise.race([image.decode(), timeout]).then(play, play);
+    } else {
+      play();
     }
-    if (leaving) {
-      const from = shiftOf(leaving);
-      leaving.style.transform = '';
-      if (plain) leaving.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FADE, fill: 'forwards' });
-      else
-        leaving.animate([{ transform: `translate3d(${from}px,0,0)` }, { transform: `translate3d(${-view.dir * width * 0.9}px,0,0)` }], {
-          duration: MOVE,
-          easing: EASE,
-          fill: 'forwards',
-        });
-    }
-    // by the clock, so a page in the background is tidied up too
-    const id = window.setTimeout(() => onGone(left), (plain ? FADE : MOVE) + 30);
-    return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- one move per run
-  }, [view.run]);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      animations.forEach((a) => a.cancel());
+    };
+  }, [view.active, view.dir, view.run, left, onGone]);
 
-  // Back to the centre after a drag that was too short.
+  const currentSlide = () => stage.current?.querySelector<HTMLElement>(`[data-slide="${view.active}"]`);
   const settle = () => {
-    const el = slide(view.active);
+    const el = currentSlide();
     if (!el) return;
-    const from = shiftOf(el);
+    const from = el.style.transform;
     el.style.transform = '';
-    if (from && !still()) el.animate([{ transform: `translate3d(${from}px,0,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: 350, easing: EASE });
+    if (from && !still()) el.animate([{ transform: from }, { transform: 'none' }], timing(el, '--duration-hover', 350));
   };
 
   const explore = (p: Press) => {
@@ -150,8 +165,9 @@ export default function ProductHorizontalCarousel({
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0 || !e.isPrimary) return;
     dragged.current = false;
-    if (e.button !== 0 || !e.isPrimary || moving || (e.target as HTMLElement).closest('[data-viewer]')) return;
+    if (moving || (e.target as HTMLElement).closest('[data-viewer]')) return;
     const touch = e.pointerType !== 'mouse';
     const onPiece = !turned && !!(e.target as HTMLElement).closest('.piece');
     const p: Press = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, onPiece, touch, mode: 'idle', timer: 0 };
@@ -181,8 +197,8 @@ export default function ProductHorizontalCarousel({
       spin.drag(e.clientX - p.lastX);
       p.lastX = e.clientX;
     } else if (p.mode === 'swipe') {
-      const el = slide(view.active);
-      if (el) el.style.transform = `translate3d(${dx * 0.6}px,0,0)`;
+      const el = currentSlide();
+      if (el && !still()) el.style.transform = `translateX(${20 * Math.tanh(dx / 52)}px)`;
     }
   };
   const onPointerEnd = (e: React.PointerEvent) => {
@@ -202,7 +218,7 @@ export default function ProductHorizontalCarousel({
   };
   // Letting go after a hold or a drag must not open the product page.
   const onClickCapture = (e: React.MouseEvent) => {
-    if (!dragged.current) return;
+    if (!dragged.current || e.detail === 0) return;
     dragged.current = false;
     e.preventDefault();
     e.stopPropagation();
@@ -265,6 +281,7 @@ export default function ProductHorizontalCarousel({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
+        onLostPointerCapture={(e) => { if (e.target === e.currentTarget) onPointerEnd(e); }}
         onClickCapture={onClickCapture}
       >
         {[...view.leaving, view.active].map((i) => {
@@ -273,7 +290,7 @@ export default function ProductHorizontalCarousel({
           const own = p.variants.find((v) => v.key === variantOf(p))?.picture ?? null;
           const callouts = on && <ProductCallouts notes={p.hotspots} frame={exploring ? spin.frame : -1} />;
           return (
-            <div key={p.slug} className="showcase__slide" data-slide={i} data-turned={(on && turned) || undefined} aria-hidden={on ? undefined : true}>
+            <div key={p.slug} className="showcase__slide" data-slide={i} data-turned={(on && turned) || undefined} aria-hidden={on ? undefined : true} inert={!on}>
               <div className="showcase__figure">
                 <Link
                   href={hrefOf(p)}

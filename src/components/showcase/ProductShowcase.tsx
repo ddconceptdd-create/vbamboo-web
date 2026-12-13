@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, getDict, type Locale } from '@/i18n';
 import { announceCategory, CATEGORY_EVENT } from '@/lib/category-sync';
 import type { ShowcaseProduct } from '@/lib/content';
@@ -49,11 +49,6 @@ function replaceCategory(category: string | null) {
 
 export type ShowcaseView = { active: number; leaving: number[]; dir: 1 | -1; run: number };
 
-/**
- * The full-screen showcase above the product list: one piece at a time on the page itself, the
- * next one sliding in from the side. A row of groups (All · Sofas · Chairs …) narrows it to one
- * group, in the same order as the grid. The page scrolls normally over it; nothing moves on its own.
- */
 export default function ProductShowcase({ products, locale, gridId }: { products: ShowcaseProduct[]; locale: Locale; gridId: string }) {
   const dict = getDict(locale).showcase;
   const router = useRouter();
@@ -77,36 +72,36 @@ export default function ProductShowcase({ products, locale, gridId }: { products
     return `/${locale}/products/${p.slug}${v ? `?fabric=${encodeURIComponent(v)}` : ''}`;
   };
 
-  // On arrival: ?category= picks the group; #slug or the piece last seen (back from a product page) picks the piece.
+  const variantRequest = useRef(0);
+  const initialized = useRef(false);
   useLayoutEffect(() => {
-    const url = new URL(window.location.href);
-    const saved = load();
-    const requested = url.searchParams.get('category');
-    const category = groups.find((g) => g.slug === requested)?.slug ?? null;
-    const hash = hashSlug(url.hash);
-    const named = products.find((p) => p.slug === hash);
-    // A #slug outside the requested group still opens (the group falls back to every piece);
-    // the piece last seen only comes back if it belongs to the requested group.
-    const initialFilter = named && category && named.category !== category ? null : category;
-    const initialList = initialFilter ? products.filter((p) => p.category === initialFilter) : products;
-    const target = named ?? initialList.find((p) => p.slug === saved.id);
-    const active = target ? Math.max(0, initialList.indexOf(target)) : 0;
-    // Coming back to the group the visitor had chosen here (?category= kept in the URL): stay on the showcase.
-    const returning = !named && !!target && (saved.thumbGroup ?? null) === initialFilter;
-    // A link that asks for a filtered list (footer categories) lands on the list, not on the showcase.
-    scrollOnArrival.current = !named && !returning && !!(requested || url.searchParams.get('collection'));
-    if (requested !== initialFilter) replaceCategory(initialFilter);
-    /* eslint-disable react-hooks/set-state-in-effect -- the URL and session storage are only readable after mount */
-    setFilter(initialFilter);
-    setView({ active, leaving: [], dir: 1, run: 0 });
-    if (saved.variants) setVariants(saved.variants);
-    setStartThumbs(returning && Array.isArray(saved.thumbs) ? saved.thumbs : []);
-    /* eslint-enable react-hooks/set-state-in-effect */
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
-  }, []);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled || initialized.current) return;
+      initialized.current = true;
+      const url = new URL(window.location.href);
+      const saved = load();
+      const requested = url.searchParams.get('category');
+      const category = groups.find((g) => g.slug === requested)?.slug ?? null;
+      const hash = hashSlug(url.hash);
+      const named = products.find((p) => p.slug === hash);
+      const group = named && named.category !== category ? null : category;
+      const items = group ? products.filter((p) => p.category === group) : products;
+      const target = named ?? items.find((p) => p.slug === saved.id);
+      const returning = !named && !!target && (saved.thumbGroup ?? null) === group;
+      scrollOnArrival.current = !named && !returning && !!(requested || url.searchParams.get('collection'));
+      if (requested !== group) replaceCategory(group);
+      setFilter(group);
+      setView({ active: target ? items.indexOf(target) : 0, leaving: [], dir: 1, run: 0 });
+      if (saved.variants) setVariants(saved.variants);
+      setStartThumbs(returning && Array.isArray(saved.thumbs) ? saved.thumbs : []);
+    });
+    return () => { cancelled = true; };
+  }, [groups, products]);
 
   const slug = product?.slug;
   useEffect(() => {
+    variantRequest.current += 1;
     if (startThumbs !== null && slug) save({ id: slug, variants, thumbGroup: filter, thumbs: thumbPositions(root.current) });
   }, [startThumbs, slug, variants, filter]);
   useShowcaseSpace(root);
@@ -125,48 +120,46 @@ export default function ProductShowcase({ products, locale, gridId }: { products
   }, []);
 
   useEffect(() => {
-    if (!scrollOnArrival.current) return;
+    if (startThumbs === null || !scrollOnArrival.current) return;
     const id = window.setTimeout(() => {
       if (scrollOnArrival.current && window.scrollY < 10) document.getElementById(gridId)?.scrollIntoView({ behavior: 'instant' });
       scrollOnArrival.current = false;
     }, 80);
     return () => window.clearTimeout(id);
-  }, [gridId]);
+  }, [gridId, startThumbs]);
 
-  // A new group starts on its first piece, straight away (no slide across groups).
-  const changeGroup = (category: string | null) => {
+  const resetGroup = useCallback((category: string | null, active = 0) => {
     scrollOnArrival.current = false;
-    replaceCategory(category);
-    announceCategory(category, 'showcase');
     setFilter(category);
     setStartThumbs([]);
     setTurned(false);
     setExploring(false);
-    setView((v) => ({ active: 0, leaving: [], dir: 1, run: v.run + 1 }));
-    setStageKey((k) => k + 1); // drop any slide or drag left from the previous group
+    setView((v) => ({ active, leaving: [], dir: 1, run: v.run + 1 }));
+    setStageKey((k) => k + 1);
+  }, [setTurned, setExploring]);
+
+  const changeGroup = (category: string | null) => {
+    if (filter === category) return;
+    replaceCategory(category);
+    announceCategory(category, 'showcase');
+    resetGroup(category);
   };
 
-  // The list below the showcase picked a group: follow it (no scroll, no echo back).
-  const filterNow = useRef(filter);
-  useEffect(() => {
-    filterNow.current = filter;
-  }, [filter]);
   useEffect(() => {
     const onPick = (e: CustomEvent<{ slug: string | null; from: 'showcase' | 'catalog' }>) => {
       const { slug, from } = e.detail;
-      if (from !== 'catalog' || slug === filterNow.current) return;
-      if (slug && !products.some((p) => p.category === slug)) return;
-      scrollOnArrival.current = false;
-      setFilter(slug);
-      setStartThumbs([]);
-      setTurned(false);
-      setExploring(false);
-      setView((v) => ({ active: 0, leaving: [], dir: 1, run: v.run + 1 }));
-      setStageKey((k) => k + 1);
+      if (from !== 'catalog' || slug === filter) return;
+      if (!slug || products.some((p) => p.category === slug)) resetGroup(slug);
     };
     window.addEventListener(CATEGORY_EVENT, onPick);
     return () => window.removeEventListener(CATEGORY_EVENT, onPick);
-  }, [products]);
+  }, [filter, products, resetGroup]);
+
+  useLayoutEffect(() => {
+    const nav = root.current?.querySelector<HTMLElement>('.showcase__filter');
+    const button = nav?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (nav && button) nav.scrollLeft = button.offsetLeft + (button.offsetWidth - nav.clientWidth) / 2;
+  }, [filter]);
 
   useEffect(() => {
     const onHash = () => {
@@ -178,12 +171,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
         // a piece outside the group: back to every piece, on that one
         replaceCategory(null);
         announceCategory(null, 'showcase');
-        setFilter(null);
-        setStartThumbs([]);
-        setTurned(false);
-        setExploring(false);
-        setStageKey((k) => k + 1);
-        setView((v) => ({ active: all, leaving: [], dir: 1, run: v.run + 1 }));
+        resetGroup(null, all);
         return;
       }
       if (i === view.active) return;
@@ -194,7 +182,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, [list, products, view.active]);
+  }, [list, products, view.active, resetGroup]);
 
   const go = (index: number, dir?: 1 | -1) => {
     if (n < 2 || view.leaving.length || exploring) return;
@@ -206,7 +194,9 @@ export default function ProductShowcase({ products, locale, gridId }: { products
     });
   };
   const step = (dir: 1 | -1) => go(view.active + dir, dir);
-  const gone = (i: number) => setView((v) => ({ ...v, leaving: v.leaving.filter((x) => x !== i) }));
+  const gone = useCallback((i: number) => {
+    setView((v) => v.leaving[0] === i ? { ...v, leaving: [] } : v);
+  }, []);
 
   // Only the neighbours' pictures (in this group) are fetched ahead, once the page is idle.
   useEffect(() => {
@@ -229,7 +219,6 @@ export default function ProductShowcase({ products, locale, gridId }: { products
       router.push(href);
       return;
     }
-    // a short fade out here, the product page's own fade in there
     root.current?.setAttribute('data-leaving', '');
     window.setTimeout(() => router.push(href), 320);
   };
@@ -237,7 +226,7 @@ export default function ProductShowcase({ products, locale, gridId }: { products
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    if ((e.target as HTMLElement).closest('model-viewer, select, input')) return; // their own arrow keys
+    if (e.defaultPrevented || (e.target as HTMLElement).closest('model-viewer, select, input, .sc-nav, .variants')) return;
     e.preventDefault();
     step(e.key === 'ArrowRight' ? 1 : -1);
   };
@@ -252,21 +241,35 @@ export default function ProductShowcase({ products, locale, gridId }: { products
 
   const previous = view.leaving.length ? list[view.leaving[view.leaving.length - 1]] : null;
   const chosen = variantOf(product);
+  const chooseVariant = async (key: string) => {
+    const request = ++variantRequest.current;
+    const src = product.variants.find((v) => v.key === key)?.picture?.src;
+    if (src) {
+      const image = new window.Image();
+      image.src = src;
+      try {
+        await image.decode();
+      } catch {
+        return;
+      }
+    }
+    if (variantRequest.current !== request) return;
+    setTurned(false);
+    setVariants((v) => ({ ...v, [product.slug]: key }));
+  };
 
   return (
-    <section ref={root} className="showcase" data-dark="" aria-roledescription="carousel" aria-label={dict.label} onKeyDown={onKeyDown} data-turned={turned || undefined} data-explore={exploring || undefined}>
+    <section ref={root} className="showcase" data-dark="" data-ready={startThumbs !== null || undefined} aria-roledescription="carousel" aria-label={dict.label} onKeyDown={onKeyDown} data-turned={turned || undefined} data-explore={exploring || undefined}>
       <p className="visually-hidden" aria-live="polite">
         {dict.position(view.active + 1, n, product.title)}
       </p>
 
-      <ProductTitle product={product} previous={previous} dir={view.dir} run={view.run} href={hrefOf(product)} onOpen={open} />
-
       <nav className="showcase__filter" aria-label={dict.filterLabel} inert={turned || exploring}>
-        <button type="button" aria-pressed={filter === null} onClick={() => filter !== null && changeGroup(null)}>
+        <button type="button" aria-pressed={filter === null} onClick={() => changeGroup(null)}>
           {dict.all}
         </button>
         {groups.map((g) => (
-          <button key={g.slug} type="button" aria-pressed={filter === g.slug} onClick={() => filter !== g.slug && changeGroup(g.slug)}>
+          <button key={g.slug} type="button" aria-pressed={filter === g.slug} onClick={() => changeGroup(g.slug)}>
             {g[locale]}
           </button>
         ))}
@@ -277,6 +280,21 @@ export default function ProductShowcase({ products, locale, gridId }: { products
           <path d="M3.5 6h17v12h-17zM3.5 6.5l8.5 7 8.5-7" />
         </svg>
       </Link>
+
+      <div className="showcase__aside">
+        <ProductTitle product={product} href={hrefOf(product)} onOpen={open} />
+        <div className="showcase__variants" inert={exploring}>
+          {product.variants.length > 1 && (
+            <MaterialVariantSelector
+              key={product.slug}
+              product={product}
+              active={chosen}
+              label={dict.variants}
+              onChoose={chooseVariant}
+            />
+          )}
+        </div>
+      </div>
 
       <ProductHorizontalCarousel
         key={stageKey}
@@ -307,35 +325,20 @@ export default function ProductShowcase({ products, locale, gridId }: { products
         }
       />
 
-      <div className="showcase__variants">
-        {product.variants.length > 1 && (
-          <MaterialVariantSelector
-            key={product.slug}
-            product={product}
-            active={chosen}
-            label={dict.variants}
-            onChoose={(key) => {
-              setTurned(false);
-              setVariants((v) => ({ ...v, [product.slug]: key }));
-            }}
-          />
+      <div className="showcase__nav" inert={exploring}>
+        {startThumbs !== null && (
+          <ProductThumbnailNavigation key={filter ?? 'all'} products={list} active={view.active} start={startThumbs} onChoose={go} dict={dict} />
         )}
       </div>
 
       <ProductInformationOverlay product={product} previous={previous} href={hrefOf(product)} onOpen={open} onIntent={prefetch} dict={dict}>
-        <div className="sc-arrows">
+        <div className="sc-arrows" inert={exploring}>
           {arrow(-1)}
           {arrow(1)}
         </div>
       </ProductInformationOverlay>
 
-      <div className="showcase__nav">
-        {startThumbs !== null && (
-          <ProductThumbnailNavigation key={filter ?? 'all'} products={list} active={view.active} start={startThumbs} onChoose={(i) => go(i)} dict={dict} />
-        )}
-      </div>
-
-      <div className="showcase__foot">
+      <div className="showcase__foot" inert={exploring}>
         <ScrollToProductGrid target={gridId} label={dict.scroll} hint={dict.scrollHint} />
         <p className="showcase__index" aria-hidden="true">
           <span>{String(view.active + 1).padStart(2, '0')}</span> / {String(n).padStart(2, '0')}
