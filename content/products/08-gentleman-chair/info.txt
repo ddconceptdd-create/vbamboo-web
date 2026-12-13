@@ -21,6 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
+StudioPhoto: studio-01.webp
 CardPhoto: hero.jpg
 GalleryPhoto: hero.jpg | 32 | 50
 HeroFocus: 40 | 55
@@ -36,7 +37,7 @@ Fabric: cognac | Nâu cognac | Cognac | #6e3e29
 Fabric: olive | Xanh ô liu | Olive green | #525037
 Fabric: black | Đen | Black | #1f2324
 # Ảnh riêng cho bản ô liu và đen chưa có: tạm dùng ảnh ba phiên bản từ catalogue (version-all.jpg, độ phân giải thấp).
-VersionPhoto: * + cognac | studio-01.jpg
+VersionPhoto: * + cognac | studio-01.webp
 VersionPhoto: * + olive | version-all.jpg
 VersionPhoto: * + black | version-all.jpg
 # Mô hình 3D thử nghiệm: tạo bằng Meshy AI (21/11/2026), chỉ có hình khối, không có vật liệu/màu thật; đã giảm lưới, nén Draco, chỉnh cao 930 mm.

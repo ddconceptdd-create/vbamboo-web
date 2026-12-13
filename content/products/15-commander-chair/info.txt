@@ -21,6 +21,7 @@ SeatHeight:
 SizeApproved: yes
 Photo: hero.jpg
 PhotoStyle: photo
+StudioPhoto: studio-01.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: room-01.jpg
 Images: all

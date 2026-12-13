@@ -21,7 +21,8 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
-CardPhoto: 
+CardPhoto: hero.jpg
+GalleryPhoto: room-01.jpg
 Images: all
 PriceVND: 
 PriceUSD: 

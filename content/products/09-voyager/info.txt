@@ -25,7 +25,7 @@ PhotoStyle: cutout
 StudioPhoto: studio-01.webp
 # Bản tách nền tự động (tạm), vẫn dùng cho khu trưng bày đầu trang.
 CardCutout: silhouette-cut.webp
-CardPhoto: 
+CardPhoto: hero.jpg
 Images: all
 PriceVND: 
 PriceUSD: 

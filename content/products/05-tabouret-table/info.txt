@@ -21,8 +21,9 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
+StudioPhoto: studio-01.webp
 CardPhoto: hero.jpg
-GalleryPhoto: studio-03.jpg
+GalleryPhoto: room-01.jpg
 Images: all
 Drawing: drawing-02.webp | Mặt đứng chính | Front elevation | green
 Drawing: drawing-01.webp | Mặt đứng bên | Side elevation | ivory

@@ -24,7 +24,7 @@ PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
 StudioPhoto: studio-01.webp
 CardPhoto: hero.jpg
-GalleryPhoto: studio-01.jpg
+GalleryPhoto: studio-01.webp
 Images: all
 Drawing: drawing-01.webp | Các hình chiếu | Elevations and plan | ivory
 PriceVND: 
