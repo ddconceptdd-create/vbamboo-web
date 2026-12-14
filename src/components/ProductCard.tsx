@@ -16,6 +16,8 @@ export type CardProduct = {
   cutoutImage?: string | null;
   /** Lifestyle image: the same piece in an architectural space (cross-fades in on hover / first tap). */
   hoverImage?: string | null;
+  /** object-position of the lifestyle crop, e.g. '70% 50%'. */
+  hoverFocus?: string;
   alt: string;
   hoverAlt?: string;
   sample?: boolean;
@@ -58,7 +60,7 @@ export default function ProductCard({
         </span>
         {p.hoverImage && (
           <span className="lifestyle-image">
-            <Image src={p.hoverImage} alt="" fill sizes={sizes} />
+            <Image src={p.hoverImage} alt="" fill sizes={sizes} style={p.hoverFocus && p.hoverFocus !== '50% 50%' ? { objectPosition: p.hoverFocus } : undefined} />
           </span>
         )}
         {p.hoverImage && <span className="product-image__dots" />}

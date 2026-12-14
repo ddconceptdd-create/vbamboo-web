@@ -5,7 +5,7 @@
 # Size: Rộng x Sâu x Cao (mm). Chỉ hiện trên web khi SizeApproved: yes.
 # Draft: yes = bản nháp, KHÔNG hiện trên website chính thức (chỉ hiện ở bản xem trước).
 # Photo: ảnh giới thiệu. PhotoStyle: cutout (ảnh tách nền / studio nền trắng) hoặc photo (ảnh không gian).
-# CardPhoto: ảnh không gian hiện khi rê chuột lên thẻ sản phẩm.
+# CardPhoto: ảnh không gian hiện khi rê chuột lên thẻ sản phẩm (khung 4:5). Nên chọn ảnh dọc hoặc vuông có sản phẩm nằm trọn. Ảnh ngang thì ghi thêm vị trí khung cắt: CardPhoto: hero.jpg | 70 | 50 (70 = dời khung sang phải).
 # Images: all = lấy hết ảnh hero*, room*, studio*, detail* trong thư mục; hoặc liệt kê tên file theo thứ tự.
 # Drawing: file | Tên hình chiếu | View name | green/ivory (nền xanh cho nét trắng, nền ngà cho nét đen).
 # Swatch: file | Tên vật liệu | Material name

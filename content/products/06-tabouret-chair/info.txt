@@ -23,7 +23,7 @@ Photo: silhouette.webp
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
 StudioPhoto: card-34.webp
-CardPhoto: hero.jpg
+CardPhoto: room-03.jpg
 GalleryPhoto: room-02.jpg
 Images: all
 Drawing: drawing-02.webp | Mặt đứng chính | Front elevation | green

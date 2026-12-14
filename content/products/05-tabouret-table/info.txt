@@ -22,7 +22,8 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 StudioPhoto: card-34.webp
-CardPhoto: hero.jpg
+# Ảnh rê chuột: nền mở rộng thành khổ 4:5 bằng AI (ChatGPT) từ ảnh không gian, giữ nguyên sản phẩm (14/12/2026).
+CardPhoto: card-room.jpg
 GalleryPhoto: room-01.jpg
 Images: all
 Drawing: drawing-02.webp | Mặt đứng chính | Front elevation | green

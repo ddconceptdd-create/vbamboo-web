@@ -161,6 +161,8 @@ export type Product = {
   heroImage: string | null;
   heroStyle: 'cutout' | 'photo';
   cardImage: string | null;
+  /** object-position of the hover crop (CardPhoto: file | x | y). */
+  cardFocus: string;
   /** Card studio shot already composed on the master studio background (StudioPhoto), 4:5. */
   studioImage: string | null;
   /** Picture in the Collections page gallery, cropped 4:5 (GalleryPhoto: file | x | y), else the room photo. */
@@ -382,7 +384,9 @@ function readProduct(folder: string, order: number): Product | null {
 
   const [width = null, depth = null, height = null] = (field(doc, 'Size').match(/\d+/g) ?? []).map(Number);
   const heroImage = fileUrl(doc, photoFile) ?? gallery[0]?.image ?? null;
-  const card = fileUrl(doc, field(doc, 'CardPhoto')) ?? gallery.find((g) => g.kind === 'architectural')?.image ?? null;
+  // CardPhoto: file | x | y — the room view shown on hover, cropped 4:5 around x% y% so the piece stays whole.
+  const [cardFile = '', cardX = '', cardY = ''] = cells(field(doc, 'CardPhoto'));
+  const card = fileUrl(doc, cardFile) ?? gallery.find((g) => g.kind === 'architectural')?.image ?? null;
 
   const intro = (b: Block) => b.paragraphs;
   const features = zipBi(
@@ -406,6 +410,7 @@ function readProduct(folder: string, order: number): Product | null {
     heroImage,
     heroStyle: style,
     cardImage: card,
+    cardFocus: focusOf(`${cardX} ${cardY}`),
     studioImage: fileUrl(doc, field(doc, 'StudioPhoto')),
     cardCutout: fileUrl(doc, field(doc, 'CardCutout')),
     galleryCard: (() => {
@@ -871,6 +876,7 @@ export const toCard = (p: Product, locale: Locale, collections: Collection[]) =>
   imageStyle: p.studioImage ? ('photo' as const) : p.heroStyle,
   cutoutImage: p.studioImage ? null : p.cardCutout,
   hoverImage: p.cardImage && p.cardImage !== p.heroImage ? p.cardImage : null,
+  hoverFocus: p.cardFocus,
   alt: t(p.heroAlt, locale) || productName(p, locale),
   hoverAlt: (locale === 'vi' ? `${productName(p, locale)} trong không gian` : `${productName(p, locale)} in situ`),
   sample: p.sample,

@@ -22,7 +22,7 @@ SizeApproved: yes
 Photo: hero.jpg
 PhotoStyle: photo
 StudioPhoto: card-34.webp
-CardPhoto: room-01.jpg
+CardPhoto: room-01.jpg | 72 | 50
 GalleryPhoto: room-01.jpg | 72 | 50
 Images: all
 PriceVND: 

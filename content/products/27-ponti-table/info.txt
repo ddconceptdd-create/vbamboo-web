@@ -24,7 +24,7 @@ SeatHeight:
 SizeApproved: no
 Photo: silhouette.webp
 PhotoStyle: cutout
-CardPhoto: hero.jpg
+CardPhoto: room-02.jpg | 100 | 50
 StudioPhoto: card-34.webp
 GalleryPhoto: room-02.jpg | 70 | 50
 Images: all

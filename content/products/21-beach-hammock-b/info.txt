@@ -24,7 +24,7 @@ PhotoStyle: cutout
 StudioPhoto: card-34.webp
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
-CardPhoto: hero.jpg
+CardPhoto: room-01.jpg | 100 | 50
 GalleryPhoto: room-01.jpg
 Images: all
 Drawing: drawing-02.webp | Mặt đứng chính | Front elevation | green

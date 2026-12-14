@@ -22,7 +22,7 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 StudioPhoto: card-34.webp
-CardPhoto: hero.jpg
+CardPhoto: room-03.jpg
 GalleryPhoto: room-03.jpg
 Images: all
 Drawing: drawing-02.webp | Mặt đứng chính | Front elevation | green
