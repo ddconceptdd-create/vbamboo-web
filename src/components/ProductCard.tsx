@@ -18,6 +18,9 @@ export type CardProduct = {
   hoverImage?: string | null;
   alt: string;
   hoverAlt?: string;
+  /** Width / height of image and hoverImage, when known. */
+  imageRatio?: number | null;
+  hoverRatio?: number | null;
   sample?: boolean;
   /** Line 1 override, e.g. the category on a collection's own page. */
   eyebrow?: string;
@@ -25,6 +28,17 @@ export type CardProduct = {
 
 /** Column widths of the shared grid (4 / 3 / 2 columns), so phones never download desktop files. */
 export const GRID_SIZES = '(min-width: 1200px) 25vw, (min-width: 768px) 34vw, 50vw';
+
+/**
+ * `sizes` for a photo that fills the 4:5 frame (object-fit: cover). A wider photo is drawn
+ * wider than the card, e.g. a 16:9 room photo at 2.2x the card width, so the browser must
+ * be told that width or it downloads a file that is too small and the photo looks soft.
+ */
+export function coverSizes(sizes: string, ratio: number | null | undefined): string {
+  const k = ratio ? Math.min(3, (5 / 4) * ratio) : 1;
+  if (k <= 1.02) return sizes;
+  return sizes.replace(/(\d+(?:\.\d+)?)(vw|px)(?=\s*(?:,|$))/g, (_, n: string, unit: string) => `${Math.ceil(parseFloat(n) * k)}${unit}`);
+}
 
 /**
  * One card for every product list: image container (studio → lifestyle), then
@@ -53,12 +67,12 @@ export default function ProductCard({
     <article className="product-card" data-reveal style={{ '--d': `${delay}ms` } as React.CSSProperties}>
       <Link href={href} className="product-image" tabIndex={-1} aria-hidden="true" data-lifestyle={p.hoverImage ? '' : undefined}>
         <span className={`studio-image${cutout ? ' studio-image--cutout' : ''}${whiteBg ? ' studio-image--white' : ''}`}>
-          {p.image && <Image src={p.image} alt="" fill sizes={sizes} priority={priority} />}
+          {p.image && <Image src={p.image} alt="" fill sizes={cutout ? sizes : coverSizes(sizes, p.imageRatio)} priority={priority} />}
           {whiteBg && p.cutoutImage && <Image src={p.cutoutImage} alt="" fill sizes={sizes} priority={priority} className="studio-image__cut" />}
         </span>
         {p.hoverImage && (
           <span className="lifestyle-image">
-            <Image src={p.hoverImage} alt="" fill sizes={sizes} />
+            <Image src={p.hoverImage} alt="" fill sizes={coverSizes(sizes, p.hoverRatio)} />
           </span>
         )}
         {p.hoverImage && <span className="product-image__dots" />}

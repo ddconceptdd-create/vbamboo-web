@@ -871,6 +871,9 @@ export const toCard = (p: Product, locale: Locale, collections: Collection[]) =>
   imageStyle: p.studioImage ? ('photo' as const) : p.heroStyle,
   cutoutImage: p.studioImage ? null : p.cardCutout,
   hoverImage: p.cardImage && p.cardImage !== p.heroImage ? p.cardImage : null,
+  /** Width / height of both photos: a wide room photo cropped into the 4:5 card needs a larger file to stay sharp. */
+  imageRatio: galleryRatio(p.studioImage ?? p.heroImage),
+  hoverRatio: p.cardImage && p.cardImage !== p.heroImage ? galleryRatio(p.cardImage) : null,
   alt: t(p.heroAlt, locale) || productName(p, locale),
   hoverAlt: (locale === 'vi' ? `${productName(p, locale)} trong không gian` : `${productName(p, locale)} in situ`),
   sample: p.sample,
