@@ -27,9 +27,9 @@ CardCutout: silhouette-cut.webp
 CardPhoto: room-01-v2.jpg | 100 | 50
 GalleryPhoto: room-01-v2.jpg
 Images: hero-v2.jpg, room-01-v2.jpg, room-03.jpg, room-04.jpg, room-05.jpg, studio-05.webp, studio-01.webp, studio-06.webp, studio-04.webp, detail-01.webp, detail-02.webp, detail-03.webp
-Drawing: drawing-02.webp | Mặt đứng chính | Front elevation | green
-Drawing: drawing-03.webp | Mặt đứng bên | Side elevation | green
-Drawing: drawing-01.webp | Mặt bằng | Top plan | green
+Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no

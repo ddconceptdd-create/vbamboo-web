@@ -26,7 +26,9 @@ StudioPhoto: card-34.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: studio-01.webp
 Images: hero.jpg, room-04.jpg, room-01.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp, detail-02.jpg, detail-01.jpg
-Drawing: drawing-01.webp | Các hình chiếu | Elevations and plan | ivory
+Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no

@@ -26,15 +26,16 @@ StudioPhoto: card-34-v2.webp
 CardPhoto: room-03.jpg
 GalleryPhoto: room-02.jpg
 Images: hero.jpg, room-02.jpg, room-03.jpg, studio-07.webp, studio-08.webp, studio-06.webp, studio-09.webp, detail-01-v2.webp, detail-02-v2.webp, detail-03-v2.webp, detail-04-v2.webp
-Drawing: drawing-02.webp | Mặt đứng chính | Front elevation | green
-Drawing: drawing-01.webp | Mặt bằng | Top plan | green
+Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một dải nan, từ lưng tựa chảy xuống mặt ngồi. | One run of strips, flowing from back to seat.
-# Mô hình 3D từ file CH-002.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
-Model: model.glb
+# Mô hình 3D từ file CH-001.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
+Model: model-v2.glb
 ModelPoster: card-34-v2.webp
 ---
 [VI]

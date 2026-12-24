@@ -27,6 +27,9 @@ CardPhoto: card-room.jpg
 StudioPhoto: card-34.webp
 GalleryPhoto: room-01.jpg
 Images: hero.jpg, room-05.jpg, room-08.jpg, room-06.jpg, room-07.jpg, room-10.jpg, studio-01.webp
+Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
