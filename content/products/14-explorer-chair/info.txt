@@ -21,10 +21,10 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
-StudioPhoto: card-34.webp
-CardPhoto: room-01.jpg
-GalleryPhoto: room-01.jpg
-Images: all
+StudioPhoto: card-34-v2.webp
+CardPhoto: room-01-v2.jpg
+GalleryPhoto: room-01-v2.jpg
+Images: hero-v2.jpg, room-01-v2.jpg, room-02.jpg, room-03.jpg, studio-03.webp, studio-01.webp, studio-02.webp, detail-01.webp, detail-02.webp, detail-03.webp, detail-04.jpg
 Drawing: drawing-01.webp | Mặt đứng chính | Front elevation | green
 Drawing: drawing-02.webp | Mặt đứng bên | Side elevation | green
 Drawing: drawing-03.webp | Mặt bằng | Top plan | green
@@ -35,7 +35,7 @@ PriceApproved: no
 StatementDraft: Da và tre, siết lại ở từng mối nối. | Leather and bamboo, bound at every joint.
 # Mô hình 3D từ file CH-029.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card-34.webp
+ModelPoster: card-34-v2.webp
 ---
 [VI]
 

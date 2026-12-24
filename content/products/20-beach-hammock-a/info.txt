@@ -21,12 +21,12 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.jpg
 PhotoStyle: cutout
-StudioPhoto: card-34.webp
+StudioPhoto: card-34-v2.webp
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: room-01.jpg
-Images: all
+Images: hero-v2.jpg, room-01.jpg, room-02-v2.jpg, room-05.jpg, room-06.jpg, room-07.jpg, studio-02.webp, studio-07.webp, studio-06.webp, studio-11.webp, detail-02.jpg, detail-03.jpg
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
@@ -34,7 +34,7 @@ PriceApproved: no
 StatementDraft: Một đường tre duy nhất, từ đỉnh tựa xuống chân. | A single line of bamboo, from headrest to floor.
 # Mô hình 3D từ file CH-011.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card-34.webp
+ModelPoster: card-34-v2.webp
 ---
 [VI]
 Đường tre chạy suốt từ đỉnh tựa xuống chân trước tạo nên dáng ngả dài của BEACH HAMMOCK (A). Tấm vải màu cát xuôi theo lưng rồi cong nhẹ ở mép ngồi. Chiếc gối da nâu cognac nằm gọn giữa hai đầu tre tròn.

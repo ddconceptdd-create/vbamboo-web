@@ -22,10 +22,10 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
-StudioPhoto: card-34.webp
+StudioPhoto: card-34-v2.webp
 CardPhoto: room-03.jpg
 GalleryPhoto: room-02.jpg
-Images: all
+Images: hero.jpg, room-02.jpg, room-03.jpg, studio-07.webp, studio-08.webp, studio-06.webp, studio-09.webp, detail-01-v2.webp, detail-02-v2.webp, detail-03-v2.webp, detail-04-v2.webp
 Drawing: drawing-02.webp | Mặt đứng chính | Front elevation | green
 Drawing: drawing-01.webp | Mặt bằng | Top plan | green
 PriceVND: 
@@ -35,7 +35,7 @@ PriceApproved: no
 StatementDraft: Một dải nan, từ lưng tựa chảy xuống mặt ngồi. | One run of strips, flowing from back to seat.
 # Mô hình 3D từ file CH-002.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card-34.webp
+ModelPoster: card-34-v2.webp
 ---
 [VI]
 TABOURET chair tạo dấu ấn bằng hệ nan song song, chuyển cong từ lưng tựa xuống mặt ngồi. Sắc nâu ấm kết hợp với khung chân kim loại thanh mảnh, tạo nên tổng thể gọn và thoáng. Đường nét mềm mại giúp chiếc ghế hòa vào không gian bàn ăn đương đại.

@@ -9,8 +9,8 @@ Video: https://www.youtube.com/watch?v=pv92ty5ydW8
 # HeroTitle: dòng tiêu đề ở giữa video (chữ serif mảnh).
 HeroTitle: 2026 COLLECTION | 2026 COLLECTION
 Collection: the-nobility
-Photo: hero.jpg
-PhotoMobile: hero-mobile.jpg
+Photo: hero-v2.jpg
+PhotoMobile: hero-mobile-v2.jpg
 PhotoAlt: Ghế Captain và đôn gác chân trong một không gian kiến trúc mở ra mặt nước | The Captain chair and footstool in an architectural space opening onto water
 IntroTitle: Cây tre Việt – chất xám người Việt | Vietnamese bamboo, Vietnamese ingenuity
 CuratedTitle: Những thiết kế tiêu biểu | Signature pieces

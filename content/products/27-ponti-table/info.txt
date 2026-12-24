@@ -27,7 +27,7 @@ PhotoStyle: cutout
 CardPhoto: room-02.jpg | 100 | 50
 StudioPhoto: card-34.webp
 GalleryPhoto: room-02.jpg | 70 | 50
-Images: all
+Images: hero.jpg, room-01.jpg, room-02.jpg, room-03.jpg, room-04.jpg, studio-01.jpg, studio-02.jpg, studio-03.jpg, studio-04.webp, detail-01.jpg
 PriceVND: 
 PriceUSD: 
 PriceApproved: no

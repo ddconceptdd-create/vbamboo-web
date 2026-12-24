@@ -21,10 +21,10 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
-StudioPhoto: card-34.webp
+StudioPhoto: card-34-v2.webp
 CardPhoto: room-07.jpg
 GalleryPhoto: hero.jpg | 28 | 50
-Images: all
+Images: hero.jpg, room-01.jpg, room-03.jpg, room-07.jpg, room-10.jpg, room-11.jpg, studio-03.webp, studio-01.webp, studio-05.webp, studio-04.webp, detail-02.webp, detail-03.webp
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
@@ -32,7 +32,7 @@ PriceApproved: no
 StatementDraft: Một cánh sen, đủ rộng để tựa lưng. | A lotus petal, wide enough to lean into.
 # Mô hình 3D từ file CH-026.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card-34.webp
+ModelPoster: card-34-v2.webp
 ---
 [VI]
 

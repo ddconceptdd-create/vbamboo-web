@@ -26,7 +26,7 @@ CardPhoto: card-room.jpg
 # Ảnh thẻ dựng bằng AI (ChatGPT) theo ảnh thật, DD duyệt 13/12/2026.
 StudioPhoto: card-34.webp
 GalleryPhoto: room-01.jpg
-Images: all
+Images: hero.jpg, room-05.jpg, room-08.jpg, room-06.jpg, room-07.jpg, room-10.jpg, studio-01.webp
 PriceVND: 
 PriceUSD: 
 PriceApproved: no

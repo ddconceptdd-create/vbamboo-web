@@ -27,7 +27,7 @@ CardCutout: silhouette-cut.webp
 StudioPhoto: card-34.webp
 CardPhoto: room-02.jpg
 GalleryPhoto: room-02.jpg
-Images: all
+Images: hero.jpg, room-02.jpg, room-04.jpg, room-05.jpg, room-03.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp, detail-01.jpg, detail-02.jpg
 PriceVND: 
 PriceUSD: 
 PriceApproved: no

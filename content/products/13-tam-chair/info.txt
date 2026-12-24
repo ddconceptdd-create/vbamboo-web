@@ -25,7 +25,7 @@ PhotoStyle: photo
 StudioPhoto: card-34.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: room-01.jpg
-Images: all
+Images: room-01.jpg, room-03.jpg, room-02.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp
 PriceVND: 
 PriceUSD: 
 PriceApproved: no

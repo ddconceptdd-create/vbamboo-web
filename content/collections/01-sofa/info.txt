@@ -10,7 +10,7 @@ Tagline: Khung tre uốn vòng, đệm mềm ôm dáng ngồi | Arched bamboo fr
 Draft: no
 Photo: hero.jpg
 Sketch: sketch.webp
-Setting: setting.jpg
+Setting: setting-v2.jpg
 Texture: texture-1.jpg | Đai da và khóa kim loại | Leather strap and metal buckle
 Texture: texture-2.jpg | Mây đan chữ X trên nan tre | Rattan crossed over bamboo strips
 Texture: texture-3.jpg | Nhịp thanh tre và đai nâu | Bamboo slats and a brown strap

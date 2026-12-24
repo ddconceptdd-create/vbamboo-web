@@ -22,10 +22,10 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
-StudioPhoto: card-34.webp
+StudioPhoto: card-34-v2.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: room-01.jpg
-Images: all
+Images: hero.jpg, room-01.jpg, room-03.jpg, room-04.jpg, room-05.jpg, room-02.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp, detail-01-v2.jpg, detail-02.jpg
 Drawing: drawing-01.webp | Các hình chiếu | Elevations and plan | ivory
 PriceVND: 
 PriceUSD: 

@@ -21,10 +21,10 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
-StudioPhoto: card-34.webp
+StudioPhoto: card-34-v2.webp
 CardPhoto: room-03.jpg
 GalleryPhoto: room-03.jpg
-Images: all
+Images: hero.jpg, room-02-v2.jpg, room-04.jpg, studio-04.webp, studio-01.webp, studio-02.webp, studio-05.webp, detail-01.webp, detail-02.webp, detail-04.jpg, detail-05.jpg
 Drawing: drawing-02.webp | Mặt đứng chính | Front elevation | green
 Drawing: drawing-03.webp | Mặt đứng bên | Side elevation | green
 Drawing: drawing-01.webp | Mặt bằng | Top plan | green
@@ -35,7 +35,7 @@ PriceApproved: no
 StatementDraft: Một chiếc ghế mang dáng của cái ôm. | A chair in the shape of an embrace.
 # Mô hình 3D từ file SO-004.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 Model: model.glb
-ModelPoster: card-34.webp
+ModelPoster: card-34-v2.webp
 ---
 [VI]
 Embrace mang dáng của một cái ôm. Hai tay vịn bọc da ôm lấy mặt ngồi rộng, còn gối tựa đầu nằm ngang trên lưng ghế hơi ngả. Giữa những lớp đệm xanh ô liu, khung tre vàng mật vẫn lộ rõ từng đốt và đường vân.

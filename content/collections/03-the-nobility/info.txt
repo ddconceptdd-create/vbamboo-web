@@ -10,7 +10,7 @@ Tagline: Tre, da và đồng trong vẻ lịch lãm trầm tĩnh | Bamboo, leath
 Draft: no
 Photo: hero.jpg
 Sketch: sketch.webp
-Setting: setting.jpg
+Setting: setting-v2.jpg
 Texture: texture-1.jpg | Da cognac và khóa đồng | Cognac leather and brass buckles
 Texture: texture-2.jpg | Da nâu trên khung tre sẫm | Brown leather on a dark bamboo frame
 Texture: texture-3.jpg | Đường may trên da đen | Stitching on black leather

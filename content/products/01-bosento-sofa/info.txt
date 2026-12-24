@@ -25,7 +25,7 @@ PhotoStyle: cutout
 StudioPhoto: card-34.webp
 CardPhoto: room-04.jpg
 GalleryPhoto: room-04.jpg
-Images: all
+Images: hero.jpg, room-04.jpg, room-05.jpg, room-07.jpg, room-06.jpg, studio-01.webp, studio-03.webp, studio-04.webp, studio-05.webp, studio-06.webp, detail-01.jpg
 Drawing: drawing-01.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-02.webp | Mặt bằng (kích thước) | Plan view (dimensions) | ivory
 Swatch: swatch-leather-brown.jpg | Đai da nâu | Brown leather strap

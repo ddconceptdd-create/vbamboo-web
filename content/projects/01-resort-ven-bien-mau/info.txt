@@ -6,7 +6,7 @@ Location: Ven biển miền Trung, Việt Nam | Central coast, Vietnam
 Year: 2026
 Client: 
 Pieces: 160
-Photo: hero.jpg
+Photo: hero-v2.jpg
 HeroFocus: 50 | 60
 Images: all
 Products: sandy-chair, beach-hammock-a, verner-hammock, xchair, lotus-chair, forest-chair

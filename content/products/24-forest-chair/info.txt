@@ -19,12 +19,12 @@ Draft: no
 Size: 870 x 770 x 910
 SeatHeight: 
 SizeApproved: yes
-Photo: hero.jpg
+Photo: hero-v2.jpg
 PhotoStyle: photo
 StudioPhoto: card-34.webp
 CardPhoto: room-01.jpg | 72 | 50
 GalleryPhoto: room-01.jpg | 72 | 50
-Images: all
+Images: room-01.jpg, room-07.jpg, room-08.jpg, room-05.jpg, room-03.jpg, studio-03.webp, studio-01.webp, studio-02.webp, detail-01.webp, detail-03.webp, detail-04.jpg, detail-05.jpg
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
