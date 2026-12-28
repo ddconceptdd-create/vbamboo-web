@@ -36,7 +36,8 @@ PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một nét gấp dứt khoát, một ống tre ấm. | One decisive fold, one warm bamboo cylinder.
 # Mô hình 3D từ file LI-002.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
-Model: model.glb
+# Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
+Model: model-v2.glb
 ModelPoster: card-34.webp
 ---
 [VI]

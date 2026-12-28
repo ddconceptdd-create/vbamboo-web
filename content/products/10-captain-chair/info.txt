@@ -42,7 +42,8 @@ Edition: black | Đen | Black | edition-black.webp | #ae8b70
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Tinh thần ghế đạo diễn, trong hình thức đương đại. | The director's chair, in a contemporary form.
 # Mô hình 3D từ file CH-016.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
-Model: model.glb
+# Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
+Model: model-v2.glb
 ModelPoster: card-34.webp
 ---
 [VI]

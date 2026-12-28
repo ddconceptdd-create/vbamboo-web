@@ -43,7 +43,8 @@ Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #af937b
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một đường cong tre, ôm trọn dáng ngồi. | One bamboo curve, holding the whole seat.
 # Mô hình 3D từ file SO-001.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
-Model: model.glb
+# Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
+Model: model-v2.glb
 ModelPoster: card-34.webp
 ---
 [VI]

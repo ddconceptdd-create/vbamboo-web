@@ -165,7 +165,7 @@ export default function InteractiveProductViewer({
             'interaction-prompt': 'none',
             'shadow-intensity': '0.7',
             'shadow-softness': '1',
-            exposure: '1',
+            exposure: '0.92',
             'environment-image': 'neutral',
             'auto-rotate': spin ? '' : undefined,
             'auto-rotate-delay': '0',

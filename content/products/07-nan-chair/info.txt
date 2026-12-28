@@ -34,7 +34,8 @@ PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Từng nan một, nên một chiếc ghế thoáng. | Strip by strip, an open chair.
 # Mô hình 3D từ file CH-002.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
-Model: model-v2.glb
+# Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
+Model: model-v3.glb
 ModelPoster: card-34-v2.webp
 ---
 [VI]

@@ -40,6 +40,9 @@ Edition: natural | Tre tự nhiên, đệm đen | Natural bamboo, black seat | e
 
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một vòng cung nối liền tựa lưng và tay vịn. | One arc joining back and arms.
+# Mô hình 3D: CH-018.glb của DD (28/12/2026).
+Model: model.glb
+ModelPoster: card-34.webp
 ---
 [VI]
 ## Đặc điểm thiết kế

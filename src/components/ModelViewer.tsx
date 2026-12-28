@@ -50,7 +50,7 @@ export default function ModelViewer({ src, ios, poster, alt, labels }: Props) {
             'rotation-per-second': '18deg',
             'shadow-intensity': '0.9',
             'shadow-softness': '0.8',
-            exposure: '1',
+            exposure: '0.92',
             'environment-image': 'neutral',
             ar: '',
             'ar-modes': 'webxr scene-viewer quick-look',
