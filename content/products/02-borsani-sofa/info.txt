@@ -22,7 +22,7 @@ SizeApproved: no
 Photo: silhouette.jpg
 PhotoStyle: cutout
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
-CardCutout: silhouette-cut.webp
+CardCutout: cutout.webp
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
 StudioPhoto: card-34.webp
 CardPhoto: room-03.jpg

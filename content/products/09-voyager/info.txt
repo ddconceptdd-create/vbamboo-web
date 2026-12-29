@@ -24,7 +24,7 @@ PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung, dùng cho thẻ sản phẩm.
 StudioPhoto: card-34.webp
 # Bản tách nền tự động (tạm), vẫn dùng cho khu trưng bày đầu trang.
-CardCutout: silhouette-cut.webp
+CardCutout: cutout.webp
 CardPhoto: room-01.jpg
 Images: hero-v2.jpg, room-04.jpg, room-02.jpg, room-03.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp, detail-01.jpg, detail-02.jpg, detail-03.jpg
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory

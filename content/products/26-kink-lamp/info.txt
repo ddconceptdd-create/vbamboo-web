@@ -23,7 +23,7 @@ Photo: silhouette.jpg
 PhotoStyle: cutout
 StudioPhoto: card-34.webp
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
-CardCutout: silhouette-cut.webp
+CardCutout: cutout.webp
 CardPhoto: room-01-v2.jpg
 GalleryPhoto: room-01-v2.jpg
 Images: all
