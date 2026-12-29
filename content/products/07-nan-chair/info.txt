@@ -19,12 +19,12 @@ Draft: no
 Size: 440 x 392 x 900
 SeatHeight: 
 SizeApproved: yes
-Photo: silhouette.webp
+Photo: cutout.webp
 PhotoStyle: cutout
-StudioPhoto: card-34-v2.webp
+StudioPhoto: card-34-v3.webp
 CardPhoto: room-01.jpg | 48 | 50
 GalleryPhoto: room-01.jpg | 55 | 60
-Images: hero.jpg, room-01.jpg, studio-08.webp, studio-07.webp, studio-10.webp, studio-09.webp, detail-01-v2.webp, detail-02-v2.webp, detail-03-v2.webp, detail-04-v2.webp, detail-06.jpg
+Images: hero.jpg, room-01.jpg, studio-06.webp, studio-05.webp, studio-08.webp, studio-07.webp, studio-10.webp, studio-09.webp, detail-06.jpg, detail-07.jpg, detail-08.jpg
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
 Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
@@ -36,7 +36,7 @@ StatementDraft: Từng nan một, nên một chiếc ghế thoáng. | Strip by s
 # Mô hình 3D từ file CH-002.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 # Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
 Model: model-v3.glb
-ModelPoster: card-34-v2.webp
+ModelPoster: card-34-v3.webp
 ---
 [VI]
 ## Đặc điểm thiết kế
