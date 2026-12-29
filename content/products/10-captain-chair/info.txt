@@ -25,7 +25,7 @@ PhotoStyle: cutout
 StudioPhoto: card-34.webp
 CardPhoto: room-02.jpg
 GalleryPhoto: room-02.jpg
-Images: hero.jpg, room-02.jpg, room-03.jpg, room-05.jpg, room-04.jpg, room-06.jpg, studio-01.webp, studio-03.webp, studio-04.webp, studio-02.webp, detail-03.jpg
+Images: hero.jpg, room-02.jpg, room-03.jpg, room-05.jpg, room-04.jpg, room-06.jpg, studio-01.webp, studio-03.webp, studio-04.webp, studio-02.webp, detail-03.jpg, detail-01.jpg, detail-02.jpg
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
 Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
