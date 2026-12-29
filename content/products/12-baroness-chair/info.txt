@@ -27,13 +27,14 @@ CardCutout: silhouette-cut.webp
 StudioPhoto: card-34.webp
 CardPhoto: room-02.jpg
 GalleryPhoto: room-02.jpg
-Images: hero.jpg, room-02.jpg, room-04.jpg, room-05.jpg, room-03.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp, detail-01.jpg, detail-02.jpg
+Images: hero.jpg, room-02.jpg, room-04.jpg, room-05.jpg, room-03.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp, detail-01-v2.jpg, detail-02-v2.jpg, detail-03.jpg
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
 # Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
 EditionMaterial: Da | Leather
 CutoutEdition: black
+EditionFocus: 30 50
 Edition: black | Đen | Black | studio-01.webp | #b09881
 Edition: oxblood | Đỏ nâu | Oxblood | edition-oxblood.webp | #ac9681
 Edition: natural | Tre tự nhiên, đệm đen | Natural bamboo, black seat | edition-natural.webp | #dac9b4

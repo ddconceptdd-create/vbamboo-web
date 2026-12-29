@@ -25,7 +25,7 @@ PhotoStyle: cutout
 StudioPhoto: card-34.webp
 CardPhoto: room-02.jpg
 GalleryPhoto: room-02.jpg
-Images: hero.jpg, room-02.jpg, room-03.jpg, room-05.jpg, room-04.jpg, room-06.jpg, studio-01.webp, studio-03.webp, studio-04.webp, studio-02.webp, detail-03.jpg, detail-01.jpg, detail-02.jpg
+Images: hero.jpg, room-02.jpg, room-03.jpg, room-05.jpg, room-04.jpg, room-06.jpg, studio-01.webp, studio-03.webp, studio-04.webp, studio-02.webp, detail-03.jpg, detail-01.jpg, detail-02-v2.jpg
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
 Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
@@ -35,6 +35,7 @@ PriceApproved: no
 # Phiên bản vật liệu: mã | Tên | Name | file ảnh | #màu nền | mô tả (tuỳ chọn) | description
 EditionMaterial: Da | Leather
 CutoutEdition: brown
+EditionFocus: 22 60
 Edition: brown | Nâu | Brown | studio-01.webp | #b08d74
 Edition: olive | Xanh rêu | Moss green | edition-olive.webp | #ad947b
 Edition: black | Đen | Black | edition-black.webp | #ae8b70

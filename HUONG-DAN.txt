@@ -106,6 +106,9 @@ THÊM SẢN PHẨM MỚI
     cutout.webp / cutout.png         (không bắt buộc) ảnh tách nền dùng riêng cho khu trưng bày, góc 3/4, nền trong suốt.
                                      Không có thì dùng CardCutout, rồi Photo (PhotoStyle: cutout), rồi ảnh không gian.
     CutoutEdition: black             phiên bản (mã trong dòng Edition) đang thấy trên ảnh tách nền.
+    edition-<mã>-room.jpg            (không bắt buộc) ảnh không gian toàn cảnh 16:9 của phiên bản: lấp đầy ô trong mục Phiên bản vật liệu.
+    EditionFocus: 30 50              (không bắt buộc) phần ảnh còn thấy khi ô hẹp lại (x% y%), để sản phẩm luôn nằm trong khung.
+    card-bg-2.webp, card-bg-3.webp   (không bắt buộc) thẻ sản phẩm trên nền khác, 4:5. Mỗi lần mở web, nền được chọn ngẫu nhiên.
     edition-<mã>-cut.webp            (không bắt buộc) ảnh tách nền của từng phiên bản, cùng góc chụp với ảnh chính.
     Code: VB-001                     (không bắt buộc) mã sản phẩm, chỉ hiện khi có.
     spin-01.webp, spin-02.webp…      ảnh xoay quanh sản phẩm, cùng khung, nền trong suốt. Từ 12 ảnh = giữ và kéo để xoay đủ vòng;
@@ -158,6 +161,7 @@ SHOWROOM / ĐẠI LÝ
   Chưa có cửa hàng nào hiện trên website chính thức thì trang Cửa hàng mời khách liên hệ để hẹn lịch.
 
 TRANG CHỦ (content/home/info.txt)
+  group-<loại>.webp (thư mục home): ảnh nhóm sản phẩm ở trang chủ, 4:5. Mọi loại dựng cùng một tỉ lệ: khung ảnh rộng 2050 mm.
   Video: link YouTube (phát không tiếng, lặp lại, có nút tạm dừng) hoặc file .mp4/.webm trong thư mục home.
          Photo là khung hình đầu tiên, và là thứ khách thấy khi máy bật "giảm chuyển động" hoặc tiết kiệm dữ liệu.
   HeroTitle: dòng chữ serif ở giữa video (vd 2026 COLLECTION | 2026 COLLECTION).

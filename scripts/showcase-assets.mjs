@@ -34,7 +34,7 @@ export default async function showcaseAssets() {
     const folder = path.join(products, dir.name);
     const info = path.join(folder, 'info.txt');
     if (!fs.existsSync(info)) continue;
-    const names = new Set(fs.readdirSync(folder).filter((f) => /^(silhouette|cutout|edition|spin)[\w-]*\.(webp|png|jpe?g)$/i.test(f)));
+    const names = new Set(fs.readdirSync(folder).filter((f) => !/^edition-.*-room\./i.test(f) && /^(silhouette|cutout|edition|spin)[\w-]*\.(webp|png|jpe?g)$/i.test(f)));
     for (const line of fs.readFileSync(info, 'utf8').split(/\r?\n/)) {
       const m = line.match(/^(Photo|CardCutout|CardPhoto|GalleryPhoto|Edition)\s*:\s*(.+)$/i);
       if (!m) continue;

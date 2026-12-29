@@ -3899,6 +3899,18 @@ html[data-splash]:has(.p-hero) .site-header__inner {
 .studio-image {
   opacity: 1;
 }
+/* One of up to three grounds per card, chosen by html[data-ground] before the first paint. */
+.studio-image > img[data-show-on],
+html[data-ground='0'] .studio-image > img[data-hide-on~='0'],
+html[data-ground='1'] .studio-image > img[data-hide-on~='1'],
+html[data-ground='2'] .studio-image > img[data-hide-on~='2'] {
+  display: none;
+}
+html[data-ground='0'] .studio-image > img[data-show-on='0'],
+html[data-ground='1'] .studio-image > img[data-show-on='1'],
+html[data-ground='2'] .studio-image > img[data-show-on='2'] {
+  display: block;
+}
 /* Cut-outs stand on the master studio background (wall + floor), centred,
    base on the floor; never stretched, never rotated. */
 .studio-image--cutout {
@@ -4985,12 +4997,29 @@ html[data-splash] .a-hero__line {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
+.finish[data-room] .finish__img img {
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  transform: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
 .finish:not([data-cutout]) .finish__media::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(0deg, rgb(20 20 18 / 0.5) 0%, rgb(20 20 18 / 0.12) 34%, rgb(20 20 18 / 0) 55%);
   pointer-events: none;
+}
+/* Room views can be bright on the left (windows, curtains): shade the corner the words stand in. */
+.finish[data-room] .finish__media::after {
+  background:
+    linear-gradient(0deg, rgb(20 20 18 / 0.62) 0%, rgb(20 20 18 / 0.2) 36%, rgb(20 20 18 / 0) 58%),
+    linear-gradient(90deg, rgb(20 20 18 / 0.42) 0%, rgb(20 20 18 / 0) 34%),
+    linear-gradient(180deg, rgb(20 20 18 / 0.38) 0%, rgb(20 20 18 / 0) 16%);
 }
 .finish[data-cutout] .finish__img {
   inset: 14% 8% 30%;

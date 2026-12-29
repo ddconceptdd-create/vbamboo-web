@@ -22,7 +22,7 @@ export default function ProductGrid({
   return (
     <div className={`product-grid ${className}`} data-view={view}>
       {cards.map((p, i) => (
-        <ProductCard key={p.slug} p={p} locale={locale} delay={(i % 4) * 50} priority={i < priorityCount} />
+        <ProductCard key={p.slug} p={p} locale={locale} slot={i % 3} delay={(i % 4) * 50} priority={i < priorityCount} />
       ))}
     </div>
   );

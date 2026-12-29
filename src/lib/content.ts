@@ -165,6 +165,8 @@ export type Product = {
   cardFocus: string;
   /** Card studio shot already composed on the master studio background (StudioPhoto), 4:5. */
   studioImage: string | null;
+  /** The same shot on other grounds (card-bg-2.webp, card-bg-3.webp); one is picked at random per visit. */
+  cardGrounds: string[];
   /** Picture in the Collections page gallery, cropped 4:5 (GalleryPhoto: file | x | y), else the room photo. */
   galleryCard: { image: string | null; cutout: boolean; focus: string };
   /** Transparent version of a white-background studio shot (CardCutout), for the card's studio background. */
@@ -186,7 +188,9 @@ export type Product = {
   /** Full-screen opening photo (HeroPhoto, else the first room photo), its mobile crop and focal points. */
   opening: { image: string | null; mobile: string | null; focus: string; focusMobile: string };
   editionMaterial: Bi | null;
-  editions: { key: string; name: Bi; note: Bi; image: string; cutout: boolean; bg: string; dark: boolean }[];
+  /** EditionFocus: x y — which part of the room views stays in sight when a panel is narrow. */
+  editionFocus: string;
+  editions: { key: string; name: Bi; note: Bi; image: string; room: string | null; cutout: boolean; bg: string; dark: boolean }[];
   /** Background film that takes over the opening photo (video.mp4 in the folder). */
   film: { src: string; mobile: string | null } | null;
   /** One full turn of the piece (turntable.mp4 in the folder), shown in the product story. */
@@ -318,6 +322,15 @@ function readProduct(folder: string, order: number): Product | null {
 
   const photoFile = field(doc, 'Photo');
   const style = /^photo/i.test(field(doc, 'PhotoStyle')) ? 'photo' : 'cutout';
+  const studioImage = fileUrl(doc, field(doc, 'StudioPhoto'));
+  const cardGrounds: string[] = [];
+  if (studioImage) {
+    const second = optionalFile(doc, 'card-bg-2.webp');
+    const third = optionalFile(doc, 'card-bg-3.webp');
+    // Preserve the original in the second slot when only card-bg-3 exists.
+    if (second || third) cardGrounds.push(second ?? studioImage);
+    if (third) cardGrounds.push(third);
+  }
   const drawingsRaw = fieldAll(doc, 'Drawing').map(cells);
   const swatchesRaw = fieldAll(doc, 'Swatch').map(cells);
   const finishes = fieldAll(doc, 'Finish').map((v) => option(doc, v));
@@ -330,13 +343,17 @@ function readProduct(folder: string, order: number): Product | null {
       if (!key || !image) return null;
       const hex = /^#[0-9a-f]{6}$/i.test(bg) ? bg : '#d9cfc0';
       const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+      const editionKey = key.toLowerCase();
+      // edition-<key>-room.jpg: the edition in a full room view, fills its panel
+      const room = optionalFile(doc, `edition-${editionKey}-room.jpg`) ?? null;
       return {
-        key: key.toLowerCase(),
+        key: editionKey,
         name: bi(vi, en || vi),
         note: bi(nVi, nEn || nVi),
         image,
+        room,
         // a transparent cut-out (…-cut.png / .webp) stands on the panel colour; a photograph fills the panel
-        cutout: /-cut\.(png|webp)$/i.test(file),
+        cutout: !room && /-cut\.(png|webp)$/i.test(file),
         bg: hex,
         dark: 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.45,
       };
@@ -411,7 +428,8 @@ function readProduct(folder: string, order: number): Product | null {
     heroStyle: style,
     cardImage: card,
     cardFocus: focusOf(`${cardX} ${cardY}`),
-    studioImage: fileUrl(doc, field(doc, 'StudioPhoto')),
+    studioImage,
+    cardGrounds,
     cardCutout: fileUrl(doc, field(doc, 'CardCutout')),
     galleryCard: (() => {
       const [file = '', x = '', y = ''] = cells(field(doc, 'GalleryPhoto'));
@@ -448,6 +466,7 @@ function readProduct(folder: string, order: number): Product | null {
       focusMobile: field(doc, 'HeroFocusMobile') ? focusOf(field(doc, 'HeroFocusMobile')) : focusOf(field(doc, 'HeroFocus')),
     },
     editionMaterial: field(doc, 'EditionMaterial') ? biField(doc, 'EditionMaterial') : null,
+    editionFocus: focusOf(field(doc, 'EditionFocus')),
     editions,
     // Background film for the opening: "Video: file.mp4", or simply video.mp4 dropped in the folder
     // (video-mobile.mp4 alongside, optional, is served to phones and tablets).
@@ -717,8 +736,15 @@ function videoOf(doc: Doc, value: string): { kind: 'youtube'; id: string } | { k
 export const getHome = cache(async () => {
   const doc = readDoc('home');
   if (!doc) return null;
+  // group-<category>.webp: every kind of furniture composed at one real-world scale
+  const groupImages: Record<string, string> = {};
+  for (const { slug } of CATEGORIES) {
+    const image = optionalFile(doc, `group-${slug}.webp`);
+    if (image) groupImages[slug] = image;
+  }
   const text = (names: string[]) => both(doc, (b) => sectionText(sectionOf(b, names)));
   return {
+    groupImages,
     heroCollection: field(doc, 'Collection').toLowerCase().replace(/^\d+[-_ .]*/, '') || null,
     heroImage: fileUrl(doc, field(doc, 'Photo')),
     heroImageMobile: fileUrl(doc, field(doc, 'PhotoMobile')),
@@ -873,6 +899,7 @@ export const toCard = (p: Product, locale: Locale, collections: Collection[]) =>
   collectionName: collections.find((c) => c.slug === p.collection)?.name ?? null,
   typeLabel: t(p.typeLabel, locale),
   image: p.studioImage ?? p.heroImage,
+  ...(p.studioImage ? { grounds: p.cardGrounds } : {}),
   imageStyle: p.studioImage ? ('photo' as const) : p.heroStyle,
   cutoutImage: p.studioImage ? null : p.cardCutout,
   hoverImage: p.cardImage && p.cardImage !== p.heroImage ? p.cardImage : null,

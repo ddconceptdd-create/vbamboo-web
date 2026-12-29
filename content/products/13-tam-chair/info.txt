@@ -23,9 +23,9 @@ Photo: hero.jpg
 PhotoStyle: photo
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
 StudioPhoto: card-34.webp
-CardPhoto: room-01.jpg
-GalleryPhoto: room-01.jpg
-Images: room-01.jpg, room-03.jpg, room-02.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp
+CardPhoto: room-01-v2.jpg
+GalleryPhoto: room-01-v2.jpg
+Images: room-01-v2.jpg, room-03.jpg, room-02.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp, detail-01.jpg, detail-02.jpg, detail-03.jpg
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
 Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory

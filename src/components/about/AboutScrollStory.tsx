@@ -55,9 +55,6 @@ type MeasuredText = {
 const STILL_SIZES = '(min-width: 960px) 50vw, 100vw';
 const GALLERY_SIZES = '(min-width: 960px) 16vw, 50vw';
 
-/** Share of the finale's sticky travel used by the motion; the rest holds the full frame. */
-const HOLD = 0.78;
-
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 function writeProgress(
@@ -256,8 +253,6 @@ export default function AboutScrollStory({
   children,
 }: Props) {
   const root = useRef<HTMLDivElement>(null);
-  const finaleRef = useRef<HTMLElement>(null);
-  const finaleStageRef = useRef<HTMLDivElement>(null);
 
   const [active, setActive] = useState(0);
 
@@ -286,16 +281,7 @@ export default function AboutScrollStory({
 
   useEffect(() => {
     const story = root.current;
-    const finaleElement = finaleRef.current;
-    const finaleStage = finaleStageRef.current;
-
-    if (
-      !story ||
-      !finaleElement ||
-      !finaleStage
-    ) {
-      return;
-    }
+    if (!story) return;
 
     const articles = Array.from(
       story.querySelectorAll<HTMLElement>('.st-block'),
@@ -330,16 +316,6 @@ export default function AboutScrollStory({
 
       const viewportHeight = window.innerHeight;
 
-      const finaleRect = finaleElement.getBoundingClientRect();
-
-      const finaleHeight = finaleStage.getBoundingClientRect().height;
-
-      // The two halves meet a little before the stage is released, so the full picture holds for a moment.
-      const finaleProgress = clamp(
-        -finaleRect.top /
-          Math.max(1, (finaleRect.height - finaleHeight) * HOLD),
-      );
-
       const galleryProgress = galleryBlocks.map((article) => {
         const rect = article.getBoundingClientRect();
 
@@ -353,12 +329,6 @@ export default function AboutScrollStory({
           progress,
         };
       });
-
-      writeProgress(
-        finaleElement,
-        '--p',
-        finaleProgress,
-      );
 
       for (const { article, progress } of galleryProgress) {
         writeProgress(article, '--bp', progress);
@@ -466,8 +436,6 @@ export default function AboutScrollStory({
       frame = 0;
 
       if (reducedMotion.matches) {
-        writeProgress(finaleElement, '--p', 1);
-
         for (const article of galleryBlocks) {
           writeProgress(article, '--bp', 1);
         }
@@ -527,8 +495,6 @@ export default function AboutScrollStory({
       }
 
       revealed.clear();
-
-      finaleElement.style.removeProperty('--p');
 
       for (const article of galleryBlocks) {
         article.style.removeProperty('--bp');
@@ -684,60 +650,39 @@ export default function AboutScrollStory({
           </section>
         )}
 
-        {/* C. Two halves become one image */}
+        {/* C. Finale: one whole picture */}
 
         <section
-          ref={finaleRef}
           className="st-finale"
           data-header-over=""
           aria-labelledby={finaleTitleId}
         >
-          <div
-            ref={finaleStageRef}
-            className="st-finale__stage"
-          >
-            <div className="st-finale__half st-finale__half--l">
-              <div className="st-finale__canvas">
-                <StoryImage
-                  src={finale.src}
-                  alt={finale.alt}
-                  sizes="100vw"
-                />
-              </div>
-            </div>
-
-            <div
-              className="st-finale__half st-finale__half--r"
-              aria-hidden="true"
-            >
-              <div className="st-finale__canvas">
-                <StoryImage
-                  src={finale.src}
-                  alt=""
-                  sizes="100vw"
-                />
-              </div>
-            </div>
-
-            <div
-              className="st-finale__shade"
-              aria-hidden="true"
+          <div className="st-finale__media">
+            <StoryImage
+              src={finale.src}
+              alt={finale.alt}
+              sizes="100vw"
             />
+          </div>
 
-            <div className="st-finale__content">
-              <h2
-                id={finaleTitleId}
-                className="st-finale__title"
-              >
-                {finale.title}
-              </h2>
+          <div
+            className="st-finale__shade"
+            aria-hidden="true"
+          />
 
-              {finale.text && (
-                <p className="st-finale__text">
-                  {finale.text}
-                </p>
-              )}
-            </div>
+          <div className="st-finale__content">
+            <h2
+              id={finaleTitleId}
+              className="st-finale__title"
+            >
+              {finale.title}
+            </h2>
+
+            {finale.text && (
+              <p className="st-finale__text">
+                {finale.text}
+              </p>
+            )}
           </div>
         </section>
       </div>

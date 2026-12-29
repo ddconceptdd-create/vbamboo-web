@@ -25,10 +25,10 @@ SizeApproved: no
 Photo: silhouette.webp
 PhotoStyle: cutout
 # Ảnh studio mới (02/12/2026), khung 4:5 trên nền studio chung: thẻ sản phẩm dùng ảnh này.
-StudioPhoto: card-34.webp
+StudioPhoto: card-34-v3.webp
 CardPhoto: room-02-v2.jpg
 GalleryPhoto: room-02-v2.jpg
-Images: hero.jpg, room-01-v2.jpg, room-02-v2.jpg, room-03.jpg, studio-09.webp, studio-10.webp, studio-08.webp, studio-03.webp, detail-01.jpg
+Images: hero.jpg, room-01-v2.jpg, room-02-v2.jpg, room-03.jpg, studio-09.webp, studio-10.webp, studio-08.webp, studio-03.webp, detail-01.jpg, detail-02.jpg, detail-03.jpg
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
 Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
@@ -40,7 +40,7 @@ StatementDraft: Một xương sống kim loại, một chiếc ghế biết gấ
 # Mô hình 3D từ file CH-005.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 # Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
 Model: model-v2.glb
-ModelPoster: card-34.webp
+ModelPoster: card-34-v3.webp
 ---
 [VI]
 Điểm đặc biệt của chiếc ghế này nằm ở cơ chế gấp thông minh. Thanh kim loại ở trung tâm hoạt động như một "xương sống", cho phép mặt ghế chuyển động linh hoạt khi gấp. Phần chân ghế được thiết kế với đường cong mềm, giúp chúng khép lại dễ dàng mà vẫn đảm bảo độ ổn định khi mở ra.

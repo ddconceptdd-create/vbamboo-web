@@ -249,6 +249,14 @@ html:has(.home-snap) .site-header[data-over]:not([data-menu]) {
   }
 }
 
+/* Small tiles: the name sits lower, clear of the piece. */
+@media (max-width: 699px) {
+  .hcat__name {
+    bottom: 12px;
+    font-size: 13px;
+  }
+}
+
 @media (min-width: 700px) {
   .hcat {
     grid-template-columns: repeat(3, minmax(0, 1fr));

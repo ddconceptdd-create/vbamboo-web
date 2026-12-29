@@ -11,6 +11,8 @@ export type CardProduct = {
   typeLabel?: string;
   /** Studio image: a composed 4:5 studio photo, or a cut-out placed on the master studio background. */
   image: string | null;
+  /** The same shot on other grounds: html[data-ground] picks one of them before the first paint. */
+  grounds?: string[];
   imageStyle?: 'cutout' | 'photo';
   /** Transparent copy of a white-background shot: drawn over it, the original then only lends its shadow. */
   cutoutImage?: string | null;
@@ -38,15 +40,23 @@ export default function ProductCard({
   delay = 0,
   sizes = GRID_SIZES,
   priority = false,
+  slot = 0,
 }: {
   p: CardProduct;
   locale: Locale;
   delay?: number;
   sizes?: string;
   priority?: boolean;
+  /** Place in the grid, 0–2: neighbours never share a ground. */
+  slot?: number;
 }) {
   const href = `/${locale}/products/${p.slug}`;
   const cutout = p.imageStyle !== 'photo';
+  // An alternate at index i + 1 is visible when (ground + slot) % 3 === i + 1.
+  const grounds = (p.grounds ?? []).flatMap((src, i) =>
+    src && src !== p.image ? [{ src, showOn: (i + 1 - slot + 3) % 3 }] : [],
+  );
+  const hideOn = grounds.map(({ showOn }) => showOn).join(' ');
   // A white studio background (JPEG) melts into the plaster wall; transparent cut-outs sit on it as they are.
   const whiteBg = cutout && !!p.image && /\.jpe?g$/i.test(p.image);
   const line1 = p.eyebrow ?? p.collectionName ?? categoryLabel(p.category, locale, true);
@@ -55,7 +65,20 @@ export default function ProductCard({
     <article className="product-card" data-reveal style={{ '--d': `${delay}ms` } as React.CSSProperties}>
       <Link href={href} className="product-image" tabIndex={-1} aria-hidden="true" data-lifestyle={p.hoverImage ? '' : undefined}>
         <span className={`studio-image${cutout ? ' studio-image--cutout' : ''}${whiteBg ? ' studio-image--white' : ''}`}>
-          {p.image && <Image src={p.image} alt="" fill sizes={sizes} priority={priority} />}
+          {p.image && (
+            <Image
+              src={p.image}
+              alt=""
+              fill
+              sizes={sizes}
+              priority={priority && !grounds.length}
+              loading={grounds.length ? 'lazy' : undefined}
+              data-hide-on={hideOn || undefined}
+            />
+          )}
+          {grounds.map(({ src, showOn }) => (
+            <Image key={src} src={src} alt="" fill sizes={sizes} loading="lazy" data-show-on={showOn} />
+          ))}
           {whiteBg && p.cutoutImage && <Image src={p.cutoutImage} alt="" fill sizes={sizes} priority={priority} className="studio-image__cut" />}
         </span>
         {p.hoverImage && (

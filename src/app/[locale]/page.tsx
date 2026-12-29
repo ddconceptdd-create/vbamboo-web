@@ -26,8 +26,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     focus: '50% 50%',
     alt: t(c.heroAlt, locale) || c.name,
   }));
-  // One whole-product photo per group: the first studio shot in that group, else the first product's card or hero.
+  // One tile per group: the true-scale picture (content/home/group-<category>.webp), else the first studio shot or card.
   const categories = CATEGORIES.flatMap((c) => {
+    const groupImage = home?.groupImages[c.slug];
+    if (groupImage) return [{ slug: c.slug, name: c[locale], image: groupImage, cutout: false }];
+
     const group = products.filter((product) => product.category === c.slug);
     const first = group[0];
     let image = first?.galleryCard.image || first?.heroImage;

@@ -72,7 +72,7 @@ export default async function LocaleLayout({
         {/* Marks the page as JS-enabled before paint. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
+            __html: "document.documentElement.classList.add('js');document.documentElement.dataset.ground=String(Math.floor(Math.random()*3));",
           }}
         />
       </head>

@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
  * About as one scroll story (AboutScrollStory, styles in src/styles/about-story.css):
  *   opening the living-forest film with the name and slogan, one screen (kept from the earlier page)
  *   split   left half holds a still picture, right half scrolls the chapters on light and dark grounds
- *   finale  two halves of one picture meet in a full-screen frame (the Space chapter)
+ *   finale  one whole picture fills a full-screen frame (the Space chapter)
  *   closing core values and the way to the collections over a blurred bamboo film
  * Words and pictures come from content/about/info.txt; the numbers below pick which listed picture goes where.
  */

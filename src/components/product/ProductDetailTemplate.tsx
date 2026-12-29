@@ -369,8 +369,9 @@ export default async function ProductDetailTemplate({ p, locale }: { p: Product;
       )}
       {hasEditions && (
         <ProductFinishSelector
-          editions={p.editions.map((e) => ({ key: e.key, name: t(e.name, locale), note: t(e.note, locale), image: e.image, cutout: e.cutout, bg: e.bg, dark: e.dark }))}
+          editions={p.editions.map((e) => ({ key: e.key, name: t(e.name, locale), note: t(e.note, locale), image: e.image, room: e.room, cutout: e.cutout, bg: e.bg, dark: e.dark }))}
           material={p.editionMaterial ? t(p.editionMaterial, locale) : ''}
+          focus={p.editionFocus}
           syncKeys={fabrics.map((f) => f.key)}
           quoteHref={`/${locale}/quote?product=${p.slug}${defaults.finish ? `&finish=${defaults.finish}` : ''}`}
           labels={{

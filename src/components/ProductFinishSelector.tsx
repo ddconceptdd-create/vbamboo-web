@@ -9,6 +9,8 @@ export type Edition = {
   name: string;
   note: string;
   image: string;
+  /** Full room view of this edition; fills the panel. */
+  room: string | null;
   cutout: boolean;
   bg: string;
   dark: boolean;
@@ -17,6 +19,8 @@ export type Edition = {
 type Props = {
   editions: Edition[];
   material: string;
+  /** object-position of the room views in a narrow panel. */
+  focus: string;
   /** Upholstery keys the quote form knows: choosing one here keeps it in the page address. */
   syncKeys: string[];
   /** Quote form address for this product; the chosen edition is added as its fabric. */
@@ -31,7 +35,7 @@ type Props = {
  * new click carries on from wherever the motion is). Phone: one 4:5 panel that
  * cross-fades, with swatches below and a sideways swipe.
  */
-export default function ProductFinishSelector({ editions, material, syncKeys, quoteHref, labels }: Props) {
+export default function ProductFinishSelector({ editions, material, focus, syncKeys, quoteHref, labels }: Props) {
   const sel = useSelection({ finish: null, fabric: null });
   const fromPicker = editions.find((e) => e.key === sel.fabric && syncKeys.includes(e.key))?.key;
   const [own, setOwn] = useState(editions[0]?.key);
@@ -57,7 +61,7 @@ export default function ProductFinishSelector({ editions, material, syncKeys, qu
 
       <div
         className="finishes__stage"
-        style={{ '--n': editions.length } as React.CSSProperties}
+        style={{ '--n': editions.length, '--focus': focus } as React.CSSProperties}
         onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           if (touch.current === null) return;
@@ -74,7 +78,8 @@ export default function ProductFinishSelector({ editions, material, syncKeys, qu
               className="finish"
               data-active={on || undefined}
               data-dark={e.dark || undefined}
-              data-cutout={e.cutout || undefined}
+              data-room={e.room ? '' : undefined}
+              data-cutout={(!e.room && e.cutout) || undefined}
               style={{ '--bg': e.bg } as React.CSSProperties}
               onClick={() => choose(e.key)}
             >
@@ -82,7 +87,7 @@ export default function ProductFinishSelector({ editions, material, syncKeys, qu
                 <span className="finish__ghost">{e.name}</span>
                 <div className="finish__img">
                   {/* eslint-disable-next-line @next/next/no-img-element -- every edition is loaded with the section, so a switch never waits */}
-                  <img src={e.image} alt="" loading="lazy" decoding="async" />
+                  <img src={e.room ?? e.image} alt="" loading="lazy" decoding="async" />
                 </div>
               </div>
               <span className="finish__tag" aria-hidden="true">{labels.edition}</span>

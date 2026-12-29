@@ -21,12 +21,12 @@ SeatHeight:
 SizeApproved: yes
 Photo: silhouette.jpg
 PhotoStyle: cutout
-StudioPhoto: card-34.webp
+StudioPhoto: card-34-v3.webp
 # Bản tách nền tự động (tạm) để đặt lên nền studio chung ở lưới sản phẩm.
 CardCutout: silhouette-cut.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: room-01.jpg
-Images: hero-v2.jpg, room-01.jpg, room-05.jpg, room-06.jpg, room-09.jpg, room-08.jpg, room-02.jpg, studio-03.webp, studio-01.webp, studio-02.webp, detail-01.webp
+Images: hero-v2.jpg, room-01.jpg, room-05.jpg, room-06.jpg, room-09.jpg, room-08.jpg, room-02.jpg, studio-03.webp, studio-01.webp, studio-02.webp, detail-01.webp, detail-02.jpg, detail-03.jpg
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
 Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
@@ -38,7 +38,7 @@ StatementDraft: Ánh sáng giữ trong một ống tre. | Light held in a bamboo
 # Mô hình 3D từ file LI-001.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 # Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
 Model: model-v2.glb
-ModelPoster: card-34.webp
+ModelPoster: card-34-v3.webp
 ---
 [VI]
 A-LINE kết hợp đầu đèn bằng tre với khung kim loại đen thanh mảnh trong một hình dáng gọn, rõ nét. Đường cong ở đỉnh khung làm mềm các nét thẳng, đồng thời tạo dấu hiệu nhận diện riêng. Bề mặt vân tre và sắc đen mờ mang đến chiều sâu cho thiết kế, tạo điểm nhấn thanh lịch trên bàn phụ, bàn đầu giường hay góc làm việc.

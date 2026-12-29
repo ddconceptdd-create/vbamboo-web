@@ -41,9 +41,7 @@
 .st-gallery__item,
 .st-gallery__frame,
 .st-finale,
-.st-finale__stage,
-.st-finale__half,
-.st-finale__canvas,
+.st-finale__media,
 .st-finale__content,
 .st-after {
   box-sizing: border-box;
@@ -491,33 +489,11 @@
 }
 
 /* ==========================================================
-   C. FINALE — TWO HALVES BECOME ONE FRAME
+   C. FINALE — ONE WHOLE PICTURE
    ========================================================== */
 
 .st-finale {
-  --p: 0;
-
-  --st-finale-scale: calc(0.86 + 0.14 * var(--p));
-
-  --st-finale-offset: calc(18svh * (1 - var(--p)));
-
-  --st-finale-opacity: clamp(
-    0,
-    calc((var(--p) - 0.8) * 5),
-    1
-  );
-
   position: relative;
-  width: 100%;
-  height: 220vh;
-  margin: 0;
-  padding: 0;
-  background: var(--st-light);
-}
-
-.st-finale__stage {
-  position: sticky;
-  top: 0;
   width: 100%;
   height: 100svh;
   margin: 0;
@@ -527,62 +503,14 @@
   background: var(--st-light);
 }
 
-/* ----------------------------------------------------------
-   C1. Image halves
-   ---------------------------------------------------------- */
-
-.st-finale__half {
+.st-finale__media {
   position: absolute;
   z-index: 1;
-  top: 0;
-  width: 50%;
-  height: 100%;
-  overflow: hidden;
+  inset: 0;
   background: var(--st-placeholder-color);
-  transform-origin: center;
-  will-change: transform;
 }
 
-.st-finale__half--l {
-  left: 0;
-
-  transform:
-    translateY(calc(-1 * var(--st-finale-offset)))
-    scale(var(--st-finale-scale));
-}
-
-.st-finale__half--r {
-  left: 50%;
-
-  transform:
-    translateY(var(--st-finale-offset))
-    scale(var(--st-finale-scale));
-}
-
-/*
- * Each canvas occupies twice the width of its half.
- * Both copies therefore share the same full-screen crop.
- */
-
-.st-finale__canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 200%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-}
-
-.st-finale__half--l .st-finale__canvas {
-  transform: translateX(0);
-}
-
-.st-finale__half--r .st-finale__canvas {
-  transform: translateX(-50%);
-}
-
-.st-finale__canvas .st-image {
+.st-finale__media .st-image {
   object-fit: cover;
   object-position: 50% 50%;
 }
@@ -601,7 +529,6 @@
     rgb(12 12 10 / 0.22) 28%,
     rgb(12 12 10 / 0) 68%
   );
-  opacity: var(--st-finale-opacity);
   pointer-events: none;
 }
 
@@ -619,7 +546,6 @@
   margin: 0;
   padding: 0;
   color: var(--st-white);
-  opacity: var(--st-finale-opacity);
 }
 
 .st-finale__title {
@@ -869,38 +795,6 @@
   .st-gallery__media {
     transform: none;
     will-change: auto;
-  }
-
-  /* Finale */
-
-  .st-finale {
-    height: 100svh;
-  }
-
-  .st-finale__stage {
-    position: relative;
-    top: auto;
-    height: 100svh;
-  }
-
-  .st-finale__half,
-  .st-finale__half--l,
-  .st-finale__half--r {
-    transform: none;
-    will-change: auto;
-  }
-
-  .st-finale__half--l .st-finale__canvas {
-    transform: translateX(0);
-  }
-
-  .st-finale__half--r .st-finale__canvas {
-    transform: translateX(-50%);
-  }
-
-  .st-finale__shade,
-  .st-finale__content {
-    opacity: 1;
   }
 }
 
