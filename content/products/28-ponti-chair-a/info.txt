@@ -25,8 +25,8 @@ SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 CardPhoto: room-01.jpg | 40 | 50
-# Ảnh thẻ dựng bằng AI (ChatGPT) theo ảnh thật, DD duyệt 13/12/2026.
-StudioPhoto: card-34.webp
+# 30/12/2026: DD xác nhận studio-01 là đúng Ponti Chair (A). Ảnh thẻ cũ (AI dựng 13/12) sai mẫu, đã gỡ.
+StudioPhoto: card-34-v2.webp
 GalleryPhoto: room-01.jpg
 Images: all
 PriceVND: 
@@ -36,7 +36,7 @@ PriceApproved: no
 StatementDraft: Một mặt tre, hai nét kim loại giao nhau. | A bamboo seat on two crossing lines of metal.
 # Mô hình 3D: dựng mới theo catalogue CH-006, tỷ lệ theo ảnh DD gửi 28/12/2026 (28/12/2026).
 Model: model.glb
-ModelPoster: card-34.webp
+ModelPoster: card-34-v2.webp
 # Ba hình chiếu vẽ từ mô hình 3D (29/12/2026); chỉ ghi số khi kích thước đã duyệt và khớp mô hình.
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
