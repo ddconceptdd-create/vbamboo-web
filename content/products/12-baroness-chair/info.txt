@@ -44,6 +44,10 @@ StatementDraft: Một vòng cung nối liền tựa lưng và tay vịn. | One a
 # Mô hình 3D: CH-018.glb của DD (28/12/2026).
 Model: model.glb
 ModelPoster: card-34.webp
+# Ba hình chiếu vẽ từ mô hình 3D (29/12/2026); chỉ ghi số khi kích thước đã duyệt và khớp mô hình.
+Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
 ---
 [VI]
 ## Đặc điểm thiết kế

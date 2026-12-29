@@ -37,6 +37,10 @@ StatementDraft: Một mặt tre, hai nét kim loại giao nhau. | A bamboo seat 
 # Mô hình 3D: dựng mới theo catalogue CH-006, tỷ lệ theo ảnh DD gửi 28/12/2026 (28/12/2026).
 Model: model.glb
 ModelPoster: card-34.webp
+# Ba hình chiếu vẽ từ mô hình 3D (29/12/2026); chỉ ghi số khi kích thước đã duyệt và khớp mô hình.
+Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
 ---
 [VI]
 

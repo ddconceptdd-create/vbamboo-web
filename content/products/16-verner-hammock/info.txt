@@ -26,7 +26,6 @@ StudioPhoto: card-34-v2.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: room-01.jpg
 Images: hero.jpg, room-01.jpg, room-03.jpg, room-04.jpg, room-05.jpg, room-02.jpg, studio-01.webp, studio-02.webp, studio-03.webp, studio-04.webp, detail-01-v2.jpg, detail-02.jpg, detail-03.jpg
-Drawing: drawing-01.webp | Các hình chiếu | Elevations and plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
@@ -35,6 +34,10 @@ StatementDraft: Dáng tre thanh thoát, nhịp nghỉ nhẹ nhàng. | Graceful b
 # Mô hình 3D: dựng mới theo hình chiếu catalogue CH-008 (28/12/2026).
 Model: model.glb
 ModelPoster: card-34-v2.webp
+# Ba hình chiếu vẽ từ mô hình 3D (29/12/2026); chỉ ghi số khi kích thước đã duyệt và khớp mô hình.
+Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
 ---
 [VI]
 Dáng tre thanh thoát, nhịp nghỉ nhẹ nhàng. VERNER HAMMOCK kết hợp khung tre vươn cao với mặt võng kem ngà rủ mềm. Những thanh tre giao chéo định hình phần đế, trong khi nút buộc ở đỉnh tạo điểm nhấn cho thiết kế. Sắc tre ấm và bề mặt sợi sáng màu gợi một góc nghỉ yên tĩnh, gần gũi với ánh sáng và thiên nhiên.

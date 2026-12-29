@@ -33,6 +33,13 @@ PriceUSD:
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Mặt tre ấm trên đôi chân kim loại giao chéo. | A warm bamboo top on crossed metal legs.
+# Ba hình chiếu vẽ từ mô hình 3D (29/12/2026); chỉ ghi số khi kích thước đã duyệt và khớp mô hình.
+Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
+# Mô hình 3D: dựng theo ảnh studio-04, khổ 550 x 700 x 500 (DD chưa xác nhận kích thước) (29/12/2026).
+Model: model.glb
+ModelPoster: card-34.webp
 ---
 [VI]
 
