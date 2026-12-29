@@ -25,9 +25,9 @@ StudioPhoto: card-34.webp
 CardPhoto: room-01.jpg
 GalleryPhoto: room-01.jpg
 Images: hero.jpg, room-01.jpg, room-02.jpg, studio-05.webp, studio-06.webp, studio-07.webp, studio-04.webp, studio-02.webp, detail-01.webp, detail-02.webp, detail-03.webp, detail-04.webp
-Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
-Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
-Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
+Drawing: drawing-front-v2.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side-v2.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan-v2.webp | Mặt bằng | Top plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
@@ -35,7 +35,8 @@ PriceApproved: no
 StatementDraft: Một tấm vải liền mạch, từ lưng tựa đến mặt ngồi. | One seamless sling, from back to seat.
 # Mô hình 3D từ file CH-009.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 # Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
-Model: model-v2.glb
+# 29/12/2026: chỉnh màu và chi tiết theo ảnh sản phẩm.
+Model: model-v3.glb
 ModelPoster: card-34.webp
 ---
 [VI]

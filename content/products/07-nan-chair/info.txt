@@ -25,9 +25,9 @@ StudioPhoto: card-34-v3.webp
 CardPhoto: room-01.jpg | 48 | 50
 GalleryPhoto: room-01.jpg | 55 | 60
 Images: hero.jpg, room-01.jpg, studio-06.webp, studio-05.webp, studio-08.webp, studio-07.webp, studio-10.webp, studio-09.webp, detail-06.jpg, detail-07.jpg, detail-08.jpg
-Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
-Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
-Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
+Drawing: drawing-front-v2.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side-v2.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan-v2.webp | Mặt bằng | Top plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
@@ -35,7 +35,8 @@ PriceApproved: no
 StatementDraft: Từng nan một, nên một chiếc ghế thoáng. | Strip by strip, an open chair.
 # Mô hình 3D từ file CH-002.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 # Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
-Model: model-v3.glb
+# 29/12/2026: dựng lại theo ảnh studio-05/06.
+Model: model-v4.glb
 ModelPoster: card-34-v3.webp
 ---
 [VI]

@@ -35,7 +35,8 @@ PriceApproved: no
 StatementDraft: Vải màu cát, võng theo dáng nghỉ. | Sand-coloured fabric, dipping to the shape of rest.
 # Mô hình 3D từ file CH-010.glb của DD (13/12/2026), nén Draco + ảnh WebP 2048.
 # Vật liệu 3D chỉnh lại 28/12/2026: tre, da, vải mờ đúng chất; phục hồi màu bị mất khi xuất từ Blender.
-Model: model-v2.glb
+# 29/12/2026: chỉnh màu và chi tiết theo ảnh sản phẩm.
+Model: model-v3.glb
 ModelPoster: card-34-v2.webp
 ---
 [VI]
