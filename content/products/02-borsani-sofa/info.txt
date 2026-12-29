@@ -40,11 +40,11 @@ Edition: olive | Xanh ô liu | Olive green | edition-olive.webp | #735c3d
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Mềm ở lớp đệm, rõ ở đường khung. | Soft in the cushion, clear in the frame.
 # Ba hình chiếu vẽ từ mô hình 3D (29/12/2026); chỉ ghi số khi kích thước đã duyệt và khớp mô hình.
-Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
-Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
-Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
+Drawing: drawing-front-v2.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side-v2.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan-v2.webp | Mặt bằng | Top plan | ivory
 # Mô hình 3D: dựng mới theo ảnh studio trên web, khổ 800 x 1000 x 820 (DD chưa xác nhận kích thước) (29/12/2026).
-Model: model.glb
+Model: model-v2.glb
 ModelPoster: card-34.webp
 ---
 [VI]

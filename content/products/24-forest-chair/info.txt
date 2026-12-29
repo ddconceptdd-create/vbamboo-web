@@ -31,11 +31,11 @@ PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Một tấm da căng trên chân tre. | A single sheet of leather on bamboo legs.
 # Ba hình chiếu vẽ từ mô hình 3D (29/12/2026); chỉ ghi số khi kích thước đã duyệt và khớp mô hình.
-Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
-Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
-Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
-# Mô hình 3D: CH-027.glb của DD, phục hồi màu da và thép, khổ 770 x 870 x 910 (29/12/2026).
-Model: model.glb
+Drawing: drawing-front-v2.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side-v2.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan-v2.webp | Mặt bằng | Top plan | ivory
+# Mô hình 3D: tấm da và gối từ CH-027.glb của DD; khung tre, đế thép, túi da bốn góc dựng lại theo ảnh; khổ 770 x 870 x 910 (29/12/2026).
+Model: model-v2.glb
 ModelPoster: card-34.webp
 ---
 [VI]
