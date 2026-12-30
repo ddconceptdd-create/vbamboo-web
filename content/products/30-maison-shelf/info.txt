@@ -10,8 +10,6 @@
 # Drawing: file | Tên hình chiếu | View name | green/ivory (nền xanh cho nét trắng, nền ngà cho nét đen).
 # Swatch: file | Tên vật liệu | Material name
 # Nguồn: Canva 261126-VBAMBOO-CATOLOGUE 2026 (DAHcAcQh9Fo), trang 25, 45-48.
-# CẦN XÁC NHẬN: trang tổng quan ghi 1200 x 450 x 1700, nhưng các trang 45-47 đang mang tiêu đề, mô tả, bản vẽ và kích thước của EXPLORER CHAIR,
-# và ảnh cho thấy kệ rộng gần bằng hoặc hơn chiều cao -> đang ẩn kích thước. Catalogue chưa có mô tả riêng.
 
 Name: Maison Shelf
 Collection: slender-lines
@@ -19,18 +17,19 @@ Category: shelving
 Type: Kệ | Shelf
 Featured: no
 Draft: no
-Size: 1200 x 450 x 1700
+# Kích thước theo bản vẽ gốc Ban ve KHUNG TU KE (13/12/2023): 1792 x 390 x 1820. Số cũ 1200 x 450 x 1700 không khớp bản vẽ.
+Size: 1792 x 390 x 1820
 SeatHeight: 
-SizeApproved: no
+SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 CardPhoto: room-01.jpg
 StudioPhoto: card-34.webp
 GalleryPhoto: room-01.jpg
 Images: all
-Drawing: drawing-front-v2.webp | Mặt đứng chính | Front elevation | ivory
-Drawing: drawing-side-v2.webp | Mặt đứng bên | Side elevation | ivory
-Drawing: drawing-plan-v2.webp | Mặt bằng | Top plan | ivory
+Drawing: drawing-front-v3.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side-v3.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan-v3.webp | Mặt bằng | Top plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
@@ -41,8 +40,28 @@ StatementDraft: Những thân tre thẳng đứng, nâng từng tầng kệ. | U
 # 29/12/2026: dựng lại theo ảnh studio-01..03.
 Model: model-v3.glb
 ModelPoster: card-34.webp
+# Mô tả soạn theo ảnh sản phẩm (30/12/2026), chờ DD duyệt.
 ---
 [VI]
+Những thân tre thẳng đứng, giữ nguyên mắt tre, nâng các tầng kệ dài của MAISON. Cột tre đặt so le ở mặt trước và mặt sau, nên chiếc kệ đứng vững mà vẫn thoáng, nhìn được từ cả hai phía. Mỗi tầng kệ có viền kim loại tông đồng bo góc, cùng tông với chi tiết ở đầu cột và chân.
 
+## Đặc điểm thiết kế
+- Cột tre đặt so le hai mặt.
+- Các tầng kệ dài, thoáng cả hai phía.
+- Viền kệ kim loại bo góc.
+
+## Chất liệu
+- Cột tre tầm vông
+- Viền và chi tiết kim loại tông đồng
 
 [EN]
+Upright bamboo poles, their nodes left intact, carry MAISON's long shelves. The poles are staggered between front and back, so the shelf stands firm yet stays open and can be seen from both sides. Each level is framed by a rounded, bronze-toned metal edge that matches the pole caps and feet.
+
+## Design features
+- Bamboo poles staggered between front and back.
+- Long shelves, open on both sides.
+- Rounded metal shelf edges.
+
+## Materials
+- Tam vong bamboo poles
+- Bronze-toned metal edges and fittings

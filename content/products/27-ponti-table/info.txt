@@ -41,9 +41,30 @@ Drawing: drawing-plan-v2.webp | Mặt bằng | Top plan | ivory
 # Mô hình 3D: dựng theo ảnh riêng của bàn (studio-01, 02, 03; sửa 30/12/2026), khổ 550 x 700 x 500 (DD chưa xác nhận kích thước) (29/12/2026).
 Model: model-v2.glb
 ModelPoster: card-34.webp
+# Mô tả soạn theo ảnh sản phẩm (30/12/2026), chờ DD duyệt.
 ---
 [VI]
+PONTI TABLE là chiếc bàn thấp với mặt tre bo góc mềm và một khuyết nhỏ ở cạnh. Những chân kim loại uốn cong giao nhau bên dưới, tựa xuống một thanh tre tròn nằm ngang sát sàn. Gọn và nhẹ mắt, bàn hợp đặt cạnh ghế thư giãn hoặc dùng làm bàn trà nhỏ.
 
+## Đặc điểm thiết kế
+- Mặt bàn bo góc mềm, có khuyết nhỏ ở cạnh.
+- Chân kim loại uốn cong, giao chéo.
+- Thanh tre tròn làm điểm tựa trên sàn.
+
+## Chất liệu
+- Mặt bàn tre
+- Chân kim loại
+- Thanh tre tròn
 
 [EN]
+PONTI TABLE is a low table with a soft-cornered bamboo top and a small notch at one edge. Curved metal legs cross beneath it and rest on a round bamboo bar set close to the floor. Compact and light to the eye, it sits well beside a lounge chair or as a small tea table.
 
+## Design features
+- Soft-cornered top with a small notch at one edge.
+- Curved, crossing metal legs.
+- Round bamboo bar resting on the floor.
+
+## Materials
+- Bamboo top
+- Metal legs
+- Round bamboo bar

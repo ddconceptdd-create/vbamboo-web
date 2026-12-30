@@ -38,8 +38,28 @@ StatementDraft: Một cánh sen, đủ rộng để tựa lưng. | A lotus petal
 # 29/12/2026: chỉnh màu và chi tiết theo ảnh sản phẩm.
 Model: model-v3.glb
 ModelPoster: card-34-v2.webp
+# Mô tả soạn theo ảnh sản phẩm (30/12/2026), chờ DD duyệt.
 ---
 [VI]
+LOTUS mang dáng một cánh sen. Từ đỉnh nhọn của lưng tựa, lớp đan thoáng uốn xuống mặt ngồi, vòng lại rồi chạm sàn trong một đường cong liền. Những đoạn viền màu cam đất ở đỉnh tựa và hai bên mặt ngồi nhấn vào chỗ hình khối đổi hướng.
 
+## Đặc điểm thiết kế
+- Lưng tựa cao, đỉnh nhọn như cánh sen.
+- Tựa, mặt ngồi và chân đế là một đường cong liền.
+- Bề mặt đan thoáng, mép quấn sợi.
+
+## Chất liệu
+- Bề mặt đan sợi tự nhiên
+- Viền màu cam đất
 
 [EN]
+LOTUS takes the shape of a petal. From the pointed top of its back, an open weave curves down into the seat, turns and meets the floor in one continuous line. Terracotta-orange edging at the top and along both sides of the seat marks where the form changes direction.
+
+## Design features
+- High back with a pointed, petal-like top.
+- Back, seat and base in one continuous curve.
+- Open woven surface with wrapped edges.
+
+## Materials
+- Woven natural fibre surface
+- Terracotta-orange edging

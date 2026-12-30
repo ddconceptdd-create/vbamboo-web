@@ -38,8 +38,30 @@ StatementDraft: Da và tre, siết lại ở từng mối nối. | Leather and b
 # 29/12/2026: chỉnh màu và chi tiết theo ảnh sản phẩm.
 Model: model-v3.glb
 ModelPoster: card-34-v2.webp
+# Mô tả soạn theo ảnh sản phẩm (30/12/2026), chờ DD duyệt.
 ---
 [VI]
+EXPLORER là chiếc ghế thấp với khung tre nâu ấm, đỡ hai tấm da sẫm màu làm lưng tựa và mặt ngồi. Ở các mối nối, dây buộc quấn chặt quanh thân tre, để lộ rõ cách khung ghế được giữ lại với nhau. Lưng tựa ngả nhẹ và mặt ngồi sâu hợp với góc đọc sách hay một khoảng nghỉ yên tĩnh.
 
+## Đặc điểm thiết kế
+- Dáng ngồi thấp, lưng tựa ngả nhẹ.
+- Lưng tựa và mặt ngồi là hai tấm da căng trên khung tre.
+- Mối nối quấn dây để lộ.
+
+## Chất liệu
+- Khung tre nâu ấm
+- Da sẫm màu
+- Dây buộc tối màu
 
 [EN]
+EXPLORER is a low chair with a warm brown bamboo frame carrying two panels of dark leather as back and seat. At the joints, cord is bound tightly around the bamboo, showing plainly how the frame is held together. A gently reclined back and a deep seat suit a reading corner or a quiet place to rest.
+
+## Design features
+- Low seat with a gently reclined back.
+- Back and seat of leather stretched over the bamboo frame.
+- Exposed, cord-bound joints.
+
+## Materials
+- Warm brown bamboo frame
+- Dark leather
+- Dark binding cord

@@ -37,8 +37,30 @@ Drawing: drawing-plan-v2.webp | Mặt bằng | Top plan | ivory
 # Mô hình 3D: tấm da và gối từ CH-027.glb của DD; khung tre, đế thép, túi da bốn góc dựng lại theo ảnh; khổ 770 x 870 x 910 (29/12/2026).
 Model: model-v2.glb
 ModelPoster: card-34.webp
+# Mô tả soạn theo ảnh sản phẩm (30/12/2026), chờ DD duyệt.
 ---
 [VI]
+Một tấm da màu cognac chạy liền từ đỉnh tựa xuống mặt ngồi của FOREST. Bốn góc da được may thành túi, ôm lấy đầu những thanh tre và căng tấm da lên khung. Các thanh tre giao nhau ở một điểm nối kim loại phía dưới rồi xòe ra thành chân ghế, còn chiếc gối da hình trụ nằm ở đỉnh tựa.
 
+## Đặc điểm thiết kế
+- Lưng tựa và mặt ngồi liền một tấm da.
+- Bốn góc da may thành túi, ôm đầu thanh tre.
+- Chân tre xòe từ một điểm nối kim loại.
+
+## Chất liệu
+- Da màu cognac
+- Thanh tre màu tự nhiên
+- Điểm nối và chi tiết kim loại
 
 [EN]
+A single sheet of cognac leather runs from the top of FOREST's back down to the seat. Its four corners are sewn into pockets that hold the ends of the bamboo poles and stretch the leather over the frame. The poles meet at a metal joint below, then splay out as legs, while a cylindrical leather cushion rests at the top of the back.
+
+## Design features
+- Back and seat in a single sheet of leather.
+- Four sewn corner pockets holding the bamboo poles.
+- Bamboo legs splaying from one metal joint.
+
+## Materials
+- Cognac leather
+- Natural bamboo poles
+- Metal joint and fittings

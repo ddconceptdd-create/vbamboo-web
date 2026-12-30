@@ -16,18 +16,19 @@ Category: lounge-chairs
 Type: Ghế thư giãn ngoài trời | Outdoor lounge chair
 Featured: no
 Draft: no
-Size: 694 x 690 x 990
+# Kích thước theo bản vẽ gốc VB004 GHE NGHI CHU X, NT-01 (26/12/2023): rộng 694, sâu cả lưng tựa 829 (khung chân 690), cao 990.
+Size: 694 x 829 x 990
 SeatHeight: 
-SizeApproved: no
+SizeApproved: yes
 Photo: silhouette.webp
 PhotoStyle: cutout
 StudioPhoto: card-34-v2.webp
 CardPhoto: room-02.jpg
 GalleryPhoto: room-01.jpg
 Images: hero-v2.jpg, room-01.jpg, room-02.jpg, room-03.jpg, studio-02.webp, studio-04.webp, studio-03.webp, studio-05.webp, detail-01.webp, detail-02.webp, detail-03.webp, detail-04.webp
-Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
-Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
-Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
+Drawing: drawing-front-v2.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side-v2.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan-v2.webp | Mặt bằng | Top plan | ivory
 PriceVND: 
 PriceUSD: 
 PriceApproved: no

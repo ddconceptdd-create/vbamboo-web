@@ -49,8 +49,11 @@ ModelPoster: card-34.webp
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
 Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
+# Mô tả soạn theo ảnh sản phẩm (30/12/2026), chờ DD duyệt.
 ---
 [VI]
+Lưng tựa của BARONESS uốn thành một vòng cung, nối liền hai tay vịn trong một nét. Hai vòm tre đỡ lấy tay vịn ở hai bên, mặt ngồi bọc da có đường nét gọn gàng. Bốn chân tre thanh mảnh giữ nguyên nhịp mắt tre, với chi tiết kim loại nhấn ở các điểm nối và chân ghế.
+
 ## Đặc điểm thiết kế
 - Lưng tựa vòng cung nối liền hai tay vịn.
 - Mặt ngồi bọc da, đường nét gọn gàng.
@@ -63,6 +66,8 @@ Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
 - Chi tiết kim loại
 
 [EN]
+BARONESS's backrest curves into an arc that joins both armrests in a single line. Bamboo arches carry the armrests on either side, and the leather seat is cleanly drawn. Four slender bamboo legs keep the rhythm of their natural nodes, with metal accents at the joints and feet.
+
 ## Design features
 - Arched backrest joining both armrests.
 - Leather seat with clean lines.

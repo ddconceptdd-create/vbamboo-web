@@ -38,8 +38,11 @@ StatementDraft: Từng nan một, nên một chiếc ghế thoáng. | Strip by s
 # 29/12/2026: dựng lại theo ảnh studio-05/06.
 Model: model-v4.glb
 ModelPoster: card-34-v3.webp
+# Mô tả soạn theo ảnh sản phẩm (30/12/2026), chờ DD duyệt.
 ---
 [VI]
+Lưng tựa và mặt ngồi của NAN được tạo từ những thanh nan xếp song song, chuyển cong liền một mạch. Các hàng dây buộc chạy ngang giữ nhịp cho bề mặt và viền lại mép ghế. Khung chân kim loại thanh mảnh bên dưới giữ cho chiếc ghế ăn này nhẹ và thoáng.
+
 ## Đặc điểm thiết kế
 - Ghế ăn bốn chân, không tay vịn.
 - Tựa lưng và mặt ngồi chuyển cong.
@@ -52,6 +55,8 @@ ModelPoster: card-34-v3.webp
 - Lớp hoàn thiện: TRE MÂY VIỆT NAM
 
 [EN]
+NAN's back and seat are formed of parallel strips that curve in one continuous line. Rows of lashing cross the surface, giving it rhythm and binding the edges. The slender metal leg frame below keeps this dining chair light and open.
+
 ## Design features
 - Four-legged dining chair without armrests.
 - Backrest curves into the seat.

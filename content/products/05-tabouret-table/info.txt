@@ -39,8 +39,28 @@ StatementDraft: Phẳng lặng bên trên, chuyển động bên dưới. | Stil
 # 29/12/2026: chỉnh màu và chi tiết theo ảnh sản phẩm.
 Model: model-v3.glb
 ModelPoster: card-34.webp
+# Mô tả soạn theo ảnh sản phẩm (30/12/2026), chờ DD duyệt.
 ---
 [VI]
+Mặt bàn TABOURET phẳng và gọn. Bên dưới, những nan tre uốn lượn nối thành một dải sóng chạy dọc thân bàn, để lộ rõ ở hai đầu. Bốn cụm chân kim loại mảnh nâng tất cả lên, giữ cho chiếc bàn dài một dáng vẻ nhẹ. Bàn tiếp nối ngôn ngữ nan cong của Tabouret Chair trong cùng bộ sưu tập Slender Lines.
 
+## Đặc điểm thiết kế
+- Mặt bàn phẳng, cạnh mỏng.
+- Hệ nan uốn lượn dưới mặt bàn.
+- Chân kim loại mảnh, để thoáng phần gầm.
+
+## Chất liệu
+- Hệ nan tre uốn
+- Chân kim loại sẫm màu
 
 [EN]
+The TABOURET tabletop is flat and clean. Beneath it, curving bamboo strips join into a wave that runs the length of the table and shows openly at both ends. Four sets of slender metal legs lift the whole piece, keeping a long table light. It carries on the curved strips of the Tabouret Chair, from the same Slender Lines collection.
+
+## Design features
+- Flat top with a thin edge.
+- Curving strips beneath the tabletop.
+- Slender metal legs that keep the base open.
+
+## Materials
+- Curved bamboo strips
+- Dark metal legs

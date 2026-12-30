@@ -41,9 +41,30 @@ ModelPoster: card-34-v2.webp
 Drawing: drawing-front.webp | Mặt đứng chính | Front elevation | ivory
 Drawing: drawing-side.webp | Mặt đứng bên | Side elevation | ivory
 Drawing: drawing-plan.webp | Mặt bằng | Top plan | ivory
+# Mô tả soạn theo ảnh sản phẩm (30/12/2026), chờ DD duyệt.
 ---
 [VI]
+PONTI CHAIR (A) là chiếc ghế thấp, không lưng tựa. Mặt ngồi tre bo góc mềm có một khuyết nhỏ ở cạnh, đặt trên những chân kim loại uốn cong giao nhau. Một thanh tre tròn nằm ngang sát sàn nối tiếp chất liệu của mặt ngồi và khép lại dáng ghế.
 
+## Đặc điểm thiết kế
+- Ghế thấp, không lưng tựa.
+- Mặt ngồi bo góc mềm, có khuyết nhỏ ở cạnh.
+- Chân kim loại uốn cong, giao chéo.
+
+## Chất liệu
+- Mặt ngồi tre
+- Chân kim loại
+- Thanh tre tròn
 
 [EN]
+PONTI CHAIR (A) is a low seat without a back. Its soft-cornered bamboo top has a small notch at one edge and rests on curved, crossing metal legs. A round bamboo bar close to the floor repeats the material of the seat and completes the form.
 
+## Design features
+- Low seat without a back.
+- Soft-cornered seat with a small notch at one edge.
+- Curved, crossing metal legs.
+
+## Materials
+- Bamboo seat
+- Metal legs
+- Round bamboo bar
