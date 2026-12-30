@@ -22,7 +22,8 @@ Draft: no
 Size: 400 x 330 x 350
 SeatHeight: 
 SizeApproved: yes
-Photo: silhouette.webp
+# 30/12/2026: ảnh tách nền mới, tách từ studio-01 (đúng mẫu); bản cũ theo catalogue sai mẫu ghế, đã gỡ.
+Photo: silhouette-v2.webp
 PhotoStyle: cutout
 CardPhoto: room-01.jpg | 40 | 50
 # 30/12/2026: DD xác nhận studio-01 là đúng Ponti Chair (A). Ảnh thẻ cũ (AI dựng 13/12) sai mẫu, đã gỡ.
