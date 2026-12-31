@@ -27,19 +27,19 @@ PhotoStyle: cutout
 CardPhoto: room-02.jpg | 100 | 50
 StudioPhoto: card-34.webp
 GalleryPhoto: room-02.jpg | 70 | 50
-# 30/12/2026: ảnh studio-04 và hai cận cảnh nền thảm là Ponti Chair (A) (DD xác nhận), đã chuyển sang 28-ponti-chair-a.
-Images: hero.jpg, room-01.jpg, room-02.jpg, room-03.jpg, room-04.jpg, studio-01.jpg, studio-02.jpg, studio-03.jpg, detail-02-v2.jpg, detail-03.jpg, detail-04-v2.jpg
+# 31/12/2026: DD chốt studio-04 (nền thảm cói) là BÀN Ponti, khớp thư mục gốc TABLE/TA-002; đã trả ảnh và hai cận cảnh (detail-05, detail-06) về đây.
+Images: hero.jpg, room-01.jpg, room-02.jpg, room-03.jpg, room-04.jpg, studio-01.jpg, studio-02.jpg, studio-03.jpg, studio-04.webp, detail-02-v2.jpg, detail-03.jpg, detail-04-v2.jpg, detail-05.jpg, detail-06.jpg
 PriceVND: 
 PriceUSD: 
 PriceApproved: no
 # Câu tuyên ngôn NHÁP (chỉ hiện ở bản xem trước). Duyệt thì đổi StatementDraft: thành Statement:
 StatementDraft: Mặt tre ấm trên đôi chân kim loại giao chéo. | A warm bamboo top on crossed metal legs.
 # Ba hình chiếu vẽ từ mô hình 3D (29/12/2026); chỉ ghi số khi kích thước đã duyệt và khớp mô hình.
-Drawing: drawing-front-v2.webp | Mặt đứng chính | Front elevation | ivory
-Drawing: drawing-side-v2.webp | Mặt đứng bên | Side elevation | ivory
-Drawing: drawing-plan-v2.webp | Mặt bằng | Top plan | ivory
-# Mô hình 3D: dựng theo ảnh riêng của bàn (studio-01, 02, 03; sửa 30/12/2026), khổ 550 x 700 x 500 (DD chưa xác nhận kích thước) (29/12/2026).
-Model: model-v2.glb
+Drawing: drawing-front-v3.webp | Mặt đứng chính | Front elevation | ivory
+Drawing: drawing-side-v3.webp | Mặt đứng bên | Side elevation | ivory
+Drawing: drawing-plan-v3.webp | Mặt bằng | Top plan | ivory
+# Mô hình 3D: dựng theo ảnh riêng của bàn (studio-01 đến 04; 31/12/2026 thêm thanh giằng, xoay mặt đứng chính), khổ 700 x 550 x 500 (DD chưa xác nhận kích thước) (29/12/2026).
+Model: model-v3.glb
 ModelPoster: card-34.webp
 ---
 [VI]
